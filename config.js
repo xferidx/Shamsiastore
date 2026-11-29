@@ -497,17 +497,17 @@ rules_version='2'; service cloud.firestore { match /databases/{d}/documents {
   function admin(){ return request.auth!=null && request.auth.uid in ['ADMIN_UID']; }
   match /users/{u} {
     allow read: if resource.data.approved==true || request.auth.uid==u || admin();
-    allow create: if request.auth.uid==u && request.resource.data.approved==false && request.resource.data.authorized==false;
+    allow create: if admin() || (request.auth.uid==u && request.resource.data.approved==false && request.resource.data.authorized==false);
     allow delete: if admin();
     allow update: if admin() || (request.auth.uid==u && request.resource.data.approved==resource.data.approved
       && request.resource.data.authorized==resource.data.authorized && request.resource.data.role==resource.data.role);
   }
   match /products/{p} {
     allow read: if true;
-    allow create: if request.auth!=null && request.resource.data.ownerId==request.auth.uid
+    allow create: if admin() || (request.auth!=null && request.resource.data.ownerId==request.auth.uid
       && request.resource.data.verified==false && request.resource.data.dsOk==false
       && request.resource.data.get('certOk',[]).size()==0
-      && (admin() || get(/databases/$(d)/documents/users/$(request.auth.uid)).data.approved==true);
+      && get(/databases/$(d)/documents/users/$(request.auth.uid)).data.approved==true);
     allow delete: if admin() || resource.data.ownerId==request.auth.uid;
     allow update: if admin() || (resource.data.ownerId==request.auth.uid && request.resource.data.ownerId==resource.data.ownerId
       && (request.resource.data.verified==resource.data.verified || request.resource.data.verified==false)
@@ -539,8 +539,8 @@ rules_version='2'; service cloud.firestore { match /databases/{d}/documents {
   }
   match /photos/{p} {
     allow read: if true;
-    allow create: if request.auth!=null && request.resource.data.ownerId==request.auth.uid
-      && get(/databases/$(d)/documents/products/$(p)).data.ownerId==request.auth.uid;
+    allow create: if admin() || (request.auth!=null && request.resource.data.ownerId==request.auth.uid
+      && get(/databases/$(d)/documents/products/$(p)).data.ownerId==request.auth.uid);
     allow update, delete: if admin() || resource.data.ownerId==request.auth.uid;
   }
 }}

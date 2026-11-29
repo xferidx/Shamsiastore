@@ -39,6 +39,9 @@ header{box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .hero{text-align:center;padding:26px 10px 16px;background:linear-gradient(135deg,#0b6b4f,#1fa273);color:#fff;border-radius:16px;margin-bottom:14px}
 .hero h1{margin:0 0 6px;font-size:clamp(22px,4vw,32px)}.hero p{margin:0;opacity:.92}
 .calc{max-width:820px}
+.qsrc{background:#e9f6f0;border-radius:12px;padding:8px 10px;margin:4px 0 8px}.qsrc button{display:block;width:100%;text-align:start;margin-top:6px}.qsrc button.on{border-color:var(--g);background:#d7f5e4;font-weight:700}.qsrc small{opacity:.7}
+.tag.awd{background:#fff3cd;color:#7a5200;font-weight:700;cursor:pointer}.admt{margin:0 0 10px}.admt summary{cursor:pointer;font-weight:700;padding:8px 4px}.admt textarea{width:100%;box-sizing:border-box}
+.pit th,.pit td{font-size:12.5px}.pit tr.bad td{color:#b3261e}.mvb{margin-top:6px}.mvb .row2{align-items:center}
 .cst{margin:16px 0 6px;font-size:16px}.calc .row2{align-items:end}.calc .fld>label{line-height:1.35;margin-bottom:4px}.calc .fld select,.calc .fld input{height:44px}.calc .cst:first-child{margin-top:4px}
 .seg{display:flex;gap:6px;margin:6px 0 4px}.seg label{flex:1}.seg input{position:absolute;opacity:0}.seg span{display:block;text-align:center;padding:10px 6px;border-radius:12px;border:1.5px solid var(--bd);background:#fff;font-weight:700;cursor:pointer}.seg input:checked+span{border-color:var(--g);background:var(--g);color:#fff}.seg input:focus-visible+span{outline:3px solid #f5a623}
 .mons{display:flex;flex-direction:column;gap:6px}.sumr{display:flex!important;gap:8px;align-items:flex-start;margin:8px 0;font-size:13.5px;background:#fff8e1;border-radius:10px;padding:8px 10px}
@@ -324,6 +327,10 @@ small.warn{color:#9a6700;opacity:1}
 :root[data-theme=dark] .form{background:#19221f}
 :root[data-theme=dark] :focus-visible{outline:3px solid #f5a623}
 :root[data-theme=dark] .hero{background:linear-gradient(135deg,#0b6b4f,#1fa273);color:#fff}
+:root[data-theme=dark] .qsrc{background:#173929}
+:root[data-theme=dark] .qsrc button.on{border-color:var(--g);background:#1a442c}
+:root[data-theme=dark] .tag.awd{background:#443a1a;color:#ebd7ad}
+:root[data-theme=dark] .pit tr.bad td{color:#e59b97}
 :root[data-theme=dark] .seg span{border:1.5px solid #36453e;background:#19221f}
 :root[data-theme=dark] .seg input:checked+span{border-color:var(--g);background:var(--g);color:#fff}
 :root[data-theme=dark] .seg input:focus-visible+span{outline:3px solid #f5a623}
@@ -564,7 +571,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=44"></script>
+<script src="config.js?v=45"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -864,7 +871,7 @@ ${c.includes('city')?`<select data-f=city>${cityOpts(S.f.city)}</select>`:''}
 ${c.includes('cat')?`<select data-f=cat><option value="">${t('cat')}</option>${C.taxonomy.map(x=>`<option value=${x.k} ${S.f.cat==x.k?'selected':''}>${esc(x[S.lang])}</option>`).join('')}</select>${S.f.cat?`<select data-f=tag><option value="">${t('tag')}</option>${catOf(S.f.cat).groups.map(g=>`<optgroup label="${esc(g[S.lang])}">${g.items.map(i=>`<option value="${i[0]}" ${S.f.tag==i[0]?'selected':''}>${esc(i[S.lang=='ar'?1:2])}</option>`).join('')}</optgroup>`).join('')}</select>`:''}`:''}
 ${c.includes('brand')?`<select data-f=brand><option value="">${t('brand')}</option>${[...new Set(S.prods.map(p=>p.brand))].map(b=>`<option ${S.f.brand==b?'selected':''}>${esc(b)}</option>`).join('')}</select>`:''}
 ${c.includes('role')?`<select data-f=role><option value="">${t('role')}</option>${['dealer','subdealer','installer'].map(x=>`<option value=${x} ${S.f.role==x?'selected':''}>${t(x)}</option>`).join('')}</select>`:''}</div>`;
-const badges=p=>`<span class=tag>${esc(catName(p.cat))}</span> ${(p.tags||[]).slice(0,2).map(k=>`<span class=tag>${esc(tagShort(k))}</span>`).join(' ')} ${!p.verified?`<span class="tag no">${t('nv')}</span>`:''} ${p.dsOk&&p.datasheet?`<span class="tag ok">${t('dv')}</span>`:''}`;
+const badges=p=>`<span class=tag>${esc(catName(p.cat))}</span> ${(p.tags||[]).slice(0,2).map(k=>`<span class=tag>${esc(tagShort(k))}</span>`).join(' ')} ${p.quick?`<span class="tag no">📝 ${L2('المواصفات غير مكتملة','Specs incomplete')}</span>`:!p.verified?`<span class="tag no">${t('nv')}</span>`:''} ${p.dsOk&&p.datasheet?`<span class="tag ok">${t('dv')}</span>`:''} ${awTags(p)}`;
 const ctas=(o,pid='dealer')=>`<div class=bar>${o.whatsapp||o.phone?`<a class="btn wa" data-trk=wa data-pid=${pid} data-oid=${o.id} target=_blank href="${wa(o.whatsapp||o.phone)}">${t('wa')}</a>`:''}${safe(o.mapsUrl)?`<a class="btn mp" data-trk=map data-pid=${pid} data-oid=${o.id} target=_blank rel=noopener href="${esc(safe(o.mapsUrl))}">${t('maps')}</a>`:''}${o.phone?`<a class=btn data-trk=call data-pid=${pid} data-oid=${o.id} href="tel:${esc(o.phone)}">${t('call')}</a>`:''}${links(o)}</div>`;
 /* ---------- v35: quick look, battery duel, house meter ---------- */
 const mainCert=p=>{const c=normCerts(p).find(c=>ctag(c.k).tier=='main');return c?ctag(c.k).label:''};
@@ -1009,7 +1016,7 @@ function meterUpd(){const c=S.cr;if(!c||!$('#gfg'))return;const kw=c.peak||0,ar=
 const card=p=>{const o=own(p),on=S.cmp.includes(p.id);
  return `<div class=card data-pid=${p.id}><div class=ph><img data-a=open data-id=${p.id} src="${esc(p.thumb||'')}" alt=""><button class=eye type=button data-a=ql data-id=${p.id} aria-label="quick look">👁</button></div><b data-a=open data-id=${p.id} style="cursor:pointer">${esc(p.brand)} ${esc(p.model)}</b><div>${badges(p)}</div>${qStrip(p)}<div>${certChips(p,{max:3})}</div><div>${money(p)}</div><small class="${stale(p.priceAt||p.created)?'warn':''}">${t('priceUpd')}: ${ago(p.priceAt||p.created)}</small>
  <small>${esc(o.name||'')} ${o.authorized?`<span class="tag au">${t('auth')}</span>`:''} · ${nm(o.city)}</small>
- <div class=bar><a class="btn wa" data-trk=wa data-pid=${p.id} data-oid=${p.ownerId} target=_blank href="${wa(o.whatsapp||o.phone)}">${t('wa')}</a>${p.noCmp?'':`<button data-a=cmp data-id=${p.id}>${on?'✓ ':''}${t('compare')}</button>`}</div></div>`};
+ <div class=bar><a class="btn wa" data-trk=wa data-pid=${p.id} data-oid=${p.ownerId} target=_blank href="${wa(o.whatsapp||o.phone)}">${t('wa')}</a>${p.noCmp||p.quick?'':`<button data-a=cmp data-id=${p.id}>${on?'✓ ':''}${t('compare')}</button>`}</div></div>`};
 const listP=()=>{const f=S.f,q=(f.q||'').toLowerCase(),l=S.prods.filter(p=>(!f.cat||p.cat==f.cat)&&(!f.tag||(p.tags||[]).includes(f.tag))&&(!f.brand||p.brand==f.brand)&&(!f.city||own(p).city==f.city)&&(!q||(p.brand+' '+p.model).toLowerCase().includes(q)));
  return `<div class=grid>${l.map(card).join('')||`<p>${t('empty')}</p>`}</div>`};
 const vP=()=>bar(['q','city','cat','brand'])+`<div id=res>${listP()}</div>`;
@@ -1018,7 +1025,7 @@ const vD=()=>{const p=S.prods.find(x=>x.id==S.pid);if(!p)return'';const o=own(p)
  <table>${C.fieldsAll(pset(p)).filter(f=>!['brand','model','certs'].includes(f.k)&&p[f.k]!=null&&p[f.k]!==''&&!(Array.isArray(p[f.k])&&!p[f.k].length)).map(f=>`<tr><td>${esc(f[S.lang])}${f.unit?` (${f.unit})`:''}</td><td>${esc(lab(f,p[f.k]))}</td></tr>`).join('')}</table>
  ${p.datasheet?`<p><a href="${esc(p.datasheet)}" target=_blank>PDF</a></p>`:''}${isAdmin()?`<p><button data-a=edit data-id=${p.id}>✎ ${t('edit')}</button></p>`:''}<p><b>${esc(o.name||'')}</b> ${o.authorized?`<span class="tag au">${t('auth')}</span>`:''} · ${nm(o.city)}</p>${instLine(o)}${ctas(o,p.id)}</div>`};
 const listDir=()=>{const f=S.f,q=(f.q||'').toLowerCase(),l=S.users.filter(u=>u.approved&&(!f.city||u.city==f.city)&&(!f.role||u.role==f.role)&&(!q||(u.name||'').toLowerCase().includes(q)||(u.brands||[]).join(' ').toLowerCase().includes(q)));
- return `<div class=grid>${l.map(u=>`<div class=card><b>${esc(u.name)}</b><div><span class=tag>${t(u.role)}</span> ${u.authorized?`<span class="tag au">${t('auth')}</span>`:''} ${u.wholesale?`<span class="tag ok">${t('whl')}</span>`:''} ${u.inst&&u.inst.on?`<span class="tag ok">💳 ${t('instTag')}</span>`:''}</div>
+ return `<div class=grid>${l.map(u=>`<div class=card><b>${esc(u.name)}</b><div><span class=tag>${t(u.role)}</span> ${u.authorized?`<span class="tag au">${t('auth')}</span>`:''} ${u.wholesale?`<span class="tag ok">${t('whl')}</span>`:''} ${u.inst&&u.inst.on?`<span class="tag ok">💳 ${t('instTag')}</span>`:''} ${coAwTag(u)}</div>
  ${instLine(u)}<small>${nm(u.city)}${u.address?' · '+esc(u.address):''}</small><small>${esc((u.brands||[]).join(' · '))}</small>${u.supplier?`<small>${t('sup')}: ${esc(u.supplier)}</small>`:''}
  <div class=gal>${(u.photos||[]).slice(0,4).map((x,i)=>`<img src="${esc(x)}" alt="" data-a=lbd data-g=${u.id} data-i=${i} style="cursor:zoom-in">`).join('')}</div>${ctas(u)}</div>`).join('')||`<p>${t('empty')}</p>`}</div>`};
 const vDir=()=>bar(['q','city','role'])+`<div id=res>${listDir()}</div>`;
@@ -1044,8 +1051,62 @@ const fld=f=>{if(f.type=='certs')return certField(f);let i;if(f.type=='sel')i=`<
  else if(f.type=='multi')i=f.opts.map(o=>`<label class=cb><input type=checkbox name=${f.k} value="${o[0]}"> ${esc(ol(o))}</label>`).join('');
  else i=`<input name=${f.k} ${f.type=='num'?'type=number step=any inputmode=decimal':''} ${f.k=='brand'?'list=bl':''}>`;
  return `<div class=fld><label>${esc(fl(f))}</label>${i}${f.hint?`<small class=hint>${f.hint[S.lang=='ar'?0:1]}</small>`:''}<small id=e_${f.k}></small></div>`};
-const vAdd=()=>{if(!S.me||!canSell())return `<p>${t('need')}</p>`;
- return `<form id=pform class=form onsubmit="return false"><datalist id=bl>${C.brands.map(b=>`<option>${b}</option>`).join('')}</datalist>${S.edit?`<div class=note style="margin:0 0 8px"><b>✎ ${t('editing')}</b> ${esc((S.prods.find(x=>x.id==S.edit)||{}).brand||'')} <button type=button data-a=cancelEdit>${t('cancel')}</button></div>`:''}
+/* ===== Quick add, spec copy, price-list import, award tie-in ===== */
+const nrm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9؀-ۿ]/g,'');
+const SPECSKIP=['brand','model','price','stock','warranty','certs'];
+const sameish=(a,b)=>{a=nrm(a);b=nrm(b);return !!a&&!!b&&Math.min(a.length,b.length)>=2&&(a.includes(b)||b.includes(a))};
+/* models already on the site (with full specs) matching a brand/model, best-verified first */
+const specSrc=(cat,brand,model)=>{if(!nrm(model))return[];const seen=new Set();
+ return S.prods.filter(p=>p.cat==cat&&!p.quick&&(!nrm(brand)||sameish(p.brand,brand))&&sameish(p.model,model))
+  .sort((x,y)=>(!!y.verified+!!y.dsOk)-(!!x.verified+!!x.dsOk)).filter(p=>{const k=nrm(p.brand)+nrm(p.model);if(seen.has(k))return false;seen.add(k);return true}).slice(0,4)};
+const specCopy=p=>{const o={tags:p.tags||[],pset:pset(p)};C.fieldsAll(pset(p)).forEach(f=>{if(!SPECSKIP.includes(f.k)&&p[f.k]!=null&&p[f.k]!=='')o[f.k]=p[f.k]});if(p.datasheet)o.datasheet=p.datasheet;return o};
+const qSug=()=>{const f=$('#qform'),el=$('#qsug');if(!f||!el)return;const cat=(f.querySelector('[name=qcat]:checked')||{}).value||S.cat,L=specSrc(cat,f.elements.brand.value,f.elements.model.value);
+ if(S.qsrc&&!L.some(p=>p.id==S.qsrc))S.qsrc=null;
+ el.innerHTML=L.length?`<div class=qsrc><b>📋 ${L2('موديل موجود في الموقع — انسخ مواصفاته بضغطة:','This model is already on the site — copy its specs in one tap:')}</b>${L.map(p=>`<button type=button class="${S.qsrc==p.id?'on':''}" data-a=qpick data-id=${p.id}>${S.qsrc==p.id?'✅':'📋'} ${esc(p.brand)} ${esc(p.model)} ${p.verified?`<small>✓ ${t('verified')}</small>`:''}</button>`).join('')}</div>`:(nrm(f.elements.model.value)?`<p class=note>${L2('لا يوجد هذا الموديل في الموقع بعد. سيُنشر بدون مواصفات، ويمكنك إكمالها لاحقاً من «منتجاتي».','This model is not on the site yet. It will be published without specs; you can complete them later from "My products".')}</p>`:'')};
+const vQuick=()=>`<form id=qform class=form onsubmit="return false"><datalist id=bl>${C.brands.map(b=>`<option>${b}</option>`).join('')}</datalist>${qTabs()}
+ <p class=note>⚡ ${L2('أضف منتجك بأقل من دقيقة: الاسم والسعر وصورة فقط. المواصفات تُنسخ تلقائياً إن كان الموديل موجوداً، أو تكملها لاحقاً.','Add your product in under a minute: name, price and a photo. Specs are copied automatically if the model already exists, or you can complete them later.')}</p>
+ <div class=fld><label>${t('cat2')} *</label>${C.taxonomy.map(x=>`<label class="cb rad"><span>${x.icon} ${esc(x[S.lang])}</span><input type=radio name=qcat value=${x.k} ${S.cat==x.k?'checked':''}></label>`).join('')}</div>
+ <div class=row2><div class=fld><label>${L2('الماركة','Brand')} *</label><input name=brand list=bl autocomplete=off></div><div class=fld><label>${L2('الموديل','Model')} *</label><input name=model autocomplete=off></div></div>
+ <div id=qsug></div>
+ <div class=row2><div class=fld><label>${t('price')} (IQD) *</label><input name=price type=number min=0 inputmode=numeric></div><div class=fld><label>${t('stock')}</label><select name=stock>${stockOpts('in')}</select></div></div>
+ <div class=fld><label>📷 ${L2('صورة المنتج','Product photo')}</label><input type=file name=photo accept="image/*"></div>
+ <button class=pri data-a=qsave>⚡ ${L2('انشر المنتج','Publish product')}</button></form>`;
+const qTabs=()=>S.edit?'':`<div class=seg role=tablist><label><input type=radio name=qmode ${S.qa!==0?'checked':''} data-a=qmode data-m=1><span>⚡ ${L2('إضافة سريعة','Quick add')}</span></label><label><input type=radio name=qmode ${S.qa===0?'checked':''} data-a=qmode data-m=0><span>📋 ${L2('إضافة كاملة بالمواصفات','Full add with specs')}</span></label></div>`;
+/* price list: one product per line, e.g. "Deye SE-G5.1 - 1,400,000" or "بايلونتك US5000 1500 الف" */
+const arDig=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const BRAL={'بايلونتك':'Pylontech','بيلونتك':'Pylontech','بايلون':'Pylontech','داي':'Deye','دايي':'Deye','ديي':'Deye','سولاكس':'Solax','جينكو':'Jinko','لونجي':'Longi','لونكي':'Longi','هواوي':'Huawei','كروات':'Growatt','جرووات':'Growatt','غرووات':'Growatt','فليستي':'Felicity','فيليستي':'Felicity','سنغرو':'Sungrow','سانجرو':'Sungrow','داينس':'Dyness','هايثيوم':'Hithium','ترينا':'Trina','ايف':'EVE','سرن':'SRNE','فولترونك':'Voltronic'};
+function parsePL(txt,cat){return arDig(txt).split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{
+ const ms=[...l.matchAll(/\d[\d,٬.]*\d|\d/g)],m=ms[ms.length-1];if(!m)return{l,err:1};
+ let pr=+m[0].replace(/[,٬]/g,'').replace(/\.(?=\d{3}\b)/g,'');const after=l.slice(m.index+m[0].length);if(/الف|ألف|k\b/i.test(after)||(/الف|ألف/.test(l)&&pr<10000))pr*=1000;
+ const name=l.slice(0,m.index).replace(/[\s\-–—|:=،,]+$/,'').trim();if(!name||!pr)return{l,err:1};
+ const w=name.split(/\s+/),al=BRAL[w[0]],cb=al||C.brands.find(b=>nrm(b)==nrm(w[0]));const brand=cb||w[0],model=w.slice(1).join(' ')||w[0];
+ const src=specSrc(cat,brand,model)[0];return{l,brand,model,price:pr,src}})}
+const plPrev=()=>{const el=$('#piPrev');if(!el)return;const cat=$('#piCat').value,R=S.pl=parsePL($('#piText').value,cat),ok=R.filter(r=>!r.err);
+ el.innerHTML=R.length?`<div class=sc><table class=pit><tr><th>${L2('الماركة','Brand')}</th><th>${L2('الموديل','Model')}</th><th>${t('price')}</th><th>${L2('المواصفات','Specs')}</th></tr>${R.map(r=>r.err?`<tr class=bad><td colspan=4>⚠ ${esc(r.l)} — ${L2('لم أفهم السطر (يجب أن ينتهي بالسعر)','could not read this line (it must end with the price)')}</td></tr>`:`<tr><td>${esc(r.brand)}</td><td>${esc(r.model)}</td><td dir=ltr>${fmt(r.price)}</td><td>${r.src?`✅ ${L2('منسوخة من','copied from')} ${esc(r.src.brand)} ${esc(r.src.model)}`:`📝 ${L2('بدون مواصفات','no specs')}`}</td></tr>`).join('')}</table></div>
+ <button class=pri data-a=piImport ${ok.length?'':'disabled'}>📥 ${L2(`استورد ${ok.length} منتج`,`Import ${ok.length} products`)}</button>`:''};
+const admTools=()=>{const co=S.users.filter(u=>u.approved).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+ return `<details class=admt><summary>🧑‍💼 ${L2('إضافة شركة بالنيابة عنها','Add a company on its behalf')}</summary><div class=form>
+ <p class=note>${L2('للتجار الذين يرسلون بياناتهم على واتساب. تُنشر الشركة مباشرة، وتنقل منتجاتها لحسابهم لاحقاً عندما يسجّلون.','For dealers who send their details on WhatsApp. The company is published straight away; move its products to their own account later when they sign up.')}</p>
+ <div class=row2><div class=fld><label>${t('name')} *</label><input id=mcName></div><div class=fld><label>${t('acct')}</label><select id=mcRole>${['dealer','subdealer','installer'].map(r=>`<option value=${r}>${t(r)}</option>`).join('')}</select></div></div>
+ <div class=row2><div class=fld><label>${L2('المدينة','City')} *</label><select id=mcCity>${cityOpts('')}</select></div><div class=fld><label>${t('phone')} *</label><input id=mcPhone type=tel></div></div>
+ <div class=row2><div class=fld><label>${t('wnum')}</label><input id=mcWa type=tel></div><div class=fld><label>${t('address')}</label><input id=mcAddr></div></div>
+ <div class=fld><label>${t('brands')}</label><input id=mcBrands></div><button class=pri data-a=mcAdd>➕ ${L2('أضف الشركة','Add company')}</button></div></details>
+ <details class=admt><summary>📥 ${L2('استيراد قائمة أسعار','Import a price list')}</summary><div class=form>
+ <p class=note>${L2('الصق قائمة الأسعار كما أرسلها التاجر: منتج واحد في كل سطر، والسعر في آخر السطر. مثال:','Paste the price list as the dealer sent it: one product per line, price at the end. Example:')}<br><span dir=ltr>Deye SE-G5.1 - 1,400,000</span><br>بايلونتك US5000 1500 الف</p>
+ <div class=row2><div class=fld><label>${L2('الشركة','Company')} *</label><select id=piOwner><option value="">—</option>${co.map(u=>`<option value=${u.id}>${u.managed?'🧑‍💼 ':''}${esc(u.name||'')} · ${nm(u.city)}</option>`).join('')}</select></div><div class=fld><label>${t('cat2')}</label><select id=piCat>${C.taxonomy.map(x=>`<option value=${x.k}>${x.icon} ${esc(x[S.lang])}</option>`).join('')}</select></div></div>
+ <div class=fld><textarea id=piText rows=7 dir=auto placeholder="Deye SE-G5.1 - 1,400,000"></textarea></div><button data-a=piParse>👁 ${L2('معاينة','Preview')}</button><div id=piPrev></div></div></details>`};
+/* award tie-in: winners/runners-up computed exactly like the awards page */
+let AWH=null;
+function awardHits(){if(AWH)return AWH;const AW=C.awards;if(!AW)return AWH=[];const W=AW.weights,R=AW.rows,ipn=r=>+String(r.ip||'').replace(/\D/g,'')||0,cs=r=>(r.certs||[]).reduce((s,c)=>s+(W[c]||0),0);
+ const cats=[{k:'heat',el:r=>r.sHeat=='sheet'&&r.ch&&r.dis,sc:r=>r.ch[1]+r.dis[1],tb:ipn},{k:'life',el:r=>r.sLife=='sheet'&&r.cyc&&r.dod,sc:r=>r.cyc*r.dod/100,tb:r=>r.crate||0},{k:'cert',el:r=>r.sCert=='sheet',sc:cs,tb:()=>0}],H=[];
+ cats.forEach(c=>{const el=R.filter(c.el).sort((a,b)=>c.sc(b)-c.sc(a)||c.tb(b)-c.tb(a)),g=[];el.forEach(r=>{const l=g[g.length-1];if(l&&c.sc(l[0])==c.sc(r)&&c.tb(l[0])==c.tb(r))l.push(r);else g.push([r])});
+  (g[0]||[]).forEach(r=>H.push({k:c.k,pl:1,r}));(g[1]||[]).forEach(r=>H.push({k:c.k,pl:2,r}))});return AWH=H}
+const prodAwards=p=>pset(p)!='battery'?[]:awardHits().filter(h=>sameish(h.r.brand,p.brand)&&String(h.r.model).split(/[\/(]/).some(m=>sameish(m,p.model)));
+const awTags=p=>{const T=(C.awards||{}).text?.[S.lang];return prodAwards(p).map(h=>`<span class="tag awd" data-a=view data-v=awards>${h.pl==1?'🏆':'🥈'} ${h.pl==1?L2('الفائز','Winner'):L2('الوصيف','Runner-up')} ${C.awards.year}: ${esc(T?T[h.k].h:h.k)}</span>`).join(' ')};
+const coAward=u=>S.prods.some(p=>p.ownerId==u.id&&prodAwards(p).some(h=>h.pl==1));
+const coAwTag=u=>coAward(u)?`<span class="tag awd" data-a=view data-v=awards>🏆 ${L2(`يبيع الفائز بجوائز ${C.awards.year}`,`Sells a ${C.awards.year} award winner`)}</span>`:'';
+const vAdd=()=>{if(!S.me||!canSell())return `<p>${t('need')}</p>`;if(!S.edit&&S.qa!==0){setTimeout(qSug,0);return vQuick()}
+ return `<form id=pform class=form onsubmit="return false"><datalist id=bl>${C.brands.map(b=>`<option>${b}</option>`).join('')}</datalist>${qTabs()}${S.edit?`<div class=note style="margin:0 0 8px"><b>✎ ${t('editing')}</b> ${esc((S.prods.find(x=>x.id==S.edit)||{}).brand||'')} <button type=button data-a=cancelEdit>${t('cancel')}</button></div>`:''}
  <div class=fld><label>${t('cat2')} *</label>${C.taxonomy.map(x=>`<label class="cb rad"><span>${x.icon} ${esc(x[S.lang])}</span><input type=radio name=cat value=${x.k} ${S.cat==x.k?'checked':''}></label>`).join('')}</div>
  <div class=fld><label>${t('pickTags')} *</label>${catOf(S.cat).groups.map(g=>`<div class=gh>${esc(g[S.lang])}</div>${g.items.map(i=>`<label class=cb><input type=checkbox name=tags value="${i[0]}" ${S.tags.includes(i[0])?'checked':''}> ${esc(i[S.lang=='ar'?1:2])}</label>`).join('')}`).join('')}<small id=e_tags></small></div>
  <p class=note>${t('optNote')}</p>${C.fieldsAll(curSet()).map(fld).join('')}
@@ -1070,12 +1131,13 @@ const vAdm=()=>{if(!isAdmin())return'';const ar=S.lang=='ar';
  const rank=p=>(suspect(p)&&!p.noCmp?0:!p.verified||!p.dsOk?1:2);
  const prods=S.prods.slice().sort((x,y)=>rank(x)-rank(y));
  const nCert=(S.adminCerts||[]).length,nSus=S.prods.filter(p=>suspect(p)&&!p.noCmp).length,nDraft=(S.news||[]).filter(n=>n.status!='live').length;
- const ucard=u=>`<div class="card${u.approved?'':' pend'}"><b>${esc(u.name)}</b><small>${t(u.role)} · ${nm(u.city)} · <a href="tel:${esc(u.phone||'')}">${esc(u.phone||'')}</a></small>${u.created?`<small>🕒 ${ago(u.created)}</small>`:''}<div class=bar>${u.approved?'':`<button class=pri data-a=ap data-id=${u.id}>${t('approve')}</button>`}<button data-a=au data-id=${u.id}>${u.authorized?'✓ ':''}${t('auth')}</button><button class=dng data-a=rej data-id=${u.id}>🗑 ${t('delCo')}</button></div></div>`;
+ const ucard=u=>`<div class="card${u.approved?'':' pend'}"><b>${esc(u.name)}</b><small>${t(u.role)} · ${nm(u.city)} · <a href="tel:${esc(u.phone||'')}">${esc(u.phone||'')}</a></small>${u.created?`<small>🕒 ${ago(u.created)}</small>`:''}${u.managed?`<div class=mvb><small>🧑‍💼 ${L2('أضافتها الإدارة','Added by admin')} · ${S.prods.filter(p=>p.ownerId==u.id).length} ${t('sProds')}</small><div class=row2><select id=mv-${u.id}><option value="">${L2('انقلها إلى حساب التاجر…','Move to the dealer account…')}</option>${S.users.filter(x=>!x.managed&&x.id!=u.id).map(x=>`<option value=${x.id}>${esc(x.name||'')}</option>`).join('')}</select><button data-a=mcMove data-id=${u.id}>➡️ ${L2('نقل','Move')}</button></div></div>`:''}<div class=bar>${u.approved?'':`<button class=pri data-a=ap data-id=${u.id}>${t('approve')}</button>`}<button data-a=au data-id=${u.id}>${u.authorized?'✓ ':''}${t('auth')}</button><button class=dng data-a=rej data-id=${u.id}>🗑 ${t('delCo')}</button></div></div>`;
  const pcard=p=>`<div class=card><b>${esc(p.brand)} ${esc(p.model)}</b><small>${esc(own(p).name||'')}</small>${(p.certOk||[]).map(k=>`<button data-a=revoke data-id=${p.id} data-k=${k}>✕ ${esc((ctag(k)||{}).label||k)}</button>`).join('')}${p.datasheet?`<a href="${esc(p.datasheet)}" target=_blank>PDF</a>`:''}<div class=bar><button data-a=vf data-id=${p.id}>${p.verified?'✓ ':''}${t('verified')}</button><button data-a=dso data-id=${p.id}>${p.dsOk?'✓ ':''}${t('dv')}</button><button data-a=edit data-id=${p.id}>✎ ${t('edit')}</button><button data-a=nocmp data-id=${p.id}>${p.noCmp?'✓ ':''}🚫 ${S.lang=='ar'?'إخفاء من المقارنة':'Hide from compare'}</button><button data-a=del data-id=${p.id}>✕</button></div>${suspect(p)&&!p.noCmp?`<small class=warn>⚠ ${S.lang=='ar'?'قيم مشكوك فيها (suspect values)':'Suspect values'}</small>`:''}</div>`;
  const chip=(id,ic,lab,n,warn)=>`<a class="admc${warn&&n?' w':''}" href="#adm-${id}" data-a=admgo data-s=${id}><span>${ic}</span><b>${n}</b><small>${lab}</small></a>`;
  return `<div class=admh>${chip('pend','🏢',ar?'شركات بانتظار الموافقة':'Companies to approve',pend.length,1)}${chip('certs','📜',ar?'شهادات للمراجعة':'Certificates to review',nCert,1)}${chip('prods','⚠️',ar?'منتجات مشكوك فيها':'Suspect products',nSus,1)}${chip('news','📰',ar?'أخبار غير منشورة':'Unpublished news',nDraft,0)}</div>`
  +admSec('pend','🏢',ar?'شركات بانتظار الموافقة':'Companies awaiting approval',pend.length,pend.length?`<div class=grid>${pend.map(ucard).join('')}</div>`:`<p class=note>✅ ${ar?'لا توجد شركات بانتظار الموافقة':'No companies waiting'}</p>`,1)
  +admSec('certs','📜',t('certsT'),nCert,`<div id=ac>${certListHtml()}</div>`,1)
+ +admSec('onb','🧑‍💼',L2('إضافة الشركات والمنتجات بالنيابة','Onboard companies and products'),'',admTools())
  +admSec('cos','🏪',ar?'الشركات المعتمدة (الأحدث أولاً)':'Approved companies (newest first)',appr.length,`<div class=grid>${appr.map(ucard).join('')}</div>`)
  +admSec('prods','📦',ar?'المنتجات (المشكوك فيها وغير المؤكدة أولاً)':'Products (suspect and unverified first)',prods.length,`<div class=grid>${prods.map(pcard).join('')}</div>`)
  +admSec('news','📰',t('nT'),(S.news||[]).length,newsAdm())
@@ -1094,7 +1156,7 @@ const welTs=u=>u.approvedAt?.seconds||u.created?.seconds||0;
 const welCard=u=>{const ar=S.lang=='ar',ps=S.prods.filter(p=>p.ownerId==u.id),th=ps.filter(p=>p.thumb),sh=th.slice(0,3),more=th.length-sh.length,av=(u.photos||[])[0],ts=u.approvedAt||u.created,isNew=welTs(u)&&Date.now()/1000-welTs(u)<14*86400;
  const cover=sh.length?`<div class="wcv n${sh.length}">${sh.map((p,i)=>`<button class=wpi data-a=open data-id=${p.id} aria-label="${esc((p.brand||'')+' '+(p.model||''))}"><img src="${esc(p.thumb)}" alt="" loading=lazy>${i==sh.length-1&&more>0?`<i>+${more}</i>`:''}</button>`).join('')}</div>`
   :`<div class="wcv n0"><div>☀️<small>${ar?'منتجاتهم قريباً':'Products coming soon'}</small></div></div>`;
- const tags=[u.authorized?`<span class=au>✔ ${t('auth')}</span>`:'',u.inst&&u.inst.on?`<span>💳 ${t('instTag')}</span>`:'',u.wholesale?`<span>📦 ${t('whl')}</span>`:''].join('');
+ const tags=[coAward(u)?`<span class=au>🏆 ${L2('يبيع الفائز بالجوائز','Sells an award winner')}</span>`:'',u.authorized?`<span class=au>✔ ${t('auth')}</span>`:'',u.inst&&u.inst.on?`<span>💳 ${t('instTag')}</span>`:'',u.wholesale?`<span>📦 ${t('whl')}</span>`:''].join('');
  return `<div class=wcard>${isNew?`<span class=wnew>✨ ${ar?'جديد':'New'}</span>`:''}${cover}<div class=wbd>${av?`<img class=wav src="${esc(av)}" alt="">`:`<span class=wav>${u.role=='installer'?'🔧':'🏪'}</span>`}<span class=whi>👋 ${t('welHi')}</span><b>${esc(u.name||'')}</b><small>${t(u.role||'dealer')} · 📍 ${nm(u.city)}</small>${tags?`<div class=wtags>${tags}</div>`:''}<div class=wst><span>🛒 ${ps.length} ${t('sProds')}</span>${ts?`<span>🕒 ${ar?'انضمّت':'Joined'} ${ago(ts)}</span>`:''}</div>${(u.brands||[]).length?`<small>🏷️ ${esc(u.brands.slice(0,3).join(' · '))}</small>`:''}<button class=wgo data-a=co data-n="${esc(u.name||'')}">${t('welGo')} ${ar?'←':'→'}</button></div></div>`};
 const welcome=()=>{const l=S.users.filter(u=>u.approved).sort((a,b)=>welTs(b)-welTs(a)).slice(0,3);if(!l.length)return'';
  return `<section class="wel rv"><h2>${t('welT')}</h2><p>${t('welS')}</p><div class=wcards>${l.map(welCard).join('')}</div></section>`};
@@ -1150,7 +1212,7 @@ const vMine=()=>{if(!S.me||!canSell())return `<p>${t('need')}</p>`;const l=S.pro
  return `<div id=mine><div class=bar><button class=pri data-a=view data-v=add>＋ ${t('add')}</button></div><div class=grid>${l.map(p=>`<div class=card><img src="${esc(p.thumb||'')}" alt="" data-a=open data-id=${p.id}><b>${esc(p.brand)} ${esc(p.model)}</b><div>${badges(p)}</div>
  <small class="${stale(p.priceAt||p.created)?'warn':''}">${t('priceUpd')}: ${ago(p.priceAt||p.created)}</small><small class=ps data-ps=${p.id}></small>${pendC(p)}
  <div class=row2><div class=fld style="margin:2px 0"><label>${t('price')} (IQD)</label><input type=number inputmode=numeric data-prc data-id=${p.id} value="${p.price}"></div><div class=fld style="margin:2px 0"><label>${t('stock')}</label><select data-stk data-id=${p.id}>${stockOpts(p.stock)}</select></div></div>
- <div class=bar style="margin:0"><button data-a=edit data-id=${p.id}>✎ ${t('edit')}</button><button data-a=open data-id=${p.id}>👁</button><button data-a=delp data-id=${p.id}>🗑</button></div></div>`).join('')||`<p>${t('empty')}</p>`}</div></div>`};
+ <div class=bar style="margin:0">${p.quick?`<button class=pri data-a=edit data-id=${p.id}>📝 ${L2('أكمل المواصفات','Complete specs')}</button>`:`<button data-a=edit data-id=${p.id}>✎ ${t('edit')}</button>`}<button data-a=open data-id=${p.id}>👁</button><button data-a=delp data-id=${p.id}>🗑</button></div></div>`).join('')||`<p>${t('empty')}</p>`}</div></div>`};
 
 const vAwards=()=>{const AW=C.awards,T=AW.text[S.lang],ar=S.lang=='ar',W=AW.weights,R=AW.rows;
  const SYM={sheet:'✓',reseller:'⚠',ai:'🤖'},ipn=r=>+String(r.ip||'').replace(/\D/g,'')||0,lt=(a,b)=>`<span dir=ltr>${a}…${b}</span>`;
@@ -1201,7 +1263,7 @@ const V={awards:vAwards,guide:vGuide,mine:vMine,home:vHome,profile:vProf,product
 function render(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
  const NAVI={home:['🏠','nb'],products:['🛒','nb'],news:['📰','nb'],directory:['📇','nb'],compare:['⚖️','nb'],mine:['📦','ns'],add:['➕','na'],profile:['👤','ns'],admin:['🛠️','nx'],login:['🔑','nl']};
 const nav=(v,k)=>`<button class="hb ${(NAVI[v]||['','nb'])[1]} ${S.view==v?'act':''}" data-a=view data-v=${v}><i>${(NAVI[v]||[''])[0]}</i>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</button>`;
- $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v70</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
+ $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v71</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
  const app=$('#app');app.innerHTML=(fbErr?`<p style="padding:10px;background:#fff3cd;border-radius:10px;margin:0 0 10px">⚠ ${S.lang=='ar'?'لم يتم ربط Firebase بعد — عدّل إعدادات firebase في config.js':'Firebase is not connected — fill in the firebase settings in config.js'}<br><small dir=ltr>${esc(fbErr)}</small></p>`:'')+(S.ready||!['home','products','detail'].includes(S.view)?V[S.view]():skel());
  if(S.anim){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');S.anim=0}
  if(S.fill&&S.view=='add'){const fm=$('#pform');fillForm(fm,S.fill);S.fill=null;paint2(fm,validate(curSet(),collect(fm),peers(collect(fm))))}
@@ -1218,7 +1280,7 @@ function autoKwh(form){if(curSet()!='battery')return;const g=n=>parseFloat(form.
  if(raw===''||isNaN(cur)||Math.abs(cur-k)/k>(C.limits.kwhTol||.05)){el.value=k;form.dataset.kfix=raw===''?`تم حساب الطاقة تلقائياً: ${V} × ${A} ÷ 1000 = ${k} kWh|||Energy was calculated automatically: ${V} × ${A} ÷ 1000 = ${k} kWh`:`الرقم الذي كتبته (${raw}) لا يطابق الجهد × السعة، فتم ضبطه إلى ${k} kWh. إن كان غير صحيح فراجع الجهد والسعة.|||The value you typed (${raw}) does not match voltage × capacity, so it was set to ${k} kWh. If that looks wrong, re-check voltage and capacity.`}else delete form.dataset.kfix}
 function paint2(form,r){for(const f of [...C.fieldsAll(curSet()),{k:'tags'}]){const el=form.querySelector('#e_'+f.k);if(!el)continue;const x=r.e[f.k],w=r.w[f.k],showE=x&&(!x.req||form.dataset.sub),kf=f.k=='kwh'&&form.dataset.kfix&&!showE&&!w?form.dataset.kfix.split('|||'):null;
  el.className=showE?(x.req?'err rq':'err'):(w||kf)?'warn':'';el.innerHTML=showE?`${x.ar}<br>${x.en}`:w?`⚠ ${w.ar}<br>${w.en}`:kf?`ℹ️ ${kf[0]}<br>${kf[1]}`:''}}
-document.addEventListener('input',e=>{if(e.target.classList?.contains('bad')){e.target.classList.remove('bad');e.target.closest('.fld')?.querySelector('.ferr')?.remove()}if(e.target.closest('#calc')){if(S.mp&&S.mp.on&&/^(dayA|nightA)$/.test(e.target.name))S.mp.on=0;calcRun()}if(e.target.dataset.f==='q'){clearTimeout(S.dt);S.dt=setTimeout(()=>setF(e.target),200)}const f=e.target.closest('#pform');if(f&&e.target.name!='cat')paint2(f,validate(curSet(),collect(f),peers(collect(f))))});
+document.addEventListener('input',e=>{if(e.target.classList?.contains('bad')){e.target.classList.remove('bad');e.target.closest('.fld')?.querySelector('.ferr')?.remove()}if(e.target.closest('#qform'))qSug();if(e.target.closest('#calc')){if(S.mp&&S.mp.on&&/^(dayA|nightA)$/.test(e.target.name))S.mp.on=0;calcRun()}if(e.target.dataset.f==='q'){clearTimeout(S.dt);S.dt=setTimeout(()=>setF(e.target),200)}const f=e.target.closest('#pform');if(f&&e.target.name!='cat')paint2(f,validate(curSet(),collect(f),peers(collect(f))))});
 document.addEventListener('change',e=>{const el=e.target;
  if(el.name=='cat'&&el.closest('#pform')){const d=loose(el.closest('#pform'));S.cat=el.value;S.tags=[];render();fillForm($('#pform'),d)}
  else if(el.name=='tags'&&el.closest('#pform')){const f=el.closest('#pform'),nt=[...f.querySelectorAll('[name=tags]:checked')].map(x=>x.value);
@@ -1261,6 +1323,26 @@ const A={
  certNo:async d=>{const c=(S.adminCerts||[])[+d.i];if(!c||!confirm('?'))return;try{await db.doc('certs/'+c.id).delete();S.adminCerts.splice(+d.i,1);$('#ac').innerHTML=certListHtml()}catch(e){toast(e.message)}},
  revoke:async d=>{try{await db.doc('products/'+d.id).update({certOk:firebase.firestore.FieldValue.arrayRemove(d.k)});await db.doc('certs/'+d.id+'_'+d.k).update({approved:false});delete S.certImgs[d.id];toast(t('saved'))}catch(e){toast(e.message)}},
  lang:()=>{S.lang=S.lang=='ar'?'en':'ar';localStorage.lang=S.lang;render()},
+ qmode:d=>{S.qa=+d.m;render()},
+ qpick:d=>{S.qsrc=S.qsrc==d.id?null:d.id;qSug()},
+ qsave:async(d,el)=>{const f=$('#qform').elements,cat=($('#qform [name=qcat]:checked')||{}).value||S.cat,brand=f.brand.value.trim(),model=f.model.value.trim(),price=+f.price.value;
+  if(!brand||!model||!(price>0))return toast(L2('اكتب الماركة والموديل والسعر','Enter brand, model and price'));
+  el.disabled=true;try{const fi=f.photo.files[0],src=S.qsrc&&S.prods.find(x=>x.id==S.qsrc),cp=src?specCopy(src):{tags:[],pset:C.setOf(cat,[])},TS=firebase.firestore.FieldValue.serverTimestamp();
+   const thumb=fi?await shrink(fi,360,18):(src&&src.thumb)||'',ph=fi?[await shrink(fi,900,80)]:[];
+   const ref=await db.collection('products').add({...cp,cat,brand,model,price,stock:f.stock.value,thumb,datasheet:cp.datasheet||'',verified:false,dsOk:false,certs:[],certOk:[],ownerId:S.me.uid,priceAt:TS,created:TS,quick:!src,...(src?{copiedFrom:src.id}:{})});
+   if(ph.length)await db.doc('photos/'+ref.id).set({ownerId:S.me.uid,list:ph});
+   S.qsrc=null;toast(L2('تم نشر المنتج ✅','Product published ✅'));go('mine')}catch(e){toast(e.message);el.disabled=false}},
+ mcAdd:async(d,el)=>{const v=k=>($('#'+k).value||'').trim(),name=v('mcName'),city=v('mcCity'),phone=v('mcPhone');if(!name||!city||!phone)return toast(L2('اكتب الاسم والمدينة والهاتف','Enter name, city and phone'));
+  el.disabled=true;try{const TS=firebase.firestore.FieldValue.serverTimestamp();await db.collection('users').add({role:v('mcRole'),name,city,phone,whatsapp:v('mcWa')||phone,address:v('mcAddr'),brands:v('mcBrands').split(/[,،]/).map(x=>x.trim()).filter(Boolean),photos:[],links:{},approved:true,authorized:false,managed:true,created:TS,approvedAt:TS});
+   ['mcName','mcPhone','mcWa','mcAddr','mcBrands'].forEach(k=>$('#'+k).value='');toast(L2('تمت إضافة الشركة ✅','Company added ✅'))}catch(e){toast(e.message)}el.disabled=false},
+ piParse:()=>plPrev(),
+ piImport:async(d,el)=>{const own=$('#piOwner').value,cat=$('#piCat').value,R=(S.pl||[]).filter(r=>!r.err);if(!own)return toast(L2('اختر الشركة','Choose the company'));if(!R.length)return;
+  el.disabled=true;let n=0;try{const TS=firebase.firestore.FieldValue.serverTimestamp();for(const r of R){const cp=r.src?specCopy(r.src):{tags:[],pset:C.setOf(cat,[])};
+    await db.collection('products').add({...cp,cat,brand:r.brand,model:r.model,price:r.price,stock:'in',thumb:(r.src&&r.src.thumb)||'',datasheet:cp.datasheet||'',verified:false,dsOk:false,certs:[],certOk:[],ownerId:own,priceAt:TS,created:TS,quick:!r.src,...(r.src?{copiedFrom:r.src.id}:{})});n++}
+   toast(L2(`تم استيراد ${n} منتج ✅`,`Imported ${n} products ✅`));$('#piText').value='';$('#piPrev').innerHTML='';S.pl=[]}catch(e){toast(e.message+` (${n})`);el.disabled=false}},
+ mcMove:async d=>{const to=($('#mv-'+d.id)||{}).value;if(!to)return toast(L2('اختر حساب التاجر','Choose the dealer account'));const ps=S.prods.filter(p=>p.ownerId==d.id),u=S.users.find(x=>x.id==to)||{};
+  if(!confirm(L2(`نقل ${ps.length} منتج إلى «${u.name||''}» وحذف الشركة المؤقتة؟`,`Move ${ps.length} products to "${u.name||''}" and remove the temporary company?`)))return;
+  try{for(const p of ps){await db.doc('products/'+p.id).update({ownerId:to});await db.doc('photos/'+p.id).update({ownerId:to}).catch(()=>{})}await db.doc('users/'+d.id).delete();toast('✅')}catch(e){toast(e.message)}},
  admgo:d=>{const e=document.getElementById('adm-'+d.s);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},
  theme:()=>{const d=isDark()?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.theme=d}catch(e){}setTcm();render()},
  open:d=>go('p-'+d.id),
@@ -1315,7 +1397,7 @@ const A={
    const TS=firebase.firestore.FieldValue.serverTimestamp();
    const CL=(v.certs||[]).map(c=>({k:c.k,st:c.st,lab:c.lab||'',img:c.st=='certified'&&c.hasImg})),CF=(v.certs||[]).filter(c=>c.file&&c.st=='certified');delete v.certs;
    const upCerts=async pid=>{for(const c of CF){const img=await shrink(c.file,1400,160);await db.doc('certs/'+pid+'_'+c.k).set({pid,ownerId:S.me.uid,k:c.k,lab:c.lab,img,approved:false,created:TS})}};
-   if(S.edit){const old=S.prods.find(x=>x.id==S.edit),upd={...v,cat:S.cat,pset:curSet(),datasheet:ds,updated:TS},nz=x=>x===''||x==null||(Array.isArray(x)&&!x.length)?null:x;
+   if(S.edit){const old=S.prods.find(x=>x.id==S.edit),upd={...v,cat:S.cat,pset:curSet(),datasheet:ds,updated:TS,quick:false},nz=x=>x===''||x==null||(Array.isArray(x)&&!x.length)?null:x;
     if(thumb)upd.thumb=thumb;if(+v.price!==old.price)upd.priceAt=TS;
     const FREE=['price','stock','warranty','certs'],ch=C.fieldsAll(curSet()).some(f=>!FREE.includes(f.k)&&JSON.stringify(nz(old[f.k]))!==JSON.stringify(nz(v[f.k])))||JSON.stringify(old.tags||[])!==JSON.stringify(v.tags);
     if(ch&&!isAdmin()&&(old.verified||old.dsOk)){upd.verified=false;upd.dsOk=false;toast(t('resetV'))}
