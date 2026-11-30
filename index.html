@@ -39,6 +39,7 @@ header{box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .hero{text-align:center;padding:26px 10px 16px;background:linear-gradient(135deg,#0b6b4f,#1fa273);color:#fff;border-radius:16px;margin-bottom:14px}
 .hero h1{margin:0 0 6px;font-size:clamp(22px,4vw,32px)}.hero p{margin:0;opacity:.92}
 .calc{max-width:820px}
+.fld .sug{background:#fff8e1;border-color:#e0a800}.ownp{background:#eef5fb;border:1px solid #bcd6ef;border-radius:12px;padding:8px 10px}.ownnew[hidden]{display:none}.ownnew{margin-top:6px}
 .qsrc{background:#e9f6f0;border-radius:12px;padding:8px 10px;margin:4px 0 8px}.qsrc button{display:block;width:100%;text-align:start;margin-top:6px}.qsrc button.on{border-color:var(--g);background:#d7f5e4;font-weight:700}.qsrc small{opacity:.7}
 .tag.awd{background:#fff3cd;color:#7a5200;font-weight:700;cursor:pointer}.admt{margin:0 0 10px}.admt summary{cursor:pointer;font-weight:700;padding:8px 4px}.admt textarea{width:100%;box-sizing:border-box}
 .pit th,.pit td{font-size:12.5px}.pit tr.bad td{color:#b3261e}.mvb{margin-top:6px}.mvb .row2{align-items:center}
@@ -327,6 +328,8 @@ small.warn{color:#9a6700;opacity:1}
 :root[data-theme=dark] .form{background:#19221f}
 :root[data-theme=dark] :focus-visible{outline:3px solid #f5a623}
 :root[data-theme=dark] .hero{background:linear-gradient(135deg,#0b6b4f,#1fa273);color:#fff}
+:root[data-theme=dark] .fld .sug{background:#3a3116;border-color:#e0a800}
+:root[data-theme=dark] .ownp{background:#142635;border:1px solid #2b3e50}
 :root[data-theme=dark] .qsrc{background:#173929}
 :root[data-theme=dark] .qsrc button.on{border-color:var(--g);background:#1a442c}
 :root[data-theme=dark] .tag.awd{background:#443a1a;color:#ebd7ad}
@@ -1063,7 +1066,7 @@ const specCopy=p=>{const o={tags:p.tags||[],pset:pset(p)};C.fieldsAll(pset(p)).f
 const qSug=()=>{const f=$('#qform'),el=$('#qsug');if(!f||!el)return;const cat=(f.querySelector('[name=qcat]:checked')||{}).value||S.cat,L=specSrc(cat,f.elements.brand.value,f.elements.model.value);
  if(S.qsrc&&!L.some(p=>p.id==S.qsrc))S.qsrc=null;
  el.innerHTML=L.length?`<div class=qsrc><b>📋 ${L2('موديل موجود في الموقع — انسخ مواصفاته بضغطة:','This model is already on the site — copy its specs in one tap:')}</b>${L.map(p=>`<button type=button class="${S.qsrc==p.id?'on':''}" data-a=qpick data-id=${p.id}>${S.qsrc==p.id?'✅':'📋'} ${esc(p.brand)} ${esc(p.model)} ${p.verified?`<small>✓ ${t('verified')}</small>`:''}</button>`).join('')}</div>`:(nrm(f.elements.model.value)?`<p class=note>${L2('لا يوجد هذا الموديل في الموقع بعد. سيُنشر بدون مواصفات، ويمكنك إكمالها لاحقاً من «منتجاتي».','This model is not on the site yet. It will be published without specs; you can complete them later from "My products".')}</p>`:'')};
-const vQuick=()=>`<form id=qform class=form onsubmit="return false"><datalist id=bl>${C.brands.map(b=>`<option>${b}</option>`).join('')}</datalist>${qTabs()}
+const vQuick=()=>`<form id=qform class=form onsubmit="return false"><datalist id=bl>${C.brands.map(b=>`<option>${b}</option>`).join('')}</datalist>${qTabs()}${ownerPick()}
  <p class=note>⚡ ${L2('أضف منتجك بأقل من دقيقة: الاسم والسعر وصورة فقط. المواصفات تُنسخ تلقائياً إن كان الموديل موجوداً، أو تكملها لاحقاً.','Add your product in under a minute: name, price and a photo. Specs are copied automatically if the model already exists, or you can complete them later.')}</p>
  <div class=fld><label>${t('cat2')} *</label>${C.taxonomy.map(x=>`<label class="cb rad"><span>${x.icon} ${esc(x[S.lang])}</span><input type=radio name=qcat value=${x.k} ${S.cat==x.k?'checked':''}></label>`).join('')}</div>
  <div class=row2><div class=fld><label>${L2('الماركة','Brand')} *</label><input name=brand list=bl autocomplete=off></div><div class=fld><label>${L2('الموديل','Model')} *</label><input name=model autocomplete=off></div></div>
@@ -1105,8 +1108,35 @@ const prodAwards=p=>pset(p)!='battery'?[]:awardHits().filter(h=>sameish(h.r.bran
 const awTags=p=>{const T=(C.awards||{}).text?.[S.lang];return prodAwards(p).map(h=>`<span class="tag awd" data-a=view data-v=awards>${h.pl==1?'🏆':'🥈'} ${h.pl==1?L2('الفائز','Winner'):L2('الوصيف','Runner-up')} ${C.awards.year}: ${esc(T?T[h.k].h:h.k)}</span>`).join(' ')};
 const coAward=u=>S.prods.some(p=>p.ownerId==u.id&&prodAwards(p).some(h=>h.pl==1));
 const coAwTag=u=>coAward(u)?`<span class="tag awd" data-a=view data-v=awards>🏆 ${L2(`يبيع الفائز بجوائز ${C.awards.year}`,`Sells a ${C.awards.year} award winner`)}</span>`:'';
+/* common values pre-filled in the full form (highlighted until the dealer changes them) */
+const SPECDEF={battery:{chem:'LFP',volt:51.2,ah:314,dod:90,cycles:6000,testDoD:80,testC:0.5,cooling:'air',comm:['CAN','RS485'],tmin:-20,tmax:55,parallel:16},
+ inverter:{itype:'hybrid',phase:'1',kw:6,mppt:2,pvVmax:500,battV:48,eff:97,ip:'IP65'},ctrl:{ctype:'mppt',battV:48,eff:98},panel:{watt:600,cell:'topcon',eff:22.5,ip:'IP68'}};
+const clrDefs=f=>f&&f.querySelectorAll('.sug').forEach(e=>{if(e.type=='checkbox')e.checked=false;else e.value=''});
+function applyDefs(f){if(!f||S.edit)return;const D=SPECDEF[curSet()];if(!D)return;let n=0;
+ for(const k in D){const els=[...f.querySelectorAll(`[name="${k}"]`)];if(!els.length)continue;
+  if(els[0].type=='checkbox'){if(!els.some(e=>e.checked)){els.forEach(e=>{e.checked=D[k].includes(e.value);e.classList.add('sug')});n++}continue}
+  const el=els[0];if(el.value===''||el.value==null){el.value=D[k];el.classList.add('sug');n++}}
+ const v=f.elements.volt,a=f.elements.ah,kw=f.elements.kwh;if(v&&a&&kw&&kw.value===''&&+v.value&&+a.value){kw.value=+(v.value*a.value/1000).toFixed(2);kw.classList.add('sug');n++}
+ if(n&&!f.querySelector('.sugn'))f.querySelector('.note')?.insertAdjacentHTML('afterend',`<p class="note sugn">🟡 ${L2('الحقول الملوّنة بالأصفر مملوءة بقيم شائعة لتسهيل الإضافة. غيّرها إن كانت مختلفة في منتجك.','Yellow fields are pre-filled with common values to save time. Change them if your product differs.')}</p>`)}
+/* admin: choose which company owns the product, or create it on the spot */
+const ownerPick=()=>!isAdmin()||S.edit?'':`<div class="fld ownp"><label>🏢 ${L2('الشركة صاحبة المنتج','Company that owns this product')} *</label><select name=owner data-own>
+ <option value="">— ${L2('اختر الشركة','Choose the company')} —</option><option value="__new">➕ ${L2('شركة جديدة (أدخل بياناتها)','New company (enter its details)')}</option>
+ ${S.users.filter(u=>u.approved&&u.id!=S.me.uid).sort((a,b)=>(a.name||'').localeCompare(b.name||'')).map(u=>`<option value=${u.id}>${u.managed?'🧑‍💼 ':''}${esc(u.name||'')} · ${nm(u.city)}</option>`).join('')}
+ <option value="${S.me.uid}">${L2('حساب الإدارة (أنا)','Admin account (me)')}</option></select>
+ <div class=ownnew hidden><div class=row2><div class=fld><label>${t('name')} *</label><input name=onName></div><div class=fld><label>${t('acct')}</label><select name=onRole>${['dealer','subdealer','installer'].map(r=>`<option value=${r}>${t(r)}</option>`).join('')}</select></div></div>
+ <div class=row2><div class=fld><label>${L2('المدينة','City')} *</label><select name=onCity>${cityOpts('')}</select></div><div class=fld><label>${t('phone')} *</label><input name=onPhone type=tel></div></div>
+ <div class=row2><div class=fld><label>${t('wnum')}</label><input name=onWa type=tel></div><div class=fld><label>${t('address')}</label><input name=onAddr></div></div>
+ <div class=row2><div class=fld><label>${L2('رابط صفحة فيسبوك الرسمية','Official Facebook page')}</label><input name=onFb dir=ltr inputmode=url placeholder="https://facebook.com/..."></div><div class=fld><label>${L2('انستغرام / تيك توك','Instagram / TikTok')}</label><input name=onIg dir=ltr inputmode=url placeholder="https://"></div></div>
+ <div class=fld><label>${t('mapsUrl')}</label><input name=onMap dir=ltr inputmode=url placeholder="https://maps.google.com/..."></div></div></div>`;
+async function ownerFor(f){if(!isAdmin())return S.me.uid;const v=f.elements.owner?f.elements.owner.value:S.me.uid;
+ if(v=='__new'){const g=k=>(f.elements[k].value||'').trim(),name=g('onName'),city=g('onCity'),phone=g('onPhone');
+  if(!name||!city||!phone)throw Error(L2('اكتب اسم الشركة ومدينتها وهاتفها','Enter the company name, city and phone'));
+  const ig=safe(g('onIg')),links={};if(safe(g('onFb')))links.facebook=safe(g('onFb'));if(ig)links[/tiktok/i.test(ig)?'tiktok':'instagram']=ig;
+  const TS=firebase.firestore.FieldValue.serverTimestamp(),r=await db.collection('users').add({role:g('onRole')||'dealer',name,city,phone,whatsapp:g('onWa')||phone,address:g('onAddr'),mapsUrl:safe(g('onMap')),brands:[],photos:[],links,approved:true,authorized:false,managed:true,created:TS,approvedAt:TS});
+  f.elements.owner.insertAdjacentHTML('beforeend',`<option value=${r.id}>🧑‍💼 ${esc(name)}</option>`);f.elements.owner.value=r.id;f.querySelector('.ownnew').hidden=true;return r.id}
+ if(!v)throw Error(L2('اختر الشركة صاحبة المنتج','Choose the company that owns this product'));return v}
 const vAdd=()=>{if(!S.me||!canSell())return `<p>${t('need')}</p>`;if(!S.edit&&S.qa!==0){setTimeout(qSug,0);return vQuick()}
- return `<form id=pform class=form onsubmit="return false"><datalist id=bl>${C.brands.map(b=>`<option>${b}</option>`).join('')}</datalist>${qTabs()}${S.edit?`<div class=note style="margin:0 0 8px"><b>✎ ${t('editing')}</b> ${esc((S.prods.find(x=>x.id==S.edit)||{}).brand||'')} <button type=button data-a=cancelEdit>${t('cancel')}</button></div>`:''}
+ return `<form id=pform class=form onsubmit="return false"><datalist id=bl>${C.brands.map(b=>`<option>${b}</option>`).join('')}</datalist>${qTabs()}${ownerPick()}${S.edit?`<div class=note style="margin:0 0 8px"><b>✎ ${t('editing')}</b> ${esc((S.prods.find(x=>x.id==S.edit)||{}).brand||'')} <button type=button data-a=cancelEdit>${t('cancel')}</button></div>`:''}
  <div class=fld><label>${t('cat2')} *</label>${C.taxonomy.map(x=>`<label class="cb rad"><span>${x.icon} ${esc(x[S.lang])}</span><input type=radio name=cat value=${x.k} ${S.cat==x.k?'checked':''}></label>`).join('')}</div>
  <div class=fld><label>${t('pickTags')} *</label>${catOf(S.cat).groups.map(g=>`<div class=gh>${esc(g[S.lang])}</div>${g.items.map(i=>`<label class=cb><input type=checkbox name=tags value="${i[0]}" ${S.tags.includes(i[0])?'checked':''}> ${esc(i[S.lang=='ar'?1:2])}</label>`).join('')}`).join('')}<small id=e_tags></small></div>
  <p class=note>${t('optNote')}</p>${C.fieldsAll(curSet()).map(fld).join('')}
@@ -1263,10 +1293,11 @@ const V={awards:vAwards,guide:vGuide,mine:vMine,home:vHome,profile:vProf,product
 function render(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
  const NAVI={home:['🏠','nb'],products:['🛒','nb'],news:['📰','nb'],directory:['📇','nb'],compare:['⚖️','nb'],mine:['📦','ns'],add:['➕','na'],profile:['👤','ns'],admin:['🛠️','nx'],login:['🔑','nl']};
 const nav=(v,k)=>`<button class="hb ${(NAVI[v]||['','nb'])[1]} ${S.view==v?'act':''}" data-a=view data-v=${v}><i>${(NAVI[v]||[''])[0]}</i>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</button>`;
- $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v71</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
+ $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v72</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
  const app=$('#app');app.innerHTML=(fbErr?`<p style="padding:10px;background:#fff3cd;border-radius:10px;margin:0 0 10px">⚠ ${S.lang=='ar'?'لم يتم ربط Firebase بعد — عدّل إعدادات firebase في config.js':'Firebase is not connected — fill in the firebase settings in config.js'}<br><small dir=ltr>${esc(fbErr)}</small></p>`:'')+(S.ready||!['home','products','detail'].includes(S.view)?V[S.view]():skel());
  if(S.anim){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');S.anim=0}
  if(S.fill&&S.view=='add'){const fm=$('#pform');fillForm(fm,S.fill);S.fill=null;paint2(fm,validate(curSet(),collect(fm),peers(collect(fm))))}
+ if(S.view=='add'&&!S.edit)applyDefs($('#pform'));
  if(S.view=='detail'){const dp=S.prods.find(x=>x.id==S.pid);if(dp)trk('views',dp.id,dp.ownerId)}
  if(['profile','mine'].includes(S.view)){loadStats();fillPS()}
  if(S.view=='admin')loadAdminCerts();
@@ -1280,11 +1311,11 @@ function autoKwh(form){if(curSet()!='battery')return;const g=n=>parseFloat(form.
  if(raw===''||isNaN(cur)||Math.abs(cur-k)/k>(C.limits.kwhTol||.05)){el.value=k;form.dataset.kfix=raw===''?`تم حساب الطاقة تلقائياً: ${V} × ${A} ÷ 1000 = ${k} kWh|||Energy was calculated automatically: ${V} × ${A} ÷ 1000 = ${k} kWh`:`الرقم الذي كتبته (${raw}) لا يطابق الجهد × السعة، فتم ضبطه إلى ${k} kWh. إن كان غير صحيح فراجع الجهد والسعة.|||The value you typed (${raw}) does not match voltage × capacity, so it was set to ${k} kWh. If that looks wrong, re-check voltage and capacity.`}else delete form.dataset.kfix}
 function paint2(form,r){for(const f of [...C.fieldsAll(curSet()),{k:'tags'}]){const el=form.querySelector('#e_'+f.k);if(!el)continue;const x=r.e[f.k],w=r.w[f.k],showE=x&&(!x.req||form.dataset.sub),kf=f.k=='kwh'&&form.dataset.kfix&&!showE&&!w?form.dataset.kfix.split('|||'):null;
  el.className=showE?(x.req?'err rq':'err'):(w||kf)?'warn':'';el.innerHTML=showE?`${x.ar}<br>${x.en}`:w?`⚠ ${w.ar}<br>${w.en}`:kf?`ℹ️ ${kf[0]}<br>${kf[1]}`:''}}
-document.addEventListener('input',e=>{if(e.target.classList?.contains('bad')){e.target.classList.remove('bad');e.target.closest('.fld')?.querySelector('.ferr')?.remove()}if(e.target.closest('#qform'))qSug();if(e.target.closest('#calc')){if(S.mp&&S.mp.on&&/^(dayA|nightA)$/.test(e.target.name))S.mp.on=0;calcRun()}if(e.target.dataset.f==='q'){clearTimeout(S.dt);S.dt=setTimeout(()=>setF(e.target),200)}const f=e.target.closest('#pform');if(f&&e.target.name!='cat')paint2(f,validate(curSet(),collect(f),peers(collect(f))))});
+document.addEventListener('input',e=>{if(e.target.classList?.contains('bad')){e.target.classList.remove('bad');e.target.closest('.fld')?.querySelector('.ferr')?.remove()}if(e.target.classList&&e.target.classList.contains('sug')){if(e.target.type=='checkbox')e.target.closest('form').querySelectorAll(`[name="${e.target.name}"]`).forEach(x=>x.classList.remove('sug'));else e.target.classList.remove('sug')}if(e.target.dataset&&e.target.dataset.own!==undefined){const b=e.target.closest('.ownp').querySelector('.ownnew');b.hidden=e.target.value!='__new'}if(e.target.closest('#qform'))qSug();if(e.target.closest('#calc')){if(S.mp&&S.mp.on&&/^(dayA|nightA)$/.test(e.target.name))S.mp.on=0;calcRun()}if(e.target.dataset.f==='q'){clearTimeout(S.dt);S.dt=setTimeout(()=>setF(e.target),200)}const f=e.target.closest('#pform');if(f&&e.target.name!='cat')paint2(f,validate(curSet(),collect(f),peers(collect(f))))});
 document.addEventListener('change',e=>{const el=e.target;
- if(el.name=='cat'&&el.closest('#pform')){const d=loose(el.closest('#pform'));S.cat=el.value;S.tags=[];render();fillForm($('#pform'),d)}
+ if(el.name=='cat'&&el.closest('#pform')){clrDefs(el.closest('#pform'));const d=loose(el.closest('#pform'));S.cat=el.value;S.tags=[];render();fillForm($('#pform'),d);applyDefs($('#pform'))}
  else if(el.name=='tags'&&el.closest('#pform')){const f=el.closest('#pform'),nt=[...f.querySelectorAll('[name=tags]:checked')].map(x=>x.value);
-  if(C.setOf(S.cat,nt)!=curSet()){const d=loose(f);S.tags=nt;render();fillForm($('#pform'),d)}else{S.tags=nt;paint2(f,validate(curSet(),collect(f),peers(collect(f))))}}
+  if(C.setOf(S.cat,nt)!=curSet()){clrDefs(f);const d=loose(f);S.tags=nt;render();fillForm($('#pform'),d);applyDefs($('#pform'))}else{S.tags=nt;paint2(f,validate(curSet(),collect(f),peers(collect(f))))}}
  else if(el.dataset.f!==undefined&&el.dataset.f!=='q')setF(el);
  else if(el.dataset.stk!==undefined){db.doc('products/'+el.dataset.id).update({stock:el.value,stockAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>toast(t('saved'))).catch(e=>toast(e.message))}
  else if(el.dataset.prc!==undefined){const x=+el.value;if(!(x>0)){toast(t('fix'));return}el.blur();db.doc('products/'+el.dataset.id).update({price:x,priceAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>toast(t('saved'))).catch(e=>toast(e.message))}
@@ -1327,11 +1358,11 @@ const A={
  qpick:d=>{S.qsrc=S.qsrc==d.id?null:d.id;qSug()},
  qsave:async(d,el)=>{const f=$('#qform').elements,cat=($('#qform [name=qcat]:checked')||{}).value||S.cat,brand=f.brand.value.trim(),model=f.model.value.trim(),price=+f.price.value;
   if(!brand||!model||!(price>0))return toast(L2('اكتب الماركة والموديل والسعر','Enter brand, model and price'));
-  el.disabled=true;try{const fi=f.photo.files[0],src=S.qsrc&&S.prods.find(x=>x.id==S.qsrc),cp=src?specCopy(src):{tags:[],pset:C.setOf(cat,[])},TS=firebase.firestore.FieldValue.serverTimestamp();
+  el.disabled=true;try{const oid=await ownerFor($('#qform')),fi=f.photo.files[0],src=S.qsrc&&S.prods.find(x=>x.id==S.qsrc),cp=src?specCopy(src):{tags:[],pset:C.setOf(cat,[])},TS=firebase.firestore.FieldValue.serverTimestamp();
    const thumb=fi?await shrink(fi,360,18):(src&&src.thumb)||'',ph=fi?[await shrink(fi,900,80)]:[];
-   const ref=await db.collection('products').add({...cp,cat,brand,model,price,stock:f.stock.value,thumb,datasheet:cp.datasheet||'',verified:false,dsOk:false,certs:[],certOk:[],ownerId:S.me.uid,priceAt:TS,created:TS,quick:!src,...(src?{copiedFrom:src.id}:{})});
-   if(ph.length)await db.doc('photos/'+ref.id).set({ownerId:S.me.uid,list:ph});
-   S.qsrc=null;toast(L2('تم نشر المنتج ✅','Product published ✅'));go('mine')}catch(e){toast(e.message);el.disabled=false}},
+   const ref=await db.collection('products').add({...cp,cat,brand,model,price,stock:f.stock.value,thumb,datasheet:cp.datasheet||'',verified:false,dsOk:false,certs:[],certOk:[],ownerId:oid,priceAt:TS,created:TS,quick:!src,...(src?{copiedFrom:src.id}:{})});
+   if(ph.length)await db.doc('photos/'+ref.id).set({ownerId:oid,list:ph});
+   S.qsrc=null;toast(L2('تم نشر المنتج ✅','Product published ✅'));go(oid==S.me.uid?'mine':'p-'+ref.id)}catch(e){toast(e.message);el.disabled=false}},
  mcAdd:async(d,el)=>{const v=k=>($('#'+k).value||'').trim(),name=v('mcName'),city=v('mcCity'),phone=v('mcPhone');if(!name||!city||!phone)return toast(L2('اكتب الاسم والمدينة والهاتف','Enter name, city and phone'));
   el.disabled=true;try{const TS=firebase.firestore.FieldValue.serverTimestamp();await db.collection('users').add({role:v('mcRole'),name,city,phone,whatsapp:v('mcWa')||phone,address:v('mcAddr'),brands:v('mcBrands').split(/[,،]/).map(x=>x.trim()).filter(Boolean),photos:[],links:{},approved:true,authorized:false,managed:true,created:TS,approvedAt:TS});
    ['mcName','mcPhone','mcWa','mcAddr','mcBrands'].forEach(k=>$('#'+k).value='');toast(L2('تمت إضافة الشركة ✅','Company added ✅'))}catch(e){toast(e.message)}el.disabled=false},
@@ -1391,7 +1422,7 @@ const A={
  save:async(d,el)=>{const form=$('#pform');form.dataset.sub=1;autoKwh(form);const v=collect(form),r=validate(curSet(),v,peers(v));paint2(form,r);
   if(Object.keys(r.e).length){toast(t('fix'));form.querySelector('.err')?.scrollIntoView({block:'center'});return}
   el.disabled=true;
-  try{const fl=[...form.elements.photos.files].slice(0,6),ph=await Promise.all(fl.map((x,i)=>shrink(x,900,80))),thumb=fl[0]?await shrink(fl[0],360,18):'',ds=safe(form.elements.ds.value);
+  try{const oid=S.edit?null:await ownerFor(form),fl=[...form.elements.photos.files].slice(0,6),ph=await Promise.all(fl.map((x,i)=>shrink(x,900,80))),thumb=fl[0]?await shrink(fl[0],360,18):'',ds=safe(form.elements.ds.value);
    if(ph.reduce((a,b)=>a+b.length,0)>850000)throw Error(S.lang=='ar'?'الصور كبيرة جداً، قلّل عددها':'Photos too large, use fewer');
    for(const f of C.fieldsAll(curSet()))if(f.type=='num')v[f.k]=v[f.k]===''?null:+v[f.k];
    const TS=firebase.firestore.FieldValue.serverTimestamp();
@@ -1405,10 +1436,10 @@ const A={
     await db.doc('products/'+S.edit).update(upd);
     if(curSet()=='battery'){for(const o of normCerts(old).filter(o=>o.img)){const n=CL.find(c=>c.k==o.k);if(!n||n.st!='certified')db.doc('certs/'+S.edit+'_'+o.k).delete().catch(()=>{});else if(n.lab!==(o.lab||'')&&!CF.some(c=>c.k==o.k))db.doc('certs/'+S.edit+'_'+o.k).update({lab:n.lab,approved:false}).catch(()=>{})}await upCerts(S.edit)}if(ph.length)await db.doc('photos/'+S.edit).set({ownerId:old.ownerId,list:ph});
     const bk=isAdmin()&&old.ownerId!=S.me.uid?'admin':'mine';S.edit=null;S.tags=[];go(bk);return}
-   const ref=await db.collection('products').add({...v,cat:S.cat,pset:curSet(),thumb,datasheet:ds,verified:false,dsOk:false,certs:CL,certOk:[],ownerId:S.me.uid,priceAt:TS,created:TS});
+   const ref=await db.collection('products').add({...v,cat:S.cat,pset:curSet(),thumb,datasheet:ds,verified:false,dsOk:false,certs:CL,certOk:[],ownerId:oid,priceAt:TS,created:TS});
    await upCerts(ref.id);
-   if(ph.length)await db.doc('photos/'+ref.id).set({ownerId:S.me.uid,list:ph});
-   S.tags=[];go('products')}catch(e){toast(e.message);el.disabled=false}},
+   if(ph.length)await db.doc('photos/'+ref.id).set({ownerId:oid,list:ph});
+   S.tags=[];go(oid==S.me.uid?'products':'p-'+ref.id)}catch(e){toast(e.message);el.disabled=false}},
  ap:d=>db.doc('users/'+d.id).update({approved:true,approvedAt:TS}),
  au:d=>db.doc('users/'+d.id).update({authorized:!S.users.find(u=>u.id==d.id).authorized}),
  rej:async d=>{const ar=S.lang=='ar',u=S.users.find(x=>x.id==d.id)||{},ps=S.prods.filter(p=>p.ownerId==d.id);
