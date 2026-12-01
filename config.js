@@ -411,8 +411,6 @@ function validate(set, v, peers = []) {
   if (Array.isArray(v.certs)) for (const c of v.certs) {
     const T = CONFIG.certTags.find(x => x.k === c.k), nm = T ? T.label : c.k;
     if (!c.st) E("certs", `اختر حالة الشهادة «${nm}»`, `Pick a status for “${nm}”`);
-    else if (c.st === "certified" && !c.lab) E("certs", `الشهادة «${nm}»: اكتب اسم المختبر`, `“${nm}”: enter the lab name`);
-    else if (c.st === "certified" && !c.hasImg) E("certs", `الشهادة «${nm}»: ارفع صورة الشهادة`, `“${nm}”: upload the certificate image`);
   }
 
   if (set === "battery") {
