@@ -57,7 +57,7 @@ const CONFIG = {
       { k:"tmin", type:"num", neg:1, ar:"أدنى حرارة تشغيل", en:"Min operating temp", unit:"°C" },
       { k:"tmax", type:"num", neg:1, ar:"أعلى حرارة تشغيل", en:"Max operating temp", unit:"°C" },
       { k:"comm", type:"multi", ar:"الاتصال", en:"Communication", opts:[["CAN"],["RS485"],["RS232"],["Bluetooth"],["WiFi"]] },
-      { k:"cooling", type:"sel", ar:"التبريد", en:"Cooling", opts:[["air","هوائي","Air"],["liquid","سائل","Liquid"]] },
+      { k:"cooling", type:"sel", ar:"التبريد", en:"Cooling", opts:[["natural","تبريد طبيعي (حمل حراري)","Natural convection"],["air","هوائي","Air"],["liquid","سائل","Liquid"]] },
       { k:"fire", type:"sel", ar:"إطفاء الحريق", en:"Fire suppression", opts:[["none","بدون","None"],["aerosol","إيروسول مدمج","Built-in aerosol"],["optional","اختياري","Optional"]] },
       { k:"certs", type:"certs", ar:"الشهادات", en:"Certifications" },
       { k:"parallel", type:"num", ar:"أقصى عدد على التوازي", en:"Max units in parallel", better:"hi", max:100 },
