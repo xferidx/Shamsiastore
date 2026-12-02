@@ -205,7 +205,12 @@ CONFIG.library = [
   ...[[8,190,2],[10,220,2],[12,250,3]].map(([kw,a,mppt]) => ({
     cat:"inverter", brand:"Solax", model:`X1-Lite-${kw}K-LV`, ds:"https://www.solaxpower.com/uploads/file/solax-x1-lite-lv-datasheet-en.pdf",
     note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 6 ملي ثانية · −25…60°م ويخفّض فوق 45°م · IP65 · IEC 62109`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 2× rated power for 10 s · < 6 ms switch-over · −25…60 °C, derating above 45 °C · IP65 · IEC 62109` },
-    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:600, battV:48, eff:97.6, comm:["CAN","RS485"], ip:"IP65", kg:38.5 } }))
+    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:600, battV:48, eff:97.6, comm:["CAN","RS485"], ip:"IP65", kg:38.5 } })),
+  // Growatt SPM 8000/10000TL-HU: single-phase 48 V hybrid (Growatt datasheet via pretapower.com)
+  ...[["SPM 8000TL-HU",8,165],["SPM 10000TL-HU",10,200]].map(([m,kw,a]) => ({
+    cat:"inverter", brand:"Growatt", model:m, ds:"https://www.pretapower.com/wp-content/uploads/2025/09/Datasheet-of-SPM-8000-10000TL-HU-Growatt-Hybrid-Solar-Inverter.pdf",
+    note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · 150% لمدة 5 ثوانٍ · تحويل أقل من 10 ملي ثانية · −25…60°م ويخفّض فوق 45°م · حتى 6 أجهزة على التوازي · IP65 · ضمان 10 سنوات`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 150% for 5 s · < 10 ms switch-over · −25…60 °C, derating above 45 °C · up to 6 in parallel · IP65 · 10-year warranty` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt:3, pvVmax:600, battV:48, eff:97.5, comm:["CAN","RS485","WiFi"], ip:"IP65", kg:48.84 } }))
 ];
 CONFIG.itemOf = k => { for (const c of CONFIG.taxonomy) for (const g of c.groups) for (const i of g.items) if (i[0] === k) return i; return null; };
 CONFIG.setOf = (cat, tags) => { const s = new Set((tags || []).map(k => (CONFIG.itemOf(k) || [])[3] || cat)); return (!s.size || s.has(cat)) ? cat : [...s][0]; };
