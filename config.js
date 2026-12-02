@@ -190,7 +190,22 @@ CONFIG.library = [
   ...[["PV3900-8048",8,100,"24 kVA"],["PV3900-10048",10,200,"30 kVA"],["PV3900-12048",12,200,"36 kVA"]].map(([m,kw,a,sg]) => ({
     cat:"inverter", brand:"Must", model:m, ds:"https://www.mustsolar.com/product/pv3900-series-8-12kw/",
     note:{ ar:`منفصل (أوف قريد) تردد منخفض 48 فولت · شاحن شمسي ${a} أمبير · ذروة ${sg} لتشغيل المحركات · تحويل 10 ملي ثانية · كفاءة الانفرتر أكثر من 88% · 0…50°م · حتى 3 أجهزة على التوازي`, en:`Off-grid low-frequency 48 V · ${a} A solar charger · ${sg} surge for motor starts · 10 ms transfer · inverter efficiency >88% · 0…50 °C · up to 3 in parallel` },
-    specs:{ itype:"offgrid", phase:"1", kw, mppt:1, pvVmax:250, battV:48, eff:88 } }))
+    specs:{ itype:"offgrid", phase:"1", kw, mppt:1, pvVmax:250, battV:48, eff:88 } })),
+  // Growatt SPH 4000-10000TL3 BH: three-phase hybrid for high-voltage batteries 100-550 V (Growatt datasheet)
+  ...[[4,97.6],[5,97.8],[6,98],[7,98.2],[8,98.2],[10,98.2]].map(([kw,eff]) => ({
+    cat:"inverter", brand:"Growatt", model:`SPH ${kw*1000}TL3 BH`, ds:"https://growatt.tech/wp-content/uploads/2023/02/Growatt-sph-8000TL3-BH-8000W-inverter-datasheet-tr.pdf",
+    note:{ ar:"هجين ثلاثي الطور لبطاريات عالية الجهد (100–550 فولت) وليس 48 فولت · تيار البطارية 25 أمبير · تحويل أقل من 0.5 ثانية · −25…60°م · تبريد طبيعي · IP65", en:"Three-phase hybrid for high-voltage batteries (100–550 V), not 48 V · 25 A battery current · < 0.5 s switch-over · −25…60 °C · natural cooling · IP65" },
+    specs:{ itype:"hybrid", phase:"3", kw, mppt:2, pvVmax:1000, eff, comm:["CAN","RS485","RS232"], ip:"IP65", kg:28 } })),
+  // SRNE ASF4880S180-H / ASF48100S200-H: single-phase off-grid 48 V (official SRNE datasheet V1.0)
+  ...[["ASF4880S180-H",8,180,"5HP"],["ASF48100S200-H",10,200,"6HP"]].map(([m,kw,a,hp]) => ({
+    cat:"inverter", brand:"SRNE", model:m, ds:"https://www.srnesolar.com/userfiles/files/2024/09/11/SRNE_ASF%20series_48V_8~10kW_EU_Solar%20storage%20inverter_Datasheet_V1.0.pdf",
+    note:{ ar:`منفصل (أوف قريد) 48 فولت · شحن ${a} أمبير · ضعف القدرة (يشغّل محرك ${hp}) · تحويل 10 ملي ثانية · كفاءة 92% · −10…55°م ويخفّض فوق 45°م · IP20 للداخل فقط · ضمان سنتين`, en:`Off-grid 48 V · ${a} A charging · 2× power (runs a ${hp} motor) · 10 ms switch · 92% efficiency · −10…55 °C, derating above 45 °C · IP20 indoor only · 2-year warranty` },
+    specs:{ itype:"offgrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, eff:92, comm:["CAN","RS485"], ip:"IP20", kg:27 } })),
+  // Solax X1-Lite-LV 8/10/12 kW: single-phase 48 V hybrid (official solaxpower.com datasheet V1.5)
+  ...[[8,190,2],[10,220,2],[12,250,3]].map(([kw,a,mppt]) => ({
+    cat:"inverter", brand:"Solax", model:`X1-Lite-${kw}K-LV`, ds:"https://www.solaxpower.com/uploads/file/solax-x1-lite-lv-datasheet-en.pdf",
+    note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 6 ملي ثانية · −25…60°م ويخفّض فوق 45°م · IP65 · IEC 62109`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 2× rated power for 10 s · < 6 ms switch-over · −25…60 °C, derating above 45 °C · IP65 · IEC 62109` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:600, battV:48, eff:97.6, comm:["CAN","RS485"], ip:"IP65", kg:38.5 } }))
 ];
 CONFIG.itemOf = k => { for (const c of CONFIG.taxonomy) for (const g of c.groups) for (const i of g.items) if (i[0] === k) return i; return null; };
 CONFIG.setOf = (cat, tags) => { const s = new Set((tags || []).map(k => (CONFIG.itemOf(k) || [])[3] || cat)); return (!s.size || s.has(cat)) ? cat : [...s][0]; };
