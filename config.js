@@ -140,6 +140,29 @@ const CONFIG = {
   ]
 };
 CONFIG.fields.acc = CONFIG.fields.mount;
+/* ===== Inverter Awards 2026: 8 kW single-phase 48 V class. Every value is copied from the official datasheet in CONFIG.library.
+   null = not stated in the datasheet (scores 0 for that point). The ranking is computed from these rows. ===== */
+CONFIG.invAwards = {
+  year: 2026,
+  // heat: "full" = datasheet states full power above 45 °C; "45" = derating above 45 °C; null = no derating stated
+  rows: [
+   { brand:"Sungrow", model:"MG8RL", tmax:60, heat:"full", ovl:[2,10], eff:97.6, sw:4, bat:190, ip:"IP65", war:null, par:null, certs:"IEC 62109-1/-2, IEC 62116, IEC 61727" },
+   { brand:"Horizon", model:"HZ8000-ES-C10", alias:"GoodWe GW8000-ES-C10", tmax:60, heat:null, ovl:[2,10], eff:97.6, sw:4, bat:160, ip:"IP66", war:null, par:6, certs:null },
+   { brand:"Solax", model:"X1-Lite-8K-LV", tmax:60, heat:"45", ovl:[2,10], eff:97.6, sw:6, bat:190, ip:"IP65", war:null, par:3, certs:"IEC 62109-1/-2, IEC 62116, IEC 61727" },
+   { brand:"Deye", model:"SUN-8K-SG01LP1", tmax:60, heat:"45", ovl:[2,10], eff:97.6, sw:null, bat:190, ip:"IP65", war:5, par:16, certs:"IEC 62109-1/-2, UL 1741" },
+   { brand:"Solis", model:"S6-EH1P8K-L-PLUS", tmax:60, heat:null, ovl:[2,10], eff:96.2, sw:4, bat:190, ip:"IP66", war:null, par:null, certs:"IEC 62109-1/-2, IEC 62116, IEC 61727" },
+   { brand:"Chisage", model:"Jup-8G1-LE", tmax:60, heat:"45", ovl:[2,10], eff:97.9, sw:null, bat:190, ip:"IP65", war:null, par:20, certs:"IEC 62109-1/-2" },
+   { brand:"Growatt", model:"SPM 8000TL-HU", tmax:60, heat:"45", ovl:[1.5,5], eff:97.5, sw:10, bat:165, ip:"IP65", war:10, par:6, certs:"CE, G99" },
+   { brand:"iTel", model:"IPV-8K48U", tmax:55, heat:"45", ovl:[2,5], eff:93, sw:10, bat:160, ip:"IP54", war:3, par:9, certs:"IEC 62109-1/-2, IEC 61683" },
+   { brand:"SRNE", model:"ASF4880S180-H", tmax:55, heat:"45", ovl:[2,null], eff:92, sw:10, bat:180, ip:"IP20", war:2, par:null, certs:"IEC 62109-1/-2, UL 1741", offgrid:true }
+  ],
+  articles: {
+   "Sungrow MG8RL": "اخترنا سنغرو MG8RL في المركز الأول لأنه الانفرتر الوحيد في هذه الفئة الذي تذكر ورقة بياناته الرسمية صراحةً أنه يعطي **القدرة الكاملة 100% حتى في درجات حرارة أعلى من 45°م**، بينما تخفّض بقية الانفرترات قدرتها في هذه الحرارة أو لا تذكر ذلك. وهذا هو الأهم في صيف العراق. كما يتحمّل **ضعف قدرته لمدة 10 ثوانٍ** لتشغيل المكيفات والماطورات، وينتقل إلى البطارية خلال **4 ملي ثانية أو أقل** فلا تنطفئ الأجهزة عند انقطاع الكهرباء، ويشحن البطارية بتيار **190 أمبير** مع 3 مداخل MPPT للألواح. وتأتي من شركة مصنّفة الثانية عالمياً في تصنيف وود ماكنزي. ما ينقصه: لم تذكر الورقة مدة الضمان ولا عدد الأجهزة على التوازي، فاسأل التاجر عنها.",
+   "Horizon HZ8000-ES-C10": "حصل هورايزون HZ8000 على المركز الثاني بفضل **أعلى حماية من الغبار والماء IP66**، والانتقال إلى البطارية خلال **أقل من 4 ملي ثانية**، و**ضعف القدرة لمدة 10 ثوانٍ**، وكفاءة **97.6%**، مع إمكانية تشغيل **6 أجهزة على التوازي** وتبريد طبيعي بلا مراوح في الموديلات الصغيرة. وهو نفس جهاز غودوي GW8000 (ورقة البيانات متطابقة)، لكن هورايزون أكثر انتشاراً في العراق. ما ينقصه: تيار البطارية 160 أمبير أقل من المنافسين، والورقة لا تذكر الضمان ولا الشهادات ولا سلوكه فوق 45°م.",
+   "Solax X1-Lite-8K-LV": "جاء سولاكس X1-Lite-8K-LV ثالثاً لأنه متوازن في كل شيء: **ضعف القدرة لمدة 10 ثوانٍ**، شحن بتيار **190 أمبير**، كفاءة **97.6%**، انتقال للبطارية **أقل من 6 ملي ثانية**، وحماية **IP65** مع شهادات السلامة IEC 62109. ما ينقصه: يخفّض قدرته فوق 45°م، ويسمح بـ 3 أجهزة فقط على التوازي، والورقة لا تذكر الضمان."
+  }
+};
+
 CONFIG.fieldsAll = set => [...CONFIG.head, ...CONFIG.fields[set], ...CONFIG.tail];
 
 /* ===== Datasheet library ("memory"): known models with their official datasheet link and key specs.
