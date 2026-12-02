@@ -39,7 +39,13 @@ header{box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .hero{text-align:center;padding:26px 10px 16px;background:linear-gradient(135deg,#0b6b4f,#1fa273);color:#fff;border-radius:16px;margin-bottom:14px}
 .hero h1{margin:0 0 6px;font-size:clamp(22px,4vw,32px)}.hero p{margin:0;opacity:.92}
 .calc{max-width:820px}
-.tag.cap{background:#0b6b4f;color:#fff;font-weight:800;font-size:13px;padding:3px 10px;direction:ltr;unicode-bidi:isolate}.invpod{grid-template-columns:1fr}.invp .awb{display:flex;flex-direction:column;gap:4px}.invsrc{display:block;opacity:.75;font-size:12px;margin-bottom:4px}.invart{margin:6px 0;line-height:1.85;font-size:14px}.invp .btn,.invp button{font-size:13px;margin-top:4px}.invt td,.invt th{text-align:center;font-size:12px}.invt td:nth-child(2){text-align:start}.invt tr.top td{background:rgba(242,184,75,.12)}
+.tag.cap{background:#0b6b4f;color:#fff;font-weight:800;font-size:13px;padding:3px 10px;direction:ltr;unicode-bidi:isolate}.rvb{max-width:680px;margin:14px auto 0;background:#fff;border-radius:14px;padding:12px 14px}.rvb h3{margin:10px 0 6px}
+.rvh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hrt{border-radius:99px;padding:6px 14px;font-size:16px}.hrt.on{border-color:#e0245e;background:#fde8ee}.hrt.sm{padding:4px 10px;font-size:14px}
+.stars{color:#e0a800;letter-spacing:1px;font-size:18px}.stars.sm{font-size:14px;margin-inline-start:6px}.rva small{opacity:.7}
+.rvf{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.rvf textarea,.rvf input{width:100%;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:10px}
+.rvst{display:flex;align-items:center;gap:2px}.rvst .st{border:0!important;background:none!important;box-shadow:none!important;padding:0 3px;font-size:30px;line-height:1;color:#e0a800;cursor:pointer}.rvst small{margin-inline-start:6px;opacity:.65}
+.rvi{border-top:1px solid var(--bd);padding:8px 0}.rvi>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rvi small{opacity:.65;margin-inline-start:6px}.rvi .dng{margin-inline-start:auto;padding:3px 9px;font-size:13px}.rvi p{margin:4px 0 0;white-space:pre-wrap;line-height:1.7}
+.invpod{grid-template-columns:1fr}.invp .awb{display:flex;flex-direction:column;gap:4px}.invsrc{display:block;opacity:.75;font-size:12px;margin-bottom:4px}.invart{margin:6px 0;line-height:1.85;font-size:14px}.invp .btn,.invp button{font-size:13px;margin-top:4px}.invt td,.invt th{text-align:center;font-size:12px}.invt td:nth-child(2){text-align:start}.invt tr.top td{background:rgba(242,184,75,.12)}
 .fld .sug{background:#fff8e1;border-color:#e0a800}.ownp{background:#eef5fb;border:1px solid #bcd6ef;border-radius:12px;padding:8px 10px}.ownnew[hidden]{display:none}.ownnew{margin-top:6px}
 .cpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.cpk{display:inline-flex!important;align-items:center;gap:4px;margin:0!important;padding:5px 9px;border:1px solid var(--bd);border-radius:99px;font-size:13px}.cpk:has(input:checked){border-color:var(--g);background:#e9f6f0;font-weight:700}.cpiq{flex-basis:100%;justify-content:center}
 .qsrc{background:#e9f6f0;border-radius:12px;padding:8px 10px;margin:4px 0 8px}.qsrc button{display:block;width:100%;text-align:start;margin-top:6px}.qsrc button.on{border-color:var(--g);background:#d7f5e4;font-weight:700}.qsrc small{opacity:.7}
@@ -331,6 +337,12 @@ small.warn{color:#9a6700;opacity:1}
 :root[data-theme=dark] :focus-visible{outline:3px solid #f5a623}
 :root[data-theme=dark] .hero{background:linear-gradient(135deg,#0b6b4f,#1fa273);color:#fff}
 :root[data-theme=dark] .tag.cap{background:#0b6b4f;color:#fff}
+:root[data-theme=dark] .rvb{background:#19221f}
+:root[data-theme=dark] .hrt.on{border-color:#e0245e;background:#37151f}
+:root[data-theme=dark] .stars{color:#e4cf92}
+:root[data-theme=dark] .rvf textarea,:root[data-theme=dark] .rvf input{border:1px solid #36453e}
+:root[data-theme=dark] .rvst .st{background:none;color:#e0a800}
+:root[data-theme=dark] .rvi{border-top:1px solid #36453e}
 :root[data-theme=dark] .invt tr.top td{background:rgba(242,184,75,.12)}
 :root[data-theme=dark] .fld .sug{background:#3a3116;border-color:#e0a800}
 :root[data-theme=dark] .ownp{background:#142635;border:1px solid #2b3e50}
@@ -775,7 +787,7 @@ const stagger=r=>r&&r.querySelectorAll('.grid>.card').forEach((c,i)=>c.style.ani
 const setF=el=>{S.f[el.dataset.f]=el.value;if(el.dataset.f=='cat'){S.f.tag='';return render()}const r=$('#res');if(r){r.innerHTML=S.view=='directory'?listDir():listP();stagger(r)}};
 const reduced=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 function go(v){if(location.hash.slice(1)==v)route();else location.hash=v}
-function route(){S.rd=0;if(!S.keepEdit){if(S.edit)S.tags=[];S.edit=null}S.keepEdit=0;const h=location.hash.slice(1)||'home';if(h.startsWith('p-')){S.pid=h.slice(2);S.view='detail';loadGal(S.pid);loadCerts(S.pid)}else S.view=V[h]?h:'home';S.anim=1;render();scrollTo(0,0)}
+function route(){S.rd=0;if(!S.keepEdit){if(S.edit)S.tags=[];S.edit=null}S.keepEdit=0;const h=location.hash.slice(1)||'home';if(h.startsWith('p-')){S.pid=h.slice(2);S.view='detail';loadGal(S.pid);loadCerts(S.pid);loadRev(S.pid)}else S.view=V[h]?h:'home';S.anim=1;render();scrollTo(0,0)}
 addEventListener('hashchange',route);
 function tween(el,to,dec=0){if(!el)return;const from=parseFloat(el.dataset.v)||0;el.dataset.v=to;if(reduced()){el.textContent=to.toFixed(dec);return}
  const t0=performance.now();(function s(n){const p=Math.min(1,(n-t0)/450),e=1-Math.pow(1-p,3);el.textContent=(from+(to-from)*e).toFixed(dec);if(p<1)requestAnimationFrame(s)})(t0)}
@@ -879,6 +891,8 @@ function listen(){unsub.forEach(u=>u());unsub=[];
  unsub.push(db.collection('products').onSnapshot(s=>{S.prods=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created?.seconds||9e9)-(a.created?.seconds||9e9));S.ready=true;dr()},e=>toast(e.message)));
  const q=isAdmin()?db.collection('users'):db.collection('users').where('approved','==',true);
  unsub.push(q.onSnapshot(s=>{S.users=s.docs.map(d=>({id:d.id,...d.data()}));dr()},e=>toast(e.message)));
+ unsub.push(db.collection('hearts').onSnapshot(s=>{S.hearts={};s.docs.forEach(d=>S.hearts[d.id]=d.data().n||0);document.querySelectorAll('[data-hc]').forEach(e=>e.textContent=heartN(e.dataset.hc));const b=document.querySelector('.hrt b');if(b&&S.pid)b.textContent=heartN(S.pid)},()=>{}));
+ if(isAdmin())unsub.push(db.collection('reviews').orderBy('created','desc').limit(60).onSnapshot(s=>{S.adminRev=s.docs.map(d=>({id:d.id,...d.data()}));if(S.view=='admin'){const e=$('#admrv');if(e)e.innerHTML=admRevHtml()}},()=>{}));
  unsub.push((isAdmin()?db.collection('news'):db.collection('news').where('status','==','live')).onSnapshot(s=>{S.news=s.docs.map(d=>({id:d.id,...d.data()}));dr()},e=>{S.news=S.news||[]}))}
 auth&&auth.onAuthStateChanged(async u=>{S.me=u;S.prof=u?(await db.doc('users/'+u.uid).get()).data()||null:null;listen();render()});
 const dr=()=>{if(S.view=='admin'&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#newsAdm,.nadm'))return;if(['add','register','login','profile'].includes(S.view))return;if(S.view=='mine'&&document.activeElement&&document.activeElement.closest('#mine'))return;if(S.view=='home'&&document.activeElement?.closest('#calc'))return;render()};
@@ -1035,14 +1049,30 @@ function meterUpd(){const c=S.cr;if(!c||!$('#gfg'))return;const kw=c.peak||0,ar=
 const card=p=>{const o=own(p),on=S.cmp.includes(p.id);
  return `<div class=card data-pid=${p.id}><div class=ph><img data-a=open data-id=${p.id} src="${esc(p.thumb||'')}" alt=""><button class=eye type=button data-a=ql data-id=${p.id} aria-label="quick look">👁</button></div><b data-a=open data-id=${p.id} style="cursor:pointer">${esc(p.brand)} ${esc(p.model)}</b><div>${badges(p)}</div>${qStrip(p)}<div>${certChips(p,{max:3})}</div><div>${money(p)}</div><small class="${stale(p.priceAt||p.created)?'warn':''}">${t('priceUpd')}: ${ago(p.priceAt||p.created)}</small>
  <small>${esc(o.name||'')} ${o.authorized?`<span class="tag au">${t('auth')}</span>`:''} · ${cityLbl(o)}</small>
- <div class=bar><a class="btn wa" data-trk=wa data-pid=${p.id} data-oid=${p.ownerId} target=_blank href="${wa(o.whatsapp||o.phone)}">${t('wa')}</a>${p.noCmp||p.quick?'':`<button data-a=cmp data-id=${p.id}>${on?'✓ ':''}${t('compare')}</button>`}</div></div>`};
+ <div class=bar><a class="btn wa" data-trk=wa data-pid=${p.id} data-oid=${p.ownerId} target=_blank href="${wa(o.whatsapp||o.phone)}">${t('wa')}</a><button class="hrt sm ${hearted(p.id)?'on':''}" data-a=heart data-id=${p.id}>${hearted(p.id)?'❤️':'🤍'} <b data-hc=${p.id}>${heartN(p.id)}</b></button>${p.noCmp||p.quick?'':`<button data-a=cmp data-id=${p.id}>${on?'✓ ':''}${t('compare')}</button>`}</div></div>`};
 const listP=()=>{const f=S.f,q=(f.q||'').toLowerCase(),l=S.prods.filter(p=>(!f.cat||p.cat==f.cat)&&(!f.tag||(p.tags||[]).includes(f.tag))&&(!f.brand||p.brand==f.brand)&&inCity(own(p),f.city)&&(!q||(p.brand+' '+p.model).toLowerCase().includes(q)));
  return `<div class=grid>${l.map(card).join('')||`<p>${t('empty')}</p>`}</div>`};
 const vP=()=>bar(['q','city','cat','brand'])+`<div id=res>${listP()}</div>`;
+/* ===== Customer interactions: hearts, star ratings and comments (anonymous, name defaults to زبون) ===== */
+const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const hearted=id=>lsGet('hearted',[]).includes(id);
+const heartN=id=>Math.max(0,(S.hearts||{})[id]||0);
+const starsTxt=(n,cls)=>`<span class="${cls||'stars'}" aria-label="${n}/5">${'★'.repeat(Math.round(n))}${'☆'.repeat(5-Math.round(n))}</span>`;
+const revAvg=L=>{const r=(L||[]).filter(x=>x.stars>0);return r.length?{avg:r.reduce((a,x)=>a+x.stars,0)/r.length,n:r.length}:null};
+async function loadRev(pid){if(!db||!pid)return;try{const q=await db.collection('reviews').where('pid','==',pid).get();S.rev=S.rev||{};S.rev[pid]=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created?.seconds||9e9)-(a.created?.seconds||9e9));const el=$('#rvbox');if(el&&S.pid==pid)el.outerHTML=revBox(S.prods.find(x=>x.id==pid)||{id:pid})}catch(e){}}
+const revBox=p=>{const L=(S.rev||{})[p.id],ar=S.lang=='ar',a=revAvg(L),h=hearted(p.id);
+ return `<section id=rvbox class=rvb><div class=rvh><button class="hrt ${h?'on':''}" data-a=heart data-id=${p.id} aria-pressed=${h}>${h?'❤️':'🤍'} <b>${heartN(p.id)}</b></button>
+ ${a?`<span class=rva>${starsTxt(a.avg)} <b>${a.avg.toFixed(1)}</b> <small>(${a.n} ${ar?'تقييم':'ratings'})</small></span>`:`<span class=rva><small>${ar?'لا توجد تقييمات بعد':'No ratings yet'}</small></span>`}</div>
+ <h3>💬 ${ar?'آراء الزبائن':'Customer reviews'}</h3>
+ <div class=rvf><div class=rvst role=radiogroup aria-label="${ar?'التقييم':'Rating'}">${[1,2,3,4,5].map(i=>`<button type=button data-a=rvstar data-n=${i} class=st aria-label="${i}">☆</button>`).join('')}<small>${ar?'(اختياري)':'(optional)'}</small></div>
+ <input id=rvname maxlength=40 placeholder="${ar?'الاسم (اختياري) — يظهر «زبون» إن تركته فارغاً':'Name (optional) — shows “Customer” if empty'}">
+ <textarea id=rvtext rows=3 maxlength=500 placeholder="${ar?'اكتب رأيك أو سؤالك عن هذا المنتج…':'Write your opinion or question about this product…'}"></textarea>
+ <button class=pri data-a=rvsend data-id=${p.id}>${ar?'نشر التعليق':'Post'}</button></div>
+ <div class=rvl>${L==null?`<p class=note>…</p>`:L.length?L.map(r=>`<div class=rvi><div><b>${esc(r.name||(ar?'زبون':'Customer'))}</b>${r.stars?starsTxt(r.stars,'stars sm'):''}<small>${r.created?ago(r.created):''}</small>${isAdmin()?`<button class=dng data-a=rvdel data-id=${r.id} data-p=${p.id}>🗑</button>`:''}</div><p>${esc(r.text)}</p></div>`).join(''):`<p class=note>${ar?'كن أول من يكتب رأيه 👇':'Be the first to write a review'}</p>`}</div></section>`};
 const vD=()=>{const p=S.prods.find(x=>x.id==S.pid);if(!p)return'';const o=own(p),pr=S.prods.filter(x=>x.cat==p.cat&&key(x)==key(p)).map(x=>x.price);
  return `<button data-a=view data-v=products>←</button><div class=form><h2>${esc(p.brand)} ${esc(p.model)}</h2><div class="gal dgal">${(S.gal[p.id]||(p.thumb?[p.thumb]:[])).map((u,i)=>`<img src="${esc(u)}" alt="" data-a=lbu data-g=${p.id} data-i=${i}>`).join('')}</div><small style="opacity:.7">🔍 ${t('zoomH')}</small><p>${badges(p)}</p><p>${(p.tags||[]).map(k=>`<span class=tag>${esc(tagName(k))}</span>`).join(' ')}</p>${certBlock(p)}<p>${money(p)}<br><small class="${stale(p.priceAt||p.created)?'warn':''}">${t('priceUpd')}: ${ago(p.priceAt||p.created)}</small><br><small>${t('range')}: ${fmt(Math.min(...pr))} – ${fmt(Math.max(...pr))} IQD (${pr.length})</small></p>
  <table>${C.fieldsAll(pset(p)).filter(f=>!['brand','model','certs'].includes(f.k)&&p[f.k]!=null&&p[f.k]!==''&&!(Array.isArray(p[f.k])&&!p[f.k].length)).map(f=>`<tr><td>${esc(f[S.lang])}${f.unit?` (${f.unit})`:''}</td><td>${esc(lab(f,p[f.k]))}</td></tr>`).join('')}</table>
- ${dsLink(p,x=>`<p>${x}</p>`)}${isAdmin()?`<p><button data-a=edit data-id=${p.id}>✎ ${t('edit')}</button></p>`:''}<p><b>${esc(o.name||'')}</b> ${o.authorized?`<span class="tag au">${t('auth')}</span>`:''} · ${cityLbl(o)}</p>${instLine(o)}${ctas(o,p.id)}</div>`};
+ ${dsLink(p,x=>`<p>${x}</p>`)}${isAdmin()?`<p><button data-a=edit data-id=${p.id}>✎ ${t('edit')}</button></p>`:''}<p><b>${esc(o.name||'')}</b> ${o.authorized?`<span class="tag au">${t('auth')}</span>`:''} · ${cityLbl(o)}</p>${instLine(o)}${ctas(o,p.id)}</div>${revBox(p)}`};
 const listDir=()=>{const f=S.f,q=(f.q||'').toLowerCase(),l=S.users.filter(u=>u.approved&&inCity(u,f.city)&&(!f.role||u.role==f.role)&&(!q||(u.name||'').toLowerCase().includes(q)||(u.brands||[]).join(' ').toLowerCase().includes(q)));
  return `<div class=grid>${l.map(u=>`<div class=card><b>${esc(u.name)}</b><div><span class=tag>${t(u.role)}</span> ${u.authorized?`<span class="tag au">${t('auth')}</span>`:''} ${u.wholesale?`<span class="tag ok">${t('whl')}</span>`:''} ${u.inst&&u.inst.on?`<span class="tag ok">💳 ${t('instTag')}</span>`:''} ${coAwTag(u)}</div>
  ${instLine(u)}<small>${cityLbl(u)}${u.address?' · '+esc(u.address):''}</small><small>${esc((u.brands||[]).join(' · '))}</small>${u.supplier?`<small>${t('sup')}: ${esc(u.supplier)}</small>`:''}
@@ -1179,6 +1209,8 @@ const vReg=()=>{const r=S.role,I=(k,l,x='')=>`<div class=fld><label>${t(l)}</lab
  ${r=='subdealer'?`<div class=fld><label>${t('sup')}</label><select name=supplier>${S.users.filter(u=>u.role=='dealer').map(u=>`<option>${esc(u.name)}</option>`).join('')}</select></div>`:''}
  <div class=fld><label>${t('wphotos')}</label><input type=file name=photos accept="image/*" multiple></div>
  ${I('email','email','type=email')}${I('pass','pass','type=password')}<button class=pri data-a=reg>${t('register')}</button></form>`};
+const admRevHtml=()=>{const L=S.adminRev;if(!L)return '<p class=note>…</p>';if(!L.length)return `<p class=note>${L2('لا توجد تعليقات بعد','No reviews yet')}</p>`;
+ return L.map(r=>{const p=S.prods.find(x=>x.id==r.pid)||{};return `<div class=rvi><div><b>${esc(r.name||'زبون')}</b>${r.stars?starsTxt(r.stars,'stars sm'):''}<small>${r.created?ago(r.created):''} · <a href="#p-${esc(r.pid)}">${esc((p.brand||'')+' '+(p.model||''))}</a></small><button class=dng data-a=rvdel data-id=${r.id} data-p=${esc(r.pid)}>🗑 ${L2('حذف','Delete')}</button></div><p>${esc(r.text)}</p></div>`}).join('')};
 const admSec=(id,ic,title,n,body,hi)=>`<section class="adms${hi&&n?' hi':''}" id=adm-${id}><h3><span>${ic}</span>${title}<em>${n}</em></h3>${body}</section>`;
 const vAdm=()=>{if(!isAdmin())return'';const ar=S.lang=='ar';
  const ts=u=>u.created?.seconds||0,ats=u=>u.approvedAt?.seconds||u.created?.seconds||0;
@@ -1194,6 +1226,7 @@ const vAdm=()=>{if(!isAdmin())return'';const ar=S.lang=='ar';
  +admSec('pend','🏢',ar?'شركات بانتظار الموافقة':'Companies awaiting approval',pend.length,pend.length?`<div class=grid>${pend.map(ucard).join('')}</div>`:`<p class=note>✅ ${ar?'لا توجد شركات بانتظار الموافقة':'No companies waiting'}</p>`,1)
  +admSec('certs','📜',t('certsT'),nCert,`<div id=ac>${certListHtml()}</div>`,1)
  +admSec('onb','🧑‍💼',L2('إضافة الشركات والمنتجات بالنيابة','Onboard companies and products'),'',admTools())
+ +admSec('rev','💬',L2('آخر تعليقات الزبائن','Latest customer reviews'),(S.adminRev||[]).length,`<div id=admrv>${admRevHtml()}</div>`)
  +admSec('cos','🏪',ar?'الشركات المعتمدة (الأحدث أولاً)':'Approved companies (newest first)',appr.length,`<div class=grid>${appr.map(ucard).join('')}</div>`)
  +admSec('prods','📦',ar?'المنتجات (المشكوك فيها وغير المؤكدة أولاً)':'Products (suspect and unverified first)',prods.length,`<div class=grid>${prods.map(pcard).join('')}</div>`)
  +admSec('news','📰',t('nT'),(S.news||[]).length,newsAdm())
@@ -1347,7 +1380,7 @@ const V={invawards:vInv,awards:vAwards,guide:vGuide,mine:vMine,home:vHome,profil
 function render(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
  const NAVI={home:['🏠','nb'],products:['🛒','nb'],news:['📰','nb'],directory:['📇','nb'],compare:['⚖️','nb'],mine:['📦','ns'],add:['➕','na'],profile:['👤','ns'],admin:['🛠️','nx'],login:['🔑','nl']};
 const nav=(v,k)=>`<button class="hb ${(NAVI[v]||['','nb'])[1]} ${S.view==v?'act':''}" data-a=view data-v=${v}><i>${(NAVI[v]||[''])[0]}</i>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</button>`;
- $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v86</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
+ $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v87</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
  const app=$('#app');app.innerHTML=(fbErr?`<p style="padding:10px;background:#fff3cd;border-radius:10px;margin:0 0 10px">⚠ ${S.lang=='ar'?'لم يتم ربط Firebase بعد — عدّل إعدادات firebase في config.js':'Firebase is not connected — fill in the firebase settings in config.js'}<br><small dir=ltr>${esc(fbErr)}</small></p>`:'')+(S.ready||!['home','products','detail'].includes(S.view)?V[S.view]():skel());
  if(S.anim){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');S.anim=0}
  if(S.fill&&S.view=='add'){const fm=$('#pform');fillForm(fm,S.fill);S.fill=null;paint2(fm,validate(curSet(),collect(fm),peers(collect(fm))))}
@@ -1434,6 +1467,16 @@ const A={
   try{for(const p of ps){await db.doc('products/'+p.id).update({ownerId:to});await db.doc('photos/'+p.id).update({ownerId:to}).catch(()=>{})}await db.doc('users/'+d.id).delete();toast('✅')}catch(e){toast(e.message)}},
  certok:d=>{const p=S.prods.find(x=>x.id==d.id);if(p)db.doc('products/'+d.id).update({certOk:[...new Set([...(p.certOk||[]),d.k])]}).then(()=>toast('✅')).catch(e=>toast(e.message))},
  invfind:d=>{S.f={cat:'inverter',q:d.b};go('products')},
+ heart:async d=>{if(!db)return;const L=lsGet('hearted',[]),on=L.includes(d.id),ref=db.doc('hearts/'+d.id),inc=firebase.firestore.FieldValue.increment;
+  lsSet('hearted',on?L.filter(x=>x!=d.id):[...L,d.id]);S.hearts=S.hearts||{};S.hearts[d.id]=Math.max(0,(S.hearts[d.id]||0)+(on?-1:1));
+  document.querySelectorAll(`[data-a=heart][data-id="${d.id}"]`).forEach(b=>{b.classList.toggle('on',!on);b.innerHTML=`${on?'🤍':'❤️'} <b data-hc=${d.id}>${heartN(d.id)}</b>`});
+  try{if(on)await ref.update({n:inc(-1)});else await ref.set({n:inc(1)},{merge:true})}catch(e){}},
+ rvstar:(d,el)=>{const box=el.closest('.rvst'),n=+d.n,cur=+(box.dataset.v||0),v=cur==n?0:n;box.dataset.v=v;box.querySelectorAll('.st').forEach((b,i)=>{b.textContent=i<v?'★':'☆';b.classList.toggle('on',i<v)})},
+ rvsend:async(d,el)=>{const ar=S.lang=='ar',text=($('#rvtext').value||'').trim(),name=($('#rvname').value||'').trim().slice(0,40)||'زبون',stars=+($('.rvst').dataset.v||0);
+  if(text.length<2&&!stars)return toast(ar?'اكتب تعليقاً أو اختر تقييماً':'Write a comment or pick a rating');
+  const last=lsGet('rvlast',0);if(Date.now()-last<60000)return toast(ar?'انتظر دقيقة قبل نشر تعليق آخر':'Please wait a minute before posting again');
+  el.disabled=true;try{await db.collection('reviews').add({pid:d.id,name,text:text.slice(0,500),stars,created:firebase.firestore.FieldValue.serverTimestamp()});lsSet('rvlast',Date.now());toast(ar?'شكراً، تم نشر تعليقك ✅':'Thanks, your review is posted ✅');await loadRev(d.id)}catch(e){toast(e.message);el.disabled=false}},
+ rvdel:async d=>{if(!confirm(S.lang=='ar'?'حذف هذا التعليق؟':'Delete this review?'))return;try{await db.doc('reviews/'+d.id).delete();toast('🗑');if(S.rev&&S.rev[d.p])S.rev[d.p]=S.rev[d.p].filter(r=>r.id!=d.id);const e=$('#rvbox'),p=S.prods.find(x=>x.id==d.p);if(e&&p)e.outerHTML=revBox(p)}catch(e){toast(e.message)}},
  admgo:d=>{const e=document.getElementById('adm-'+d.s);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},
  theme:()=>{const d=isDark()?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.theme=d}catch(e){}setTcm();render()},
  open:d=>go('p-'+d.id),
