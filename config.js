@@ -170,7 +170,27 @@ CONFIG.library = [
   ...[["HZ3000-ES-C10",3,70,1,14.5],["HZ3600-ES-C10",3.6,90,2,15.5],["HZ5000-ES-C10",5,120,2,15.5],["HZ6000-ES-C10",6,140,2,15.5],["HZ8000-ES-C10",8,160,2,27],["HZ10K-ES-C10",10,200,2,29],["HZ12K-ES-C10",12,240,2,29]].map(([m,kw,a,mppt,kg]) => ({
     cat:"inverter", brand:"Horizon", model:m, ds:"https://server.horizon-ess.com/uploads/1770642650037_56mocrgp.pdf",
     note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 4 ملي ثانية · −35…60°م · IP66 · حتى 6 أجهزة على التوازي`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 2× rated power for 10 s · < 4 ms switch-over · −35…60 °C · IP66 · up to 6 in parallel` },
-    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:600, battV:48, eff:97.6, comm:["CAN","RS485","WiFi","Bluetooth"], ip:"IP66", kg } }))
+    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:600, battV:48, eff:97.6, comm:["CAN","RS485","WiFi","Bluetooth"], ip:"IP66", kg } })),
+  // GoodWe ES Uniq GWxxxx-ES-C10: single-phase 48 V hybrid (official goodwe.com datasheet; same table as Horizon ES Uniq)
+  ...[["GW3000-ES-C10",3,70,1,14.5],["GW3600-ES-C10",3.6,90,2,15.5],["GW5000-ES-C10",5,120,2,15.5],["GW6000-ES-C10",6,140,2,15.5],["GW8000-ES-C10",8,160,2,27],["GW10K-ES-C10",10,200,2,29],["GW12K-ES-C10",12,240,2,29]].map(([m,kw,a,mppt,kg]) => ({
+    cat:"inverter", brand:"GoodWe", model:m, ds:"https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_ES-Uniq_Datasheet-EN.pdf",
+    note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 4 ملي ثانية · −35…60°م · IP66 · حتى 6 أجهزة على التوازي`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 2× rated power for 10 s · < 4 ms switch-over · −35…60 °C · IP66 · up to 6 in parallel` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:600, battV:48, eff:97.6, comm:["CAN","RS485","WiFi","Bluetooth"], ip:"IP66", kg } })),
+  // Sungrow MG5/6/8/10RL: single-phase 48 V hybrid (official Sungrow datasheet V3, SEA/MEA)
+  ...[["MG5RL",5,120,2,18],["MG6RL",6,135,2,18],["MG8RL",8,190,3,26],["MG10RL",10,220,3,26]].map(([m,kw,a,mppt,kg]) => ({
+    cat:"inverter", brand:"Sungrow", model:m, ds:"https://ghaddar.com/wp-content/uploads/2026/10/DS_20250721_MG5RL_MG6RL_MG8RL_MG10RL_Datasheet_V3_ENSEAMEA1.pdf",
+    note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · تحويل 4 ملي ثانية أو أقل · −25…60°م وقدرة كاملة فوق 45°م · IP65 · IEC 62109`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 2× rated power for 10 s · ≤ 4 ms switch-over · −25…60 °C, full power above 45 °C · IP65 · IEC 62109` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:500, battV:48, eff:97.6, comm:["CAN","RS485"], ip:"IP65", kg } })),
+  // Deye SUN-5/6/7.6/8K-SG01LP1: single-phase 48 V hybrid (official deyeinverter.com datasheet)
+  ...[["SUN-5K-SG01LP1",5,120],["SUN-6K-SG01LP1",6,135],["SUN-7.6K-SG01LP1",7.6,190],["SUN-8K-SG01LP1",8,190]].map(([m,kw,a]) => ({
+    cat:"inverter", brand:"Deye", model:m, ds:"https://www.deyeinverter.com/deyeinverter/2023/06/27/datasheet_sun-(5-8k)k-sg01lp1-useu_230626_en.pdf",
+    note:{ ar:`هجين 48 فولت · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · −40…60°م ويخفّض القدرة فوق 45°م · حتى 16 جهاز على التوازي · IP65 · IEC 62109 وUL 1741 · ضمان 5 سنوات`, en:`48 V hybrid · ${a} A charge/discharge · 2× rated power for 10 s · −40…60 °C, derating above 45 °C · up to 16 in parallel · IP65 · IEC 62109, UL 1741 · 5-year warranty` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, eff:97.6, comm:["CAN","RS485"], ip:"IP65", kg:32 } })),
+  // Must PV3900 8/10/12 kW: low-frequency off-grid 48 V (official mustsolar.com product page)
+  ...[["PV3900-8048",8,100,"24 kVA"],["PV3900-10048",10,200,"30 kVA"],["PV3900-12048",12,200,"36 kVA"]].map(([m,kw,a,sg]) => ({
+    cat:"inverter", brand:"Must", model:m, ds:"https://www.mustsolar.com/product/pv3900-series-8-12kw/",
+    note:{ ar:`منفصل (أوف قريد) تردد منخفض 48 فولت · شاحن شمسي ${a} أمبير · ذروة ${sg} لتشغيل المحركات · تحويل 10 ملي ثانية · كفاءة الانفرتر أكثر من 88% · 0…50°م · حتى 3 أجهزة على التوازي`, en:`Off-grid low-frequency 48 V · ${a} A solar charger · ${sg} surge for motor starts · 10 ms transfer · inverter efficiency >88% · 0…50 °C · up to 3 in parallel` },
+    specs:{ itype:"offgrid", phase:"1", kw, mppt:1, pvVmax:250, battV:48, eff:88 } }))
 ];
 CONFIG.itemOf = k => { for (const c of CONFIG.taxonomy) for (const g of c.groups) for (const i of g.items) if (i[0] === k) return i; return null; };
 CONFIG.setOf = (cat, tags) => { const s = new Set((tags || []).map(k => (CONFIG.itemOf(k) || [])[3] || cat)); return (!s.size || s.has(cat)) ? cat : [...s][0]; };
