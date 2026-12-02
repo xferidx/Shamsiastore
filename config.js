@@ -141,6 +141,17 @@ const CONFIG = {
 };
 CONFIG.fields.acc = CONFIG.fields.mount;
 CONFIG.fieldsAll = set => [...CONFIG.head, ...CONFIG.fields[set], ...CONFIG.tail];
+
+/* ===== Datasheet library ("memory"): known models with their official datasheet link and key specs.
+   When a company types one of these models in the add-product form, the site offers to fill the specs and the link.
+   Add new entries as datasheets arrive. Only put numbers copied from the official datasheet. ===== */
+CONFIG.library = [
+  // Chisage Merc-20/25/29.9/30/35/40/50/60G1-HE: three-phase high-voltage hybrid (datasheet from systemenergy.ro)
+  ...[[20,2],[25,2],[29.9,3],[30,3],[35,4],[40,4],[50,5],[60,5]].map(([kw,mppt]) => ({
+    cat:"inverter", brand:"Chisage", model:`Merc-${kw}G1-HE`, ds:"https://share.google/GvEUV3vmCrGTwGMuh",
+    note:{ ar:"هجين ثلاثي الطور عالي الجهد · بطارية 160–800 فولت · 1.5 ضعف القدرة لمدة 10 ثوانٍ · −45…60°م ويخفّض القدرة فوق 45°م · IEC 62109-1/-2", en:"Three-phase HV hybrid · battery 160–800 V · 1.5× rated power for 10 s · −45…60 °C, derating above 45 °C · IEC 62109-1/-2" },
+    specs:{ itype:"hybrid", phase:"3", kw, mppt, pvVmax:1000, eff:97.6, comm:["CAN","RS485"], ip:"IP65", kg:85 } }))
+];
 CONFIG.itemOf = k => { for (const c of CONFIG.taxonomy) for (const g of c.groups) for (const i of g.items) if (i[0] === k) return i; return null; };
 CONFIG.setOf = (cat, tags) => { const s = new Set((tags || []).map(k => (CONFIG.itemOf(k) || [])[3] || cat)); return (!s.size || s.has(cat)) ? cat : [...s][0]; };
 
