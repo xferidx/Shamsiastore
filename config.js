@@ -16,7 +16,7 @@ const CONFIG = {
   // Note: this file is public, so anyone could use the token to message YOU. If that happens, revoke it in @BotFather.
   telegram: { token: "9213157732:AAEzgjDhgBaHaOU-E029fC1DOY7tBnwxkks", chatId: "129051601" },
   cities: [["Baghdad","بغداد"],["Basra","البصرة"],["Mosul","الموصل"],["Erbil","أربيل"],["Sulaymaniyah","السليمانية"],["Duhok","دهوك"],["Kirkuk","كركوك"],["Najaf","النجف"],["Karbala","كربلاء"],["Nasiriyah","الناصرية"],["Amarah","العمارة"],["Diwaniyah","الديوانية"],["Hillah","الحلة"],["Kut","الكوت"],["Ramadi","الرمادي"],["Fallujah","الفلوجة"],["Tikrit","تكريت"],["Baqubah","بعقوبة"],["Samawah","السماوة"]],
-  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar"],
+  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE"],
   limits: {
     cyclesMax: { LFP:15000, NMC:6000, LEAD:3000 },
     kwhTol: 0.05,                   // kWh vs V x Ah / 1000
@@ -150,7 +150,27 @@ CONFIG.library = [
   ...[[20,2],[25,2],[29.9,3],[30,3],[35,4],[40,4],[50,5],[60,5]].map(([kw,mppt]) => ({
     cat:"inverter", brand:"Chisage", model:`Merc-${kw}G1-HE`, ds:"https://share.google/GvEUV3vmCrGTwGMuh",
     note:{ ar:"هجين ثلاثي الطور عالي الجهد · بطارية 160–800 فولت · 1.5 ضعف القدرة لمدة 10 ثوانٍ · −45…60°م ويخفّض القدرة فوق 45°م · IEC 62109-1/-2", en:"Three-phase HV hybrid · battery 160–800 V · 1.5× rated power for 10 s · −45…60 °C, derating above 45 °C · IEC 62109-1/-2" },
-    specs:{ itype:"hybrid", phase:"3", kw, mppt, pvVmax:1000, eff:97.6, comm:["CAN","RS485"], ip:"IP65", kg:85 } }))
+    specs:{ itype:"hybrid", phase:"3", kw, mppt, pvVmax:1000, eff:97.6, comm:["CAN","RS485"], ip:"IP65", kg:85 } })),
+  // Chisage Jup-3/5/6/8/10 G1-LE and G2-LE: single-phase 48 V hybrid (official chisagess.com datasheet V2.5)
+  ...[[3,70],[5,120],[6,140],[8,190],[10,210]].flatMap(([kw,a]) => ["G1","G2"].map(g => ({
+    cat:"inverter", brand:"Chisage", model:`Jup-${kw}${g}-LE`, ds:"https://chisagess.com/wp-content/uploads/2025/11/%E3%80%90Data-Sheet%E3%80%91Jup-Series-V2.5.9.11-1.pdf",
+    note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · −45…60°م ويخفّض القدرة فوق 45°م · حتى 20 جهاز على التوازي · IEC 62109`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 2× rated power for 10 s · −45…60 °C, derating above 45 °C · up to 20 in parallel · IEC 62109` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, eff:97.9, comm:["CAN","RS485"], ip:"IP65", kg:34 } }))),
+  // iTel IPV-8K48U / IPV-12K48U: single-phase 48 V hybrid, IP54 (official itel-life.com datasheet)
+  ...[[8,"IPV-8K48U",93,20,"160/180"],[12,"IPV-12K48U",95,28.5,"210/250"]].map(([kw,m,eff,kg,a]) => ({
+    cat:"inverter", brand:"iTel", model:m, ds:"https://www.itel-life.com/fileadmin/assets/img/ESS/User_Manual/IP54_IPV-8K48U_IPV-12K48U_Datasheet.pdf",
+    note:{ ar:`هجين 48 فولت · شحن/تفريغ ${a} أمبير · 150% لمدة 10 ثوانٍ و200% لمدة 5 ثوانٍ · تحويل 10 ملي ثانية · −10…55°م ويخفّض القدرة فوق 45°م · IP54 · IEC 62109`, en:`48 V hybrid · ${a} A charge/discharge · 150% for 10 s, 200% for 5 s · 10 ms switch-over · −10…55 °C, derating above 45 °C · IP54 · IEC 62109` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, eff, comm:["CAN","RS485","RS232","WiFi"], ip:"IP54", kg } })),
+  // Solis S6-EH1P(3-8)K-L-PLUS: single-phase 48 V hybrid (official datasheet)
+  ...[["3",70,23],["3.6",80,23],["5",112,23],["6",135,23.5],["8",190,23.5]].map(([kw,a,kg]) => ({
+    cat:"inverter", brand:"Solis", model:`S6-EH1P${kw}K-L-PLUS`, ds:"https://liriksolar.com/image/uploads/Solis%20S6-EH1P5K-l-PLUS%20Datasheet.pdf",
+    note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 4 ملي ثانية · −40…60°م · IP66 · IEC 62109`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 2× rated power for 10 s · < 4 ms switch-over · −40…60 °C · IP66 · IEC 62109` },
+    specs:{ itype:"hybrid", phase:"1", kw:+kw, mppt:2, pvVmax:500, battV:48, eff:96.2, comm:["CAN","RS485"], ip:"IP66", kg } })),
+  // Horizon ESS ES Uniq HZxxxx-ES-C10: single-phase 48 V hybrid (official horizon-ess.com datasheet)
+  ...[["HZ3000-ES-C10",3,70,1,14.5],["HZ3600-ES-C10",3.6,90,2,15.5],["HZ5000-ES-C10",5,120,2,15.5],["HZ6000-ES-C10",6,140,2,15.5],["HZ8000-ES-C10",8,160,2,27],["HZ10K-ES-C10",10,200,2,29],["HZ12K-ES-C10",12,240,2,29]].map(([m,kw,a,mppt,kg]) => ({
+    cat:"inverter", brand:"Horizon", model:m, ds:"https://server.horizon-ess.com/uploads/1770642650037_56mocrgp.pdf",
+    note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 4 ملي ثانية · −35…60°م · IP66 · حتى 6 أجهزة على التوازي`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 2× rated power for 10 s · < 4 ms switch-over · −35…60 °C · IP66 · up to 6 in parallel` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:600, battV:48, eff:97.6, comm:["CAN","RS485","WiFi","Bluetooth"], ip:"IP66", kg } }))
 ];
 CONFIG.itemOf = k => { for (const c of CONFIG.taxonomy) for (const g of c.groups) for (const i of g.items) if (i[0] === k) return i; return null; };
 CONFIG.setOf = (cat, tags) => { const s = new Set((tags || []).map(k => (CONFIG.itemOf(k) || [])[3] || cat)); return (!s.size || s.has(cat)) ? cat : [...s][0]; };
