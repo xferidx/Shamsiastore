@@ -410,6 +410,13 @@ CONFIG.library.push(...[["D8.0HS",8,3],["D12.0HS",12,4]].map(([m,kw,mppt]) => ({
   cat:"inverter", brand:"Dyness", model:m, ds:CONFIG.dynessDs,
   note:{ ar:`هجين أحادي الطور ${kw} كيلوواط لبطاريات عالية الجهد (80–490 فولت، 40 أمبير) — لا يعمل مع بطاريات 48 فولت · ${mppt} MPPT وتحميل ألواح 150% · ذروة ${kw===8?12:16} كيلوفولت أمبير لمدة 10 ثوانٍ · تحويل أقل من 10 ملي ثانية · AFCI · IP65`, en:`Single-phase ${kw} kW hybrid for high-voltage batteries (80–490 V, 40 A) — not for 48 V batteries · ${mppt} MPPT, 150% PV oversizing · ${kw===8?12:16} kVA peak for 10 s · <10 ms switch-over · AFCI · IP65` },
   specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:600, eff:97.5, comm:["CAN","RS485","WiFi","Bluetooth"], ip:"IP65", kg:30 } })));
+// Solax TB-LD160 / TB-LD143: official Solax datasheet V1.1 (sent by the site owner as the products sold in Iraqi stores).
+// The sheet gives no Ah figure, so Ah = nominal kWh ÷ 51.2 V.
+CONFIG.library.push(...[["TB-LD160",16,15.2,312,155,220,7.9,11.2,"15.8",118.5],["TB-LD143",14.3,13.6,279,140,225,7.1,11.5,"14.3",115.5]].map(([m,kwh,use,ah,chg,dis,rated,maxp,peak,kg]) => ({
+  cat:"battery", brand:"Solax", model:m, ds:"https://cdn.sanity.io/files/srx4zst0/production/2c6cc60c5517712e6aed74597955ad230c46efa3.pdf",
+  note:{ ar:`ليثيوم LFP · بطارية 48 فولت أرضية ${kwh} كيلوواط ساعة (${use} مفيدة عند تفريغ 95%) · قدرة ${rated} كيلوواط وأقصى ${maxp} وذروة ${peak} كيلوواط لمدة 10 ثوانٍ · شحن حتى ${chg} أمبير وتفريغ حتى ${dis} أمبير · 8000 دورة عند تفريغ 95% وتيار 0.5C حتى 70% · شاشة لمس LCD · إطفاء حريق إيروسول · IP40 للداخل فقط · حتى 16 على التوازي · ضمان 5 سنوات · IEC 62619 وCE-LVD وCE-EMC وUN 38.3 · الأمبير-ساعة محسوبة (غير مذكورة في الورقة)`,
+        en:`LFP · 48 V floor battery, ${kwh} kWh (${use} kWh usable at 95% DoD) · ${rated} kW rated, ${maxp} kW max, ${peak} kW peak for 10 s · charge up to ${chg} A, discharge up to ${dis} A · 8000 cycles at 95% DoD, 0.5C, to 70% · LCD touchscreen · aerosol fire suppression · IP40 indoor only · up to 16 in parallel · 5-year warranty · IEC 62619, CE-LVD, CE-EMC, UN 38.3 · Ah calculated (not on the sheet)` },
+  specs:{ chem:"LFP", volt:51.2, ah, kwh, usable:use, dod:95, contChg:chg, contDis:chg, maxA:dis, cycles:8000, testDoD:95, testC:0.5, ip:"IP40", kg, tmin:-20, tmax:55, comm:["CAN","RS485"], cooling:"natural", fire:"aerosol", parallel:16 } })));
 CONFIG.batteryDs = { "Hithium HeroEE 16":"https://img1.wsimg.com/blobby/go/fef60632-03c9-4449-adc0-e1b5aa1ee02b/HeroEE%2016%20kWh%20Datasheet%202026.pdf" };
 CONFIG.library.push(...CONFIG.awards.rows.filter(r => !CONFIG.library.some(e => e.cat==="battery" && e.brand===r.brand && e.model===r.model)).map(r => {
   const sp = { chem:"LFP", volt:51.2 };
