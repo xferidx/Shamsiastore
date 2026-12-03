@@ -350,8 +350,13 @@ CONFIG.awards = {
 
 /* Batteries from the Battery Awards added to the datasheet library: datasheet values only (cycles, depth of discharge,
    temperatures, IP). Voltage/kWh are the nominal 51.2 V / 16 kWh class; add datasheet links and full specs as they arrive. */
+// Sungrow MBL050 / MBL120 / MBL160: LFP 51.2 V floor or wall battery (official Sungrow datasheet V4 MEA)
+CONFIG.library.push(...[["MBL050",100,5.12,6000,50,100,110,150,47.5],["MBL120",230,11.8,6000,115,230,250,300,86.5],["MBL160",314,16.08,8000,157,200,210,300,114.2]].map(([m,ah,kwh,cyc,nom,max,pc,pd,kg]) => ({
+  cat:"battery", brand:"Sungrow", model:m, ds:"https://info-support.sungrowpower.com/datasheet-materials/128a9894-8cf7-47be-b436-60af212d61ba.pdf",
+  note:{ ar:`ليثيوم LFP · ${kwh} كيلوواط ساعة · ${cyc} دورة عند عمق تفريغ 90% وتيار 0.5C · شحن 0…55°م وتفريغ −20…55°م · IP20 للداخل · حتى 20 وحدة على التوازي · CE وIEC 62619 وIEC 62477 وUN 38.3 · تعمل مع انفرترات سنغرو MG RL`, en:`LFP · ${kwh} kWh · ${cyc} cycles at 90% DoD, 0.5C · charge 0…55 °C, discharge −20…55 °C · IP20 indoor · up to 20 in parallel · CE, IEC 62619, IEC 62477, UN 38.3 · works with Sungrow MG RL inverters` },
+  specs:{ chem:"LFP", volt:51.2, ah, kwh, dod:90, contChg:nom, contDis:nom, maxA:max, peakA:pd, peakSec:3, cycles:cyc, testDoD:90, testC:0.5, ip:"IP20", kg, tmin:-20, tmax:55, comm:["CAN","RS485"], cooling:"natural", parallel:20, inverters:"Sungrow MG5RL, MG6RL, MG8RL, MG10RL, MG12RL" } })));
 CONFIG.batteryDs = { "Hithium HeroEE 16":"https://img1.wsimg.com/blobby/go/fef60632-03c9-4449-adc0-e1b5aa1ee02b/HeroEE%2016%20kWh%20Datasheet%202026.pdf" };
-CONFIG.library.push(...CONFIG.awards.rows.map(r => {
+CONFIG.library.push(...CONFIG.awards.rows.filter(r => !CONFIG.library.some(e => e.cat==="battery" && e.brand===r.brand && e.model===r.model)).map(r => {
   const sp = { chem:"LFP", volt:51.2 };
   if (!/EOS15/.test(r.model)) sp.kwh = 16; else sp.kwh = 15;
   if (r.sLife === "sheet") { if (r.cyc) sp.cycles = r.cyc; if (r.dod) { sp.dod = r.dod; sp.testDoD = r.dod; } if (r.crate) sp.testC = r.crate; }
