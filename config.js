@@ -355,6 +355,56 @@ CONFIG.library.push(...[["MBL050",100,5.12,6000,50,100,110,150,47.5],["MBL120",2
   cat:"battery", brand:"Sungrow", model:m, ds:"https://info-support.sungrowpower.com/datasheet-materials/128a9894-8cf7-47be-b436-60af212d61ba.pdf",
   note:{ ar:`ليثيوم LFP · ${kwh} كيلوواط ساعة · ${cyc} دورة عند عمق تفريغ 90% وتيار 0.5C · شحن 0…55°م وتفريغ −20…55°م · IP20 للداخل · حتى 20 وحدة على التوازي · CE وIEC 62619 وIEC 62477 وUN 38.3 · تعمل مع انفرترات سنغرو MG RL`, en:`LFP · ${kwh} kWh · ${cyc} cycles at 90% DoD, 0.5C · charge 0…55 °C, discharge −20…55 °C · IP20 indoor · up to 20 in parallel · CE, IEC 62619, IEC 62477, UN 38.3 · works with Sungrow MG RL inverters` },
   specs:{ chem:"LFP", volt:51.2, ah, kwh, dod:90, contChg:nom, contDis:nom, maxA:max, peakA:pd, peakSec:3, cycles:cyc, testDoD:90, testC:0.5, ip:"IP20", kg, tmin:-20, tmax:55, comm:["CAN","RS485"], cooling:"natural", parallel:20, inverters:"Sungrow MG5RL, MG6RL, MG8RL, MG10RL, MG12RL" } })));
+// Dyness batteries and inverters (official Dyness Africa catalogue, file version 20250826). Plain PowerBrick left out on purpose:
+// it is being replaced by PowerBrick Plus (IP65), whose own datasheet is still to come.
+CONFIG.dynessDs = "https://www.dyness.com/Public/Uploads/uploadfile/files/20251022/DynessEnergyStorageSystemSolutionsENAF20250826Preview.pdf";
+CONFIG.library.push(...[
+  ["LR1.2", "بطارية 12 فولت بديلة لبطاريات الرصاص (للكرفانات والقوارب والاستخدام الخفيف) · 3000 دورة عند تفريغ 100% · IP65 · حتى 4 على التوالي والتوازي · UN 38.3 فقط",
+            "12 V lead-acid replacement (RVs, boats, light use) · 3000 cycles at 100% DoD · IP65 · up to 4 in series/parallel · UN 38.3 only",
+   { volt:12.8, ah:100, kwh:1.28, dod:100, contChg:100, contDis:100, maxA:100, cycles:3000, testDoD:100, testC:0.5, ip:"IP65", kg:10.5, tmin:-20, tmax:55 }],
+  ["DL2.5", "بطارية 24 فولت للبيوت · حتى 16 على التوازي (2.56–40.96 كيلوواط ساعة) · واي فاي اختياري · UN 38.3 وCE-EMC وIEC 62619 وECE R10",
+            "24 V home battery · up to 16 in parallel (2.56–40.96 kWh) · optional Wi-Fi · UN 38.3, CE-EMC, IEC 62619, ECE R10",
+   { volt:25.6, ah:100, kwh:2.56, dod:90, contChg:50, contDis:50, maxA:130, peakA:380, cycles:6000, testDoD:90, testC:0.2, ip:"IP20", kg:23, tmin:-20, tmax:55, comm:["CAN","RS485"], parallel:16, inverters:"Steca, Sorotec, Must, Victron, Growatt" }],
+  ["DL5.0C", "بطارية 48 فولت رفّية/أرضية/جدارية · حتى 50 على التوازي (5.12–256 كيلوواط ساعة) · شحن 75 أمبير وتفريغ 100 أمبير · UN 38.3 وCE-EMC وIEC 62619 وCEI 0-21",
+             "48 V rack/floor/wall battery · up to 50 in parallel (5.12–256 kWh) · charge 75 A, discharge 100 A · UN 38.3, CE-EMC, IEC 62619, CEI 0-21",
+   { volt:51.2, ah:100, kwh:5.12, dod:90, contChg:50, contDis:50, maxA:100, peakA:110, peakSec:15, cycles:6000, testDoD:90, testC:0.2, ip:"IP20", kg:49.9, tmin:-20, tmax:55, comm:["CAN","RS485","RS232"], parallel:50, inverters:"SMA, Schneider, Victron, Ingeteam, Solis, GoodWe, Growatt, Solplanet, Luxpower, Deye, APsystems" }],
+  ["DL5.0C Pro", "بطارية 48 فولت جدارية/أرضية مع إطفاء حريق إيروسول مدمج وواي فاي مدمج · عمق تفريغ 95% · 120 أمبير لمدة 10 دقائق · حتى 50 على التوازي · UN 38.3 وCE-EMC وIEC 62619 وCE-RED وCEI 0-21",
+                 "48 V wall/floor battery with built-in aerosol fire extinguisher and built-in Wi-Fi · 95% DoD · 120 A for 10 min · up to 50 in parallel · UN 38.3, CE-EMC, IEC 62619, CE-RED, CEI 0-21",
+   { volt:51.2, ah:100, kwh:5.12, dod:95, contChg:50, contDis:50, maxA:100, peakA:120, peakSec:600, cycles:6000, testDoD:95, testC:0.2, ip:"IP20", kg:46, tmin:-20, tmax:55, comm:["CAN","RS485","WiFi"], fire:"aerosol", parallel:50, inverters:"SMA, Schneider, Victron, Ingeteam, Solis, GoodWe, Growatt, Solplanet, Luxpower, Deye, APsystems" }],
+  ["Powerbox Pro", "بطارية 48 فولت جدارية 10.24 كيلوواط ساعة · IP65 تتحمل الخارج · قدرة 5.12 كيلوواط وذروة 10.24 · حتى 50 على التوازي · UN 38.3 وCE-EMC وIEC 62619 وIEC 62040 وUKCA وCEC",
+                   "48 V wall battery, 10.24 kWh · IP65 outdoor-rated · 5.12 kW nominal, 10.24 kW peak · up to 50 in parallel · UN 38.3, CE-EMC, IEC 62619, IEC 62040, UKCA, CEC",
+   { volt:51.2, ah:200, kwh:10.24, dod:90, contChg:100, contDis:100, maxA:100, peakA:200, cycles:6000, testDoD:90, testC:0.2, ip:"IP65", kg:99.3, tmin:-20, tmax:55, comm:["CAN","RS485"], parallel:50, inverters:"SMA, Schneider, Victron, Ingeteam, Solis, GoodWe, Growatt, Solplanet, Luxpower, Deye, APsystems" }],
+  ["PowerBrick SC", "بطارية 48 فولت أرضية بخلايا 314 أمبير-ساعة · شاشة مدمجة · إطفاء حريق إيروسول وواي فاي مدمجان · 8000 دورة / 10 سنوات · حتى 50 على التوازي · UN 38.3 وIEC 62619",
+                    "48 V floor battery with 314 Ah cells · built-in display · built-in aerosol fire extinguisher and Wi-Fi · 8000 cycles / 10 years · up to 50 in parallel · UN 38.3, IEC 62619",
+   { volt:51.2, ah:314, kwh:16.07, dod:95, contChg:140, contDis:140, maxA:200, peakA:300, peakSec:120, cycles:8000, testDoD:95, testC:0.2, ip:"IP20", kg:116, tmin:-20, tmax:55, comm:["CAN","RS485","WiFi"], fire:"aerosol", parallel:50, inverters:"Solis, GoodWe, Growatt, SMA, Victron, Deye, APsystems" }],
+  ["STACK100", "وحدة 5.12 كيلوواط ساعة لنظام عالي الجهد (High voltage): 3–15 وحدة على التوالي (15.36–76.8 كيلوواط ساعة، 134–864 فولت) وحتى 12 برج على التوازي · يحتاج انفرتر عالي الجهد · تبريد هواء قسري وإيروسول مدمج",
+               "5.12 kWh module for a high-voltage stack: 3–15 in series (15.36–76.8 kWh, 134–864 V), up to 12 stacks in parallel · needs a high-voltage inverter · forced-air cooling, built-in aerosol",
+   { volt:51.2, ah:100, kwh:5.12, dod:95, contChg:50, contDis:50, maxA:100, peakA:125, peakSec:120, cycles:6000, testDoD:95, testC:0.2, ip:"IP20", kg:47, tmin:-20, tmax:55, comm:["CAN","RS485","WiFi"], cooling:"air", fire:"aerosol", parallel:12, inverters:"Solis, Deye, Solinteg, Growatt, GoodWe, Megarevo, SAJ, Sinexcel, ATESS, Hoymiles" }],
+  ["STACK280", "وحدة 14.34 كيلوواط ساعة (S51280) لنظام عالي الجهد: 3–15 وحدة على التوالي (43–215 كيلوواط ساعة، 134–864 فولت) وحتى 12 برج على التوازي · يحتاج انفرتر عالي الجهد · 8000 دورة / 10 سنوات · UN 38.3 وCE-EMC وIEC 62619",
+               "14.34 kWh module (S51280) for a high-voltage stack: 3–15 in series (43–215 kWh, 134–864 V), up to 12 stacks in parallel · needs a high-voltage inverter · 8000 cycles / 10 years · UN 38.3, CE-EMC, IEC 62619",
+   { volt:51.2, ah:280, kwh:14.34, dod:95, contChg:140, contDis:140, maxA:200, peakA:280, peakSec:120, cycles:8000, testDoD:95, testC:0.2, ip:"IP20", kg:110, tmin:-20, tmax:55, comm:["CAN","RS485","WiFi"], cooling:"air", fire:"aerosol", parallel:12, inverters:"Solis, Growatt, Sosen, Solinteg, ATESS, Megarevo, Deye" }],
+  ["BF100-C80", "خزانة تجارية خارجية عالية الجهد 86 كيلوواط ساعة (278–346 فولت) مع مكيّف · IP55 · إطفاء إيروسول وكشف حريق ثلاثي · CE وLVD وUN 38.3",
+                "Outdoor commercial HV cabinet, 86 kWh (278–346 V) with air conditioner · IP55 · aerosol + three-level fire detection · CE, LVD, UN 38.3",
+   { volt:307.2, ah:280, kwh:86, dod:95, contChg:140, contDis:140, maxA:160, cycles:8000, testDoD:95, testC:0.2, ip:"IP55", kg:1100, tmin:-20, tmax:50, comm:["RS485"], cooling:"air", fire:"aerosol", inverters:"Solis, Sosen, Solinteg, Megarevo" }],
+  ["BF100-C100", "خزانة تجارية خارجية عالية الجهد 100 كيلوواط ساعة (325–403 فولت) مع مكيّف · IP55 · إطفاء إيروسول وكشف حريق ثلاثي · CE وLVD وUN 38.3",
+                 "Outdoor commercial HV cabinet, 100 kWh (325–403 V) with air conditioner · IP55 · aerosol + three-level fire detection · CE, LVD, UN 38.3",
+   { volt:358.4, ah:280, kwh:100, dod:95, contChg:140, contDis:140, maxA:160, cycles:8000, testDoD:95, testC:0.2, ip:"IP55", kg:1200, tmin:-20, tmax:50, comm:["RS485"], cooling:"air", fire:"aerosol", inverters:"Solis, Sosen, Solinteg, Megarevo" }],
+  ["BF200", "خزانة تجارية خارجية عالية الجهد 215 كيلوواط ساعة (696–864 فولت) مع مكيّف · IP55 · إطفاء إيروسول ومائي · UN 38.3",
+            "Outdoor commercial HV cabinet, 215 kWh (696–864 V) with air conditioner · IP55 · aerosol + water fire suppression · UN 38.3",
+   { volt:768, ah:280, kwh:215, dod:95, contChg:140, contDis:140, maxA:160, cycles:8000, testDoD:95, testC:0.2, ip:"IP55", kg:2500, tmin:-20, tmax:50, comm:["RS485","Bluetooth"], cooling:"air", fire:"aerosol", inverters:"Megarevo, Solis, Sosen, Solinteg" }],
+  ["DH200F", "نظام تجاري متكامل 215 كيلوواط ساعة مع انفرتر 100 كيلوواط ثلاثي الطور (400 فولت) وشحن شمسي اختياري 3×50 كيلوواط · تحويل أقل من 20 ملي ثانية · حتى 12 وحدة على التوازي · IP55 · CE وLVD وUN 38.3",
+             "All-in-one commercial system: 215 kWh with a 100 kW three-phase (400 V) inverter and optional 3×50 kW solar input · <20 ms switch-over · up to 12 units in parallel · IP55 · CE, LVD, UN 38.3",
+   { volt:768, ah:280, kwh:215, dod:95, contChg:140, contDis:140, maxA:160, cycles:8000, testDoD:95, testC:0.2, ip:"IP55", kg:2800, tmin:-20, tmax:50, comm:["RS485"], cooling:"air", fire:"aerosol", parallel:12 }],
+].map(([m,ar,en,sp]) => ({ cat:"battery", brand:"Dyness", model:m, ds:CONFIG.dynessDs, note:{ ar:"ليثيوم LFP · "+ar, en:"LFP · "+en },
+  specs:{ chem:"LFP", cooling:"natural", ...sp } })));
+CONFIG.library.push(...[["DYNE 3.6L-1P-A",3.6],["DYNE 5.0L-1P-A",5],["DYNE 6.0L-1P-A",6],["DYNE 8.0L-1P-A",8]].map(([m,kw]) => ({
+  cat:"inverter", brand:"Dyness", model:m, ds:CONFIG.dynessDs,
+  note:{ ar:`هجين أحادي الطور ${kw} كيلوواط لبطاريات 48 فولت (40–60 فولت) · تيار شحن/تفريغ حتى ${kw===8?190:{3.6:80,5:112,6:135}[kw]} أمبير · ذروة 200% لمدة 10 ثوانٍ · تحويل أقل من 4 ملي ثانية · دخل مولدة · حرارة تشغيل −40…60°م · IP66`, en:`Single-phase ${kw} kW hybrid for 48 V batteries (40–60 V) · up to ${kw===8?190:{3.6:80,5:112,6:135}[kw]} A charge/discharge · 200% surge for 10 s · <4 ms switch-over · generator input · −40…60 °C · IP66` },
+  specs:{ itype:"hybrid", phase:"1", kw, mppt:2, pvVmax:600, battV:48, eff:96.9, comm:["CAN","RS485"], ip:"IP66", kg:kw===8?26:24 } })));
+CONFIG.library.push(...[["D8.0HS",8,3],["D12.0HS",12,4]].map(([m,kw,mppt]) => ({
+  cat:"inverter", brand:"Dyness", model:m, ds:CONFIG.dynessDs,
+  note:{ ar:`هجين أحادي الطور ${kw} كيلوواط لبطاريات عالية الجهد (80–490 فولت، 40 أمبير) — لا يعمل مع بطاريات 48 فولت · ${mppt} MPPT وتحميل ألواح 150% · ذروة ${kw===8?12:16} كيلوفولت أمبير لمدة 10 ثوانٍ · تحويل أقل من 10 ملي ثانية · AFCI · IP65`, en:`Single-phase ${kw} kW hybrid for high-voltage batteries (80–490 V, 40 A) — not for 48 V batteries · ${mppt} MPPT, 150% PV oversizing · ${kw===8?12:16} kVA peak for 10 s · <10 ms switch-over · AFCI · IP65` },
+  specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:600, eff:97.5, comm:["CAN","RS485","WiFi","Bluetooth"], ip:"IP65", kg:30 } })));
 CONFIG.batteryDs = { "Hithium HeroEE 16":"https://img1.wsimg.com/blobby/go/fef60632-03c9-4449-adc0-e1b5aa1ee02b/HeroEE%2016%20kWh%20Datasheet%202026.pdf" };
 CONFIG.library.push(...CONFIG.awards.rows.filter(r => !CONFIG.library.some(e => e.cat==="battery" && e.brand===r.brand && e.model===r.model)).map(r => {
   const sp = { chem:"LFP", volt:51.2 };
