@@ -462,6 +462,37 @@ CONFIG.library.push(
    note:{ ar:"Nexus لوح N-type أحادي البلورة ثنائي الوجه · 144 نصف خلية 16BB · معامل حرارة −0.29%/°م · 2278×1134×35 ملم · 1500 فولت · اختبارات الغبار والرمل والملح والأمونيا وPID · IEC 61215/61730 وUL 61215/61730 · ضمان المنتج 12 سنة والقدرة 30 سنة (≥87.4%) · "+CONFIG.riyada.ar,
          en:"Nexus N-type mono bifacial · 144 half-cut cells, 16BB · −0.29 %/°C · 2278×1134×35 mm · 1500 V · dust & sand, salt mist, ammonia and PID tested · IEC 61215/61730, UL 61215/61730 · 12-year product, 30-year power warranty (≥87.4%) · "+CONFIG.riyada.en },
    specs:{ watt:600, voc:52.21, isc:14.26, eff:23.23, ip:"IP68", kg:29 } });
+// LVTOPSUN products sold in Iraq by Gulf Link (from the distributor's product photos). Batteries: official LVTOPSUN catalogue
+// (July 2025); LVTS-512392 is not in the catalogue, so its values come from the distributor's photo. Inverters: photo values only.
+CONFIG.lvtsDs = "https://file.globalso.com/file_manage/3169/20250709/lvtopsun_product_catalog.pdf";
+CONFIG.library.push(...[
+  ["LVTS-512100-NS", "بطارية 48 فولت رفّية أو جدارية بدون شاشة (مؤشرات LED) · 5.12 كيلوواط ساعة · شحن 50 أمبير وتفريغ 100 أمبير · 6000 دورة عند تفريغ 90% وتيار 0.5C حتى 60% · حرارة −20…60°م · IP20 · حتى 15 على التوازي · ضمان 5 سنوات",
+     "48 V rack or wall battery without screen (LED indicators) · 5.12 kWh · 50 A charge, 100 A discharge · 6000 cycles at 90% DoD, 0.5C, to 60% · −20…60 °C · IP20 · up to 15 in parallel · 5-year warranty",
+   { volt:51.2, ah:100, kwh:5.12, dod:90, contChg:50, contDis:100, maxA:100, cycles:6000, testDoD:90, testC:0.5, ip:"IP20", kg:47.3, tmin:-20, tmax:60, comm:["CAN","RS485","RS232"], parallel:15 }],
+  ["LVTS-512100-G3", "بطارية 48 فولت جدارية/أرضية بشاشة لمس ملونة · 5.12 كيلوواط ساعة · شحن 50 أمبير وتفريغ 100 أمبير (1C) · 6000 دورة عند تفريغ 90% وتيار 0.5C حتى 60% · حرارة −20…60°م · IP20 · حتى 15 على التوازي (76.8 كيلوواط ساعة) · ضمان 5 سنوات · CE وUN38.3",
+     "48 V wall/floor battery with colour touchscreen · 5.12 kWh · 50 A charge, 100 A (1C) discharge · 6000 cycles at 90% DoD, 0.5C, to 60% · −20…60 °C · IP20 · up to 15 in parallel (76.8 kWh) · 5-year warranty · CE, UN38.3",
+   { volt:51.2, ah:100, kwh:5.12, dod:90, contChg:50, contDis:100, maxA:100, cycles:6000, testDoD:90, testC:0.5, ip:"IP20", kg:47.3, tmin:-20, tmax:60, comm:["CAN","RS485","RS232"], parallel:15 }],
+  ["LVTS-512314-G4", "بطارية 48 فولت أرضية بعجلات بخلايا 314 أمبير-ساعة · 16.07 كيلوواط ساعة · IP65 · شحن 150 أمبير وتفريغ 200 أمبير · 8000 دورة عند تفريغ 90% وتيار 0.5C حتى 60% · جهاز إطفاء حريق تلقائي وبلوتوث وواي فاي · حرارة −20…60°م · حتى 63 على التوازي · ضمان 10 سنوات",
+     "48 V floor battery on wheels with 314 Ah cells · 16.07 kWh · IP65 · 150 A charge, 200 A discharge · 8000 cycles at 90% DoD, 0.5C, to 60% · automatic fire extinguisher, Bluetooth and Wi-Fi · −20…60 °C · up to 63 in parallel · 10-year warranty",
+   { volt:51.2, ah:314, kwh:16.07, dod:90, contChg:150, contDis:200, maxA:200, cycles:8000, testDoD:90, testC:0.5, ip:"IP65", kg:120, tmin:-20, tmax:60, comm:["CAN","RS485","RS232","Bluetooth","WiFi"], fire:"aerosol", parallel:63 }],
+  ["LVTS-512628", "بطارية 48 فولت أرضية كبيرة بعجلات · 32 كيلوواط ساعة (628 أمبير-ساعة) · شحن 150 أمبير وتفريغ 200 أمبير (10.24 كيلوواط) · شحن 0…55°م وتفريغ −20…55°م · 8000 دورة عند تفريغ 90% وتيار 0.5C حتى 60% · شاشة لمس ملونة · IP20 · حتى 63 على التوازي · ضمان 5 سنوات · CE وUN38.3",
+     "Large 48 V floor battery on wheels · 32 kWh (628 Ah) · 150 A charge, 200 A discharge (10.24 kW) · charge 0…55 °C, discharge −20…55 °C · 8000 cycles at 90% DoD, 0.5C, to 60% · colour touchscreen · IP20 · up to 63 in parallel · 5-year warranty · CE, UN38.3",
+   { volt:51.2, ah:628, kwh:32, dod:90, contChg:150, contDis:200, maxA:200, cycles:8000, testDoD:90, testC:0.5, ip:"IP20", kg:240, tmin:-20, tmax:55, comm:["CAN","RS485","RS232"], parallel:63 }],
+  ["LVTS-256100", "بطارية 24 فولت جدارية بشاشة LCD · 2.56 كيلوواط ساعة · شحن 50 أمبير وتفريغ 100 أمبير · 6000 دورة عند تفريغ 80% وتيار 0.5C حتى 60% · حرارة −20…60°م · IP20 · حتى 2 على التوالي و4 على التوازي (20.48 كيلوواط ساعة) · ضمان 5 سنوات · CE وUN38.3",
+     "24 V wall battery with LCD · 2.56 kWh · 50 A charge, 100 A discharge · 6000 cycles at 80% DoD, 0.5C, to 60% · −20…60 °C · IP20 · up to 2 in series and 4 in parallel (20.48 kWh) · 5-year warranty · CE, UN38.3",
+   { volt:25.6, ah:100, kwh:2.56, dod:80, contChg:50, contDis:100, maxA:100, cycles:6000, testDoD:80, testC:0.5, ip:"IP20", kg:26, tmin:-20, tmax:60, parallel:4 }],
+  ["LVTS-512392", "بطارية 48 فولت أرضية بعجلات وشاشة LCD · 20 كيلوواط ساعة (392 أمبير-ساعة) · 8000 دورة عند تفريغ 90% · IP20 · حتى 63 على التوازي (1260 كيلوواط ساعة) · ضمان 10 سنوات · غير موجودة في كتالوج LVTOPSUN: الأرقام من صورة الموزّع",
+     "48 V floor battery on wheels with LCD · 20 kWh (392 Ah) · 8000 cycles at 90% DoD · IP20 · up to 63 in parallel (1260 kWh) · 10-year warranty · not in the LVTOPSUN catalogue: values from the distributor's photo",
+   { volt:51.2, ah:392, kwh:20, dod:90, cycles:8000, testDoD:90, ip:"IP20", parallel:63 }, ""],
+].map(([m,ar,en,sp,ds]) => ({ cat:"battery", brand:"LVTOPSUN", model:m, ds:ds===undefined?CONFIG.lvtsDs:ds, src:ds===""?"photo":"sheet",
+  note:{ ar:"ليثيوم LFP · "+ar+" · يبيعها في العراق Gulf Link", en:"LFP · "+en+" · sold in Iraq by Gulf Link" }, specs:{ chem:"LFP", cooling:"natural", ...sp } })));
+CONFIG.library.push(
+ { cat:"inverter", brand:"LVTOPSUN", model:"LVTS-4KW-HYD", ds:"", src:"photo", note:{ ar:"هجين أحادي الطور 4 كيلوواط لبطاريات 24 فولت · موجة جيبية نقية · واي فاي وRS485 وUSB وCAN · IP21 · المواصفات من صورة الموزّع Gulf Link (لا توجد ورقة بيانات)", en:"Single-phase 4 kW hybrid for 24 V batteries · pure sine wave · Wi-Fi, RS485, USB, CAN · IP21 · specs from the Gulf Link distributor photo (no datasheet)" },
+   specs:{ itype:"hybrid", phase:"1", kw:4, battV:24, comm:["CAN","RS485","WiFi"], ip:"IP21" } },
+ { cat:"inverter", brand:"LVTOPSUN", model:"LVTS-6KW-HYD", ds:"", src:"photo", note:{ ar:"منفصل (أوف-كرد) أحادي الطور 6 كيلوواط لبطاريات 48 فولت · خرج 230 فولت موجة جيبية نقية · ألواح حتى 7800 واط · شحن حتى 120 أمبير (ألواح + شبكة) · حتى 9 على التوازي · واي فاي · IP21 · ضمان سنتين · المواصفات من صورة الموزّع Gulf Link (لا توجد ورقة بيانات)", en:"Single-phase 6 kW off-grid inverter for 48 V batteries · 230 V pure sine wave · up to 7800 W PV · up to 120 A charging (PV + grid) · up to 9 in parallel · Wi-Fi · IP21 · 2-year warranty · specs from the Gulf Link distributor photo (no datasheet)" },
+   specs:{ itype:"offgrid", phase:"1", kw:6, battV:48, comm:["WiFi"], ip:"IP21" } },
+ { cat:"inverter", brand:"LVTOPSUN", model:"LVTS-12KW-HYD", ds:"", src:"photo", note:{ ar:"هجين أحادي الطور 12 كيلوواط · واي فاي وRS485 وUSB وCAN · IP20 · جهد البطارية غير مذكور · المواصفات من صورة الموزّع Gulf Link (لا توجد ورقة بيانات)", en:"Single-phase 12 kW hybrid · Wi-Fi, RS485, USB, CAN · IP20 · battery voltage not stated · specs from the Gulf Link distributor photo (no datasheet)" },
+   specs:{ itype:"hybrid", phase:"1", kw:12, comm:["CAN","RS485","WiFi"], ip:"IP20" } });
 CONFIG.batteryDs = { "Hithium HeroEE 16":"https://img1.wsimg.com/blobby/go/fef60632-03c9-4449-adc0-e1b5aa1ee02b/HeroEE%2016%20kWh%20Datasheet%202026.pdf" };
 CONFIG.library.push(...CONFIG.awards.rows.filter(r => !CONFIG.library.some(e => e.cat==="battery" && e.brand===r.brand && String(r.model).split(/\s*\/\s*/).includes(e.model))).map(r => {
   const sp = { chem:"LFP", volt:51.2 };
