@@ -16,7 +16,7 @@ const CONFIG = {
   // Note: this file is public, so anyone could use the token to message YOU. If that happens, revoke it in @BotFather.
   telegram: { token: "9213157732:AAEzgjDhgBaHaOU-E029fC1DOY7tBnwxkks", chatId: "129051601" },
   cities: [["Baghdad","بغداد"],["Basra","البصرة"],["Mosul","الموصل"],["Erbil","أربيل"],["Sulaymaniyah","السليمانية"],["Duhok","دهوك"],["Kirkuk","كركوك"],["Najaf","النجف"],["Karbala","كربلاء"],["Nasiriyah","الناصرية"],["Amarah","العمارة"],["Diwaniyah","الديوانية"],["Hillah","الحلة"],["Kut","الكوت"],["Ramadi","الرمادي"],["Fallujah","الفلوجة"],["Tikrit","تكريت"],["Baqubah","بعقوبة"],["Samawah","السماوة"]],
-  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE"],
+  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE"],
   limits: {
     cyclesMax: { LFP:15000, NMC:6000, LEAD:3000 },
     kwhTol: 0.05,                   // kWh vs V x Ah / 1000
@@ -86,7 +86,7 @@ const CONFIG = {
     ],
     panel: [
       { k:"watt", type:"num", ar:"القدرة", en:"Power", unit:"W", better:"hi", max:800 },
-      { k:"cell", type:"sel", ar:"نوع الخلية", en:"Cell type", opts:[["topcon","TOPCon"],["perc","PERC"],["hjt","HJT"],["poly","Poly"]] },
+      { k:"cell", type:"sel", ar:"نوع الخلية", en:"Cell type", opts:[["topcon","TOPCon"],["perc","PERC"],["hjt","HJT"],["bc","BC (Back Contact)"],["poly","Poly"]] },
       { k:"voc", type:"num", ar:"Voc", en:"Voc", unit:"V", max:60 },
       { k:"isc", type:"num", ar:"Isc", en:"Isc", unit:"A", max:25 },
       { k:"eff", type:"num", ar:"الكفاءة", en:"Efficiency", unit:"%", max:25, better:"hi" },
@@ -280,9 +280,9 @@ CONFIG.awards = {
    { id:"hithium", brand:"Hithium", model:"HeroEE 16", ch:[0,40], dis:[-20,40], cyc:11000, dod:100, crate:0.5, eol:70, ip:"IP30",
      certs:["CE","CB","UN38.3","IEC 62619"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"ورقة بيانات أغسطس 2025. الإصدار الأحدث يذكر شحناً حتى 55°م.", en:"August 2025 datasheet. The newer version lists charging up to 55°C." } },
-   { id:"deye", brand:"Deye", model:"SE-F16 (Max)", ch:[0,55], dis:[-20,55], cyc:6000, cycGt:true, dod:null, crate:null, eol:70, ip:"IP65",
-     certs:["UN38.3","CE","CB","UL 1973","UL 9540A","UL 9540-DC","FCC"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
-     note:{ ar:"من ورقة SE-F16 Max، والشهادات حسب ورقة Max. الشحن من -20°م بتسخين اختياري. عمق التفريغ غير مذكور.", en:"From the SE-F16 Max sheet; certificates as listed for the Max. Charging from -20°C with optional heating. Depth of discharge not stated." } },
+   { id:"deye", brand:"Deye", model:"SE-F16-C / SE-F16", ch:[0,55], dis:[-20,55], cyc:6000, cycGt:true, dod:null, crate:null, eol:70, ip:"IP21",
+     certs:["UN38.3","MSDS","CE","CB"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
+     note:{ ar:"الموديل المباع في العراق هو SE-F16-C (حسب متجر طاقة الريادة نقلاً عن دليل Deye): IP21 للداخل فقط، والشهادات UN38.3 وMSDS وCE وCB. شهادات UL كانت لطراز SE-F16 Max الأمريكي وليست لهذا الموديل. عمق التفريغ غير مذكور (الطاقة المفيدة ≈14.4 kWh).", en:"The model sold in Iraq is the SE-F16-C (per Riyada Energy, citing Deye's manual): IP21 indoor only, certificates UN38.3, MSDS, CE, CB. The UL certificates belonged to the US SE-F16 Max, not this model. Depth of discharge not stated (usable ≈14.4 kWh)." } },
    { id:"pylontech", brand:"Pylontech", model:"Fidus Plus FB-L-16", ch:[0,55], dis:[-20,60], cyc:8000, dod:90, crate:0.2, eol:null, ip:"IP65",
      certs:["IEC 62619","IEC 63056","UN38.3","EMC/CE"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"الطراز Pro يشحن من -20 إلى 55°م. الدورات عند شحن 5–95% وتيار 0.2C.", en:"The Pro model charges at -20 to 55°C. Cycles tested at 5–95% charge range and 0.2C." } },
@@ -374,9 +374,14 @@ CONFIG.library.push(...[
   ["Powerbox Pro", "بطارية 48 فولت جدارية 10.24 كيلوواط ساعة · IP65 تتحمل الخارج · قدرة 5.12 كيلوواط وذروة 10.24 · حتى 50 على التوازي · UN 38.3 وCE-EMC وIEC 62619 وIEC 62040 وUKCA وCEC",
                    "48 V wall battery, 10.24 kWh · IP65 outdoor-rated · 5.12 kW nominal, 10.24 kW peak · up to 50 in parallel · UN 38.3, CE-EMC, IEC 62619, IEC 62040, UKCA, CEC",
    { volt:51.2, ah:200, kwh:10.24, dod:90, contChg:100, contDis:100, maxA:100, peakA:200, cycles:6000, testDoD:90, testC:0.2, ip:"IP65", kg:99.3, tmin:-20, tmax:55, comm:["CAN","RS485"], parallel:50, inverters:"SMA, Schneider, Victron, Ingeteam, Solis, GoodWe, Growatt, Solplanet, Luxpower, Deye, APsystems" }],
-  ["PowerBrick SC", "بطارية 48 فولت أرضية بخلايا 314 أمبير-ساعة · شاشة مدمجة · إطفاء حريق إيروسول وواي فاي مدمجان · 8000 دورة / 10 سنوات · حتى 50 على التوازي · UN 38.3 وIEC 62619",
-                    "48 V floor battery with 314 Ah cells · built-in display · built-in aerosol fire extinguisher and Wi-Fi · 8000 cycles / 10 years · up to 50 in parallel · UN 38.3, IEC 62619",
-   { volt:51.2, ah:314, kwh:16.07, dod:95, contChg:140, contDis:140, maxA:200, peakA:300, peakSec:120, cycles:8000, testDoD:95, testC:0.2, ip:"IP20", kg:116, tmin:-20, tmax:55, comm:["CAN","RS485","WiFi"], fire:"aerosol", parallel:50, inverters:"Solis, GoodWe, Growatt, SMA, Victron, Deye, APsystems" }],
+  ["PowerBrick SC", "بطارية 48 فولت أرضية/جدارية بخلايا 314 أمبير-ساعة · 15.28 كيلوواط ساعة مفيدة · شحن وتفريغ حتى 200 أمبير وذروة 300 أمبير لدقيقتين · تسخين ذاتي اختياري يسمح بالشحن حتى −20°م · شاشة مدمجة وواي فاي وتطبيق وبوابة ويب · إطفاء حريق إيروسول · 8000 دورة / ضمان 10 سنوات · حتى 50 على التوازي · UN 38.3 وIEC 62619 · تعمل أيضاً مع سنغرو",
+                    "48 V floor/wall battery with 314 Ah cells · 15.28 kWh usable · up to 200 A charge/discharge, 300 A peak for 2 min · optional self-heating allows charging down to −20 °C · built-in display, Wi-Fi app and web portal · aerosol fire extinguisher · 8000 cycles / 10-year warranty · up to 50 in parallel · UN 38.3, IEC 62619 · also works with Sungrow",
+   { volt:51.2, ah:314, kwh:16.08, usable:15.28, dod:95, contChg:140, contDis:140, maxA:200, peakA:300, peakSec:120, cycles:8000, testDoD:95, testC:0.2, ip:"IP20", kg:116, tmin:-20, tmax:55, comm:["CAN","RS485","WiFi"], fire:"aerosol", parallel:50, inverters:"SMA, Victron, Ingeteam, Solis, GoodWe, Growatt, Solplanet, Luxpower, Deye, Sungrow" },
+   "https://www.dyness.com/Public/Uploads/uploadfile/files/20260709/DynessPowerBrickSCDatasheeten20260520.pdf"],
+  ["DL5.0F", "بطارية 48 فولت جدارية/رفّية/أرضية مدمجة (تصميم CTP) · 4.86 كيلوواط ساعة مفيدة · تفريغ 1C (100 أمبير) وذروة 110 أمبير لمدة 15 ثانية · 8000 دورة · تسخين ذاتي اختياري للشحن حتى −20°م · إطفاء إيروسول وواي فاي اختياريان · حتى 50 على التوازي · ضمان 10 سنوات · UN 38.3 وCE-EMC وCE-RED وIEC 62619 وIEC 63056",
+             "48 V wall/rack/floor battery, compact CTP design · 4.86 kWh usable · 1C (100 A) discharge, 110 A peak for 15 s · 8000 cycles · optional self-heating for charging down to −20 °C · optional aerosol extinguisher and Wi-Fi · up to 50 in parallel · 10-year warranty · UN 38.3, CE-EMC, CE-RED, IEC 62619, IEC 63056",
+   { volt:51.2, ah:100, kwh:5.12, usable:4.864, dod:95, contChg:50, contDis:50, maxA:100, peakA:110, peakSec:15, cycles:8000, testDoD:95, testC:0.2, ip:"IP20", kg:41, tmin:-20, tmax:55, comm:["CAN","RS485"], fire:"optional", parallel:50, inverters:"SMA, Victron, Ingeteam, Solis, GoodWe, Growatt, Solplanet, Luxpower, Deye, Sungrow" },
+   "https://cdn.sanity.io/files/srx4zst0/production/8591394a4136f1fa0180f536a922dd09f5ad5cb9.pdf"],
   ["STACK100", "وحدة 5.12 كيلوواط ساعة لنظام عالي الجهد (High voltage): 3–15 وحدة على التوالي (15.36–76.8 كيلوواط ساعة، 134–864 فولت) وحتى 12 برج على التوازي · يحتاج انفرتر عالي الجهد · تبريد هواء قسري وإيروسول مدمج",
                "5.12 kWh module for a high-voltage stack: 3–15 in series (15.36–76.8 kWh, 134–864 V), up to 12 stacks in parallel · needs a high-voltage inverter · forced-air cooling, built-in aerosol",
    { volt:51.2, ah:100, kwh:5.12, dod:95, contChg:50, contDis:50, maxA:100, peakA:125, peakSec:120, cycles:6000, testDoD:95, testC:0.2, ip:"IP20", kg:47, tmin:-20, tmax:55, comm:["CAN","RS485","WiFi"], cooling:"air", fire:"aerosol", parallel:12, inverters:"Solis, Deye, Solinteg, Growatt, GoodWe, Megarevo, SAJ, Sinexcel, ATESS, Hoymiles" }],
@@ -395,7 +400,7 @@ CONFIG.library.push(...[
   ["DH200F", "نظام تجاري متكامل 215 كيلوواط ساعة مع انفرتر 100 كيلوواط ثلاثي الطور (400 فولت) وشحن شمسي اختياري 3×50 كيلوواط · تحويل أقل من 20 ملي ثانية · حتى 12 وحدة على التوازي · IP55 · CE وLVD وUN 38.3",
              "All-in-one commercial system: 215 kWh with a 100 kW three-phase (400 V) inverter and optional 3×50 kW solar input · <20 ms switch-over · up to 12 units in parallel · IP55 · CE, LVD, UN 38.3",
    { volt:768, ah:280, kwh:215, dod:95, contChg:140, contDis:140, maxA:160, cycles:8000, testDoD:95, testC:0.2, ip:"IP55", kg:2800, tmin:-20, tmax:50, comm:["RS485"], cooling:"air", fire:"aerosol", parallel:12 }],
-].map(([m,ar,en,sp]) => ({ cat:"battery", brand:"Dyness", model:m, ds:CONFIG.dynessDs, note:{ ar:"ليثيوم LFP · "+ar, en:"LFP · "+en },
+].map(([m,ar,en,sp,ds]) => ({ cat:"battery", brand:"Dyness", model:m, ds:ds||CONFIG.dynessDs, note:{ ar:"ليثيوم LFP · "+ar, en:"LFP · "+en },
   specs:{ chem:"LFP", cooling:"natural", ...sp } })));
 // Dyness PowerBrick Plus: official Dyness datasheet (file version 20251210-EN, distributor copy sent by the site owner)
 CONFIG.library.push({ cat:"battery", brand:"Dyness", model:"PowerBrick Plus", ds:"https://sunsolar.pk/wp-content/uploads/2026/07/PowerBrick-Plus-16kw-IP65-Datasheet-1.pdf",
@@ -417,8 +422,48 @@ CONFIG.library.push(...[["TB-LD160",16,15.2,312,155,220,7.9,11.2,"15.8",118.5],[
   note:{ ar:`ليثيوم LFP · بطارية 48 فولت أرضية ${kwh} كيلوواط ساعة (${use} مفيدة عند تفريغ 95%) · قدرة ${rated} كيلوواط وأقصى ${maxp} وذروة ${peak} كيلوواط لمدة 10 ثوانٍ · شحن حتى ${chg} أمبير وتفريغ حتى ${dis} أمبير · 8000 دورة عند تفريغ 95% وتيار 0.5C حتى 70% · شاشة لمس LCD · إطفاء حريق إيروسول · IP40 للداخل فقط · حتى 16 على التوازي · ضمان 5 سنوات · IEC 62619 وCE-LVD وCE-EMC وUN 38.3 · الأمبير-ساعة محسوبة (غير مذكورة في الورقة)`,
         en:`LFP · 48 V floor battery, ${kwh} kWh (${use} kWh usable at 95% DoD) · ${rated} kW rated, ${maxp} kW max, ${peak} kW peak for 10 s · charge up to ${chg} A, discharge up to ${dis} A · 8000 cycles at 95% DoD, 0.5C, to 70% · LCD touchscreen · aerosol fire suppression · IP40 indoor only · up to 16 in parallel · 5-year warranty · IEC 62619, CE-LVD, CE-EMC, UN 38.3 · Ah calculated (not on the sheet)` },
   specs:{ chem:"LFP", volt:51.2, ah, kwh, usable:use, dod:95, contChg:chg, contDis:chg, maxA:dis, cycles:8000, testDoD:95, testC:0.5, ip:"IP40", kg, tmin:-20, tmax:55, comm:["CAN","RS485"], cooling:"natural", fire:"aerosol", parallel:16 } })));
+// Products sold by Riyada Energy (riyadaenergy.iq), an Iraqi store the site owner trusts as a source. Specs are from the store's
+// product pages, which cite each manufacturer's datasheet; the datasheet link is the one the store publishes.
+CONFIG.riyada = { ar:"المصدر: متجر طاقة الريادة (riyadaenergy.iq) نقلاً عن ورقة بيانات الشركة", en:"Source: Riyada Energy (riyadaenergy.iq), citing the manufacturer's datasheet" };
+CONFIG.library.push(
+ { cat:"battery", brand:"Deye", model:"SE-F16-C", ds:"https://prosunenergy.com/wp-content/uploads/2026/04/Deye-SE-F16-Battery-User-Manual.pdf",
+   note:{ ar:"ليثيوم LFP · بطارية 48 فولت 16 كيلوواط ساعة بشاشة LCD (≈14.4 مفيدة) · شحن مستمر 160 أمبير وتفريغ 230 أمبير (≈11.8 كيلوواط) وذروة 280 أمبير لمدة 10 ثوانٍ · 6000 دورة حتى 70% · IP21 للداخل فقط · جدارية/أرضية/مكدسة بعجلات اختيارية · حتى 32 على التوازي (64 مع CAN-Box) · ضمان 5 أو 10 سنوات حسب المنطقة وبحد 25 ميغاواط ساعة · UN38.3 وMSDS وCE وCB · "+CONFIG.riyada.ar,
+         en:"LFP · 48 V 16 kWh battery with LCD (≈14.4 kWh usable) · 160 A continuous charge, 230 A discharge (≈11.8 kW), 280 A peak for 10 s · 6000 cycles to 70% · IP21 indoor only · wall/floor/stacked, optional wheels · up to 32 in parallel (64 with CAN-Box) · 5 or 10-year warranty by region, capped at 25 MWh · UN38.3, MSDS, CE, CB · "+CONFIG.riyada.en },
+   specs:{ chem:"LFP", volt:51.2, ah:314, kwh:16, usable:14.4, contChg:160, contDis:230, maxA:230, peakA:280, peakSec:10, cycles:6000, ip:"IP21", kg:109, tmin:-20, tmax:55, comm:["CAN","RS485","Bluetooth"], cooling:"natural", parallel:32 } },
+ { cat:"battery", brand:"Deye", model:"SE-F5", ds:"https://deye.com/wp-content/uploads/2026/09/deye-ess-user-manual-se-f5-euen-v10-_20260128.pdf",
+   note:{ ar:"ليثيوم LFP · بطارية 48 فولت 5.12 كيلوواط ساعة جدارية/أرضية/مكدسة · عمق تفريغ 80% · شحن 50 أمبير موصى/100 أقصى وتفريغ 50/120 أمبير، ذروة 120/150 أمبير لمدة 10 ثوانٍ · 6000 دورة حتى 70% · IP21 للداخل فقط · تبريد طبيعي بدون مروحة · حتى 32 على التوازي (64 مع CAN-Box) · ضمان 5 سنوات / 8 ميغاواط ساعة · UN38.3 وMSDS وCE وCB · "+CONFIG.riyada.ar,
+         en:"LFP · 48 V 5.12 kWh wall/floor/stacked battery · 80% DoD · charge 50 A recommended / 100 A max, discharge 50 / 120 A, peak 120 / 150 A for 10 s · 6000 cycles to 70% · IP21 indoor only · fanless · up to 32 in parallel (64 with CAN-Box) · 5-year / 8 MWh warranty · UN38.3, MSDS, CE, CB · "+CONFIG.riyada.en },
+   specs:{ chem:"LFP", volt:51.2, ah:100, kwh:5.12, dod:80, contChg:50, contDis:50, maxA:120, peakA:150, peakSec:10, cycles:6000, ip:"IP21", kg:41, tmin:-20, tmax:55, comm:["CAN","RS485","Bluetooth"], cooling:"natural", parallel:32 } });
+CONFIG.library.push(...[[5,120,8000],[6,135,9600],[8,190,12800],[10,210,16000]].map(([kw,a,pv]) => ({
+  cat:"inverter", brand:"Deye", model:`SUN-${kw}K-SG05LP1-EU`, ds:"https://www.deyeinverter.com/deyeinverter/2026/09/12/BDatasheetSUN-36-10K-SG05LP1-EU-AM2-P20260911en.pdf",
+  note:{ ar:`هجين أحادي الطور ${kw} كيلوواط لبطاريات 48 فولت (40–60 فولت) · شحن/تفريغ حتى ${a} أمبير · ألواح حتى ${pv} واط · ذروة 200% لمدة 10 ثوانٍ · حرارة تشغيل −40…60°م (تخفيض فوق 45°م) · شاشة لمس ملونة · حتى 16 على التوازي · IP65 · ضمان 5 سنوات (حتى 10 حسب البلد) · `+CONFIG.riyada.ar,
+        en:`Single-phase ${kw} kW hybrid for 48 V batteries (40–60 V) · up to ${a} A charge/discharge · up to ${pv} W PV · 200% surge for 10 s · −40…60 °C (derating above 45 °C) · colour touchscreen · up to 16 in parallel · IP65 · 5-year warranty (up to 10 by country) · `+CONFIG.riyada.en },
+  specs:{ itype:"hybrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, eff:97.6, comm:["CAN","RS485","WiFi"], ip:"IP65", kg:24.9 } })));
+CONFIG.library.push(...[[3,70,1],[3.6,90,1],[4,95,1],[5,120,2],[6,135,2],[6.6,140,2]].map(([kw,a,mppt]) => ({
+  cat:"inverter", brand:"Deye", model:`SUN-${kw}K-OG03LP1-EU`, ds:"https://www.deyeinverter.com/deyeinverter/2026/09/18/BDatasheetSUN-3-88K-OG03LP1-EU-AM220260918en.pdf",
+  note:{ ar:`منفصل (أوف-كرد) أحادي الطور ${kw} كيلوواط لبطاريات 48 فولت ليثيوم أو رصاص · شحن/تفريغ حتى ${a} أمبير · ${mppt} MPPT وجهد ألواح 150–425 فولت · ذروة 200% لمدة 10 ثوانٍ · تحويل 4 ملي ثانية · دخل شبكة ومولدة · حتى 16 على التوازي · وزن 8.6 كغم فقط · IP65 · −40…60°م · ضمان 5 سنوات · `+CONFIG.riyada.ar,
+        en:`Single-phase ${kw} kW off-grid inverter for 48 V lithium or lead-acid · up to ${a} A charge/discharge · ${mppt} MPPT, 150–425 V PV · 200% surge for 10 s · 4 ms transfer · grid + generator input · up to 16 in parallel · only 8.6 kg · IP65 · −40…60 °C · 5-year warranty · `+CONFIG.riyada.en },
+  specs:{ itype:"offgrid", phase:"1", kw, mppt, pvVmax:500, battV:48, eff:97.6, comm:["CAN","RS485","WiFi","Bluetooth"], ip:"IP65", kg:8.6 } })));
+CONFIG.library.push(...[[3,75],[3.7,75],[4,75],[5,120],[6,120]].map(([kw,a]) => ({
+  cat:"inverter", brand:"Solax", model:`X1-HYB-${kw.toFixed(1)}-LV`, ds:"https://cdn.sanity.io/files/srx4zst0/production/c1a6ab925f34f92f2c3df61d2fe49bc1d999ce91.pdf",
+  note:{ ar:`هجين أحادي الطور ${kw} كيلوواط لبطاريات 48 فولت ليثيوم أو رصاص (40–60 فولت) · شحن/تفريغ حتى ${a} أمبير · 2 MPPT وجهد ألواح حتى 550 فولت وتحميل ألواح 200% · ذروة 200% لمدة 10 ثوانٍ · تحويل أقل من 4 ملي ثانية · حتى 3 على التوازي · حرارة −25…60°م (تخفيض فوق 45°م) · IP65 · IEC 62109-1/-2 وIEC 61727 وIEC 62116 · ورقة Solax الرسمية V2.1 من متجر طاقة الريادة`,
+        en:`Single-phase ${kw} kW hybrid for 48 V lithium or lead-acid (40–60 V) · up to ${a} A charge/discharge · 2 MPPT, up to 550 V PV, 200% PV oversizing · 200% surge for 10 s · <4 ms switch-over · up to 3 in parallel · −25…60 °C (derating above 45 °C) · IP65 · IEC 62109-1/-2, IEC 61727, IEC 62116 · official Solax sheet V2.1 via Riyada Energy` },
+  specs:{ itype:"hybrid", phase:"1", kw, mppt:2, pvVmax:550, battV:48, eff:97.6, comm:["CAN","RS485"], ip:"IP65", kg:a===120?17.3:16.5 } })));
+CONFIG.library.push(
+ ...[[615,22.0,56.69,13.68],[635,22.72,57.21,13.92]].map(([w,eff,voc,isc]) => ({ cat:"panel", brand:"Jinko", model:`JKM${w}N-78HL4-BDV`, ds:"https://jinkosolarcdn.shwebspace.com/uploads/JKM615-635N-78HL4-BDV-F8-EN.pdf",
+   note:{ ar:"Tiger Neo لوح N-type TOPCon ثنائي الوجه (زجاج-زجاج) · 156 خلية · معامل حرارة −0.29%/°م · 2465×1134×30 ملم · 1500 فولت · ضمان المنتج 12 سنة والقدرة 30 سنة (≥87.4%) · الموديلات من 615 إلى 635 واط · "+CONFIG.riyada.ar,
+         en:"Tiger Neo N-type TOPCon bifacial (glass-glass) · 156 cells · −0.29 %/°C · 2465×1134×30 mm · 1500 V · 12-year product, 30-year power warranty (≥87.4%) · 615–635 W models · "+CONFIG.riyada.en },
+   specs:{ watt:w, cell:"topcon", voc, isc, eff, ip:"IP68", kg:34 } })),
+ ...[[640,23.7,53.7,15.13],[670,24.8,54.3,15.6]].map(([w,eff,voc,isc]) => ({ cat:"panel", brand:"Longi", model:`LR7-72HVH-${w}M`, ds:"https://solar-distribution.baywa-re.pl/out/media/LR7-72HVH_Explorer_PL_LR7-72HVH_640-670M_karta.pdf",
+   note:{ ar:"Hi-MO X10 لوح بخلايا خلفية التلامس HPBC 2.0 (Back Contact) · 144 نصف خلية · معامل حرارة −0.26%/°م (الأفضل في الحر) · 2382×1134×30 ملم · 1500 فولت · ضمان المنتج 15 سنة والقدرة 30 سنة (≥88.85%) · الموديلات من 640 إلى 670 واط · "+CONFIG.riyada.ar,
+         en:"Hi-MO X10 HPBC 2.0 back-contact panel · 144 half-cells · −0.26 %/°C (better in heat) · 2382×1134×30 mm · 1500 V · 15-year product, 30-year power warranty (≥88.85%) · 640–670 W models · "+CONFIG.riyada.en },
+   specs:{ watt:w, cell:"bc", voc, isc, eff, ip:"IP68", kg:28.5 } })),
+ { cat:"panel", brand:"Philadelphia Solar", model:"PS-MNB144(HCBF)-600W", ds:"https://philadelphia-solar.com/wp-content/uploads/2026/04/Datasheet-PS-MNB144HCBF-580W-600W-.pdf",
+   note:{ ar:"Nexus لوح N-type أحادي البلورة ثنائي الوجه · 144 نصف خلية 16BB · معامل حرارة −0.29%/°م · 2278×1134×35 ملم · 1500 فولت · اختبارات الغبار والرمل والملح والأمونيا وPID · IEC 61215/61730 وUL 61215/61730 · ضمان المنتج 12 سنة والقدرة 30 سنة (≥87.4%) · "+CONFIG.riyada.ar,
+         en:"Nexus N-type mono bifacial · 144 half-cut cells, 16BB · −0.29 %/°C · 2278×1134×35 mm · 1500 V · dust & sand, salt mist, ammonia and PID tested · IEC 61215/61730, UL 61215/61730 · 12-year product, 30-year power warranty (≥87.4%) · "+CONFIG.riyada.en },
+   specs:{ watt:600, voc:52.21, isc:14.26, eff:23.23, ip:"IP68", kg:29 } });
 CONFIG.batteryDs = { "Hithium HeroEE 16":"https://img1.wsimg.com/blobby/go/fef60632-03c9-4449-adc0-e1b5aa1ee02b/HeroEE%2016%20kWh%20Datasheet%202026.pdf" };
-CONFIG.library.push(...CONFIG.awards.rows.filter(r => !CONFIG.library.some(e => e.cat==="battery" && e.brand===r.brand && e.model===r.model)).map(r => {
+CONFIG.library.push(...CONFIG.awards.rows.filter(r => !CONFIG.library.some(e => e.cat==="battery" && e.brand===r.brand && String(r.model).split(/\s*\/\s*/).includes(e.model))).map(r => {
   const sp = { chem:"LFP", volt:51.2 };
   if (!/EOS15/.test(r.model)) sp.kwh = 16; else sp.kwh = 15;
   if (r.sLife === "sheet") { if (r.cyc) sp.cycles = r.cyc; if (r.dod) { sp.dod = r.dod; sp.testDoD = r.dod; } if (r.crate) sp.testC = r.crate; }
