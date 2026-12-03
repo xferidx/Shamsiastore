@@ -348,6 +348,21 @@ CONFIG.awards = {
   }
 };
 
+/* Batteries from the Battery Awards added to the datasheet library: datasheet values only (cycles, depth of discharge,
+   temperatures, IP). Voltage/kWh are the nominal 51.2 V / 16 kWh class; add datasheet links and full specs as they arrive. */
+CONFIG.batteryDs = { "Hithium HeroEE 16":"https://img1.wsimg.com/blobby/go/fef60632-03c9-4449-adc0-e1b5aa1ee02b/HeroEE%2016%20kWh%20Datasheet%202026.pdf" };
+CONFIG.library.push(...CONFIG.awards.rows.map(r => {
+  const sp = { chem:"LFP", volt:51.2 };
+  if (!/EOS15/.test(r.model)) sp.kwh = 16; else sp.kwh = 15;
+  if (r.sLife === "sheet") { if (r.cyc) sp.cycles = r.cyc; if (r.dod) { sp.dod = r.dod; sp.testDoD = r.dod; } if (r.crate) sp.testC = r.crate; }
+  if (r.sHeat === "sheet") { const lo = r.op ? r.op[0] : Math.min(r.ch[0], r.dis[0]), hi = r.op ? r.op[1] : Math.max(r.ch[1], r.dis[1]); sp.tmin = lo; sp.tmax = hi; }
+  if (r.ip) sp.ip = r.ip;
+  const certs = (r.certs || []).join(", ");
+  return { cat:"battery", brand:r.brand, model:r.model, ds:CONFIG.batteryDs[r.brand+" "+r.model] || "",
+    note:{ ar:`من بيانات جوائز البطاريات${certs?` · الشهادات: ${certs}`:""}${r.note?` · ${r.note.ar}`:""}`, en:`From the Battery Awards data${certs?` · certificates: ${certs}`:""}${r.note?` · ${r.note.en}`:""}` },
+    specs: sp };
+}));
+
 CONFIG.guide = {
  ar:{
   title:"لا تشتري بطارية قبل أن تفهم هذه الأرقام: دليلك لشهادات ومواصفات البطاريات (Battery Certifications & Specs)",
