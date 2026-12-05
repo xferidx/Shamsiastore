@@ -307,9 +307,9 @@ CONFIG.awards = {
    { id:"better", brand:"Better Energy", model:"ELESHELL16K", op:[0,50], cyc:8000, cycGt:true, dod:80, crate:null, eol:null, ip:"IP54",
      certs:["UN38.3","CE-EMC","IEC 62619","MSDS","RoHS"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"نطاق تشغيل واحد، ونهاية العمر غير مذكورة.", en:"One operating range; end-of-life level not stated." } },
-   { id:"eve", brand:"EVE", model:"RES-PLW-I-16", ch:[0,60], dis:[-20,60], cyc:null, dod:null, crate:null, eol:null, ip:"IP20",
-     certs:["UN38.3"], sHeat:"sheet", sLife:null, sCert:"sheet",
-     note:{ ar:"ورقة EVE الرسمية: حرارة الشحن 0–60°م والتفريغ -20–60°م. الشهادة المؤكدة UN38.3 فقط، أما IEC 62619 وCE فمكتوب أن التصميم «متوافق» معها وليس أنها شهادة صادرة. لا يوجد رقم دورات (cycles) في الورقة.", en:"Official EVE sheet: charge 0–60°C, discharge -20–60°C. Only UN38.3 is stated as certified; for IEC 62619 and CE the sheet says the design is \"compliant with\" them, not that a certificate was issued. No cycle count is given in the sheet." } },
+   { id:"eve", brand:"EVE", model:"RES-PLW-I-16.0", ch:[0,60], dis:[-20,60], cyc:6000, dod:90, crate:null, eol:70, ip:"IP20",
+     certs:["UN38.3"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
+     note:{ ar:"ورقة EVE الرسمية: حرارة الشحن 0–60°م والتفريغ -20–60°م. الشهادة المؤكدة UN38.3 فقط، أما IEC 62619 وCE فمكتوب أن التصميم «متوافق» معها وليس أنها شهادة صادرة. ورقة PLW-I-16.0 (من الموزّع) تذكر 6000 دورة عند تفريغ 90% و25°م حتى 70% من السعة، ولا تذكر تيار الاختبار.", en:"Official EVE sheet: charge 0–60°C, discharge -20–60°C. Only UN38.3 is stated as certified; for IEC 62619 and CE the sheet says the design is \"compliant with\" them, not that a certificate was issued. The PLW-I-16.0 sheet (from the distributor) gives 6000 cycles at 90% DoD and 25°C to 70% capacity, with no test current stated." } },
    { id:"srne", brand:"SRNE", model:"SR-EOS15B", ch:[0,45], dis:[-10,45], cyc:8000, dod:80, crate:0.5, eol:null, ip:"IP65",
      certs:["UN38.3","MSDS","EN 55032","EN 61000-3-2"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"لا يذكر معيار سلامة للبطارية مثل IEC 62619.", en:"No battery safety standard such as IEC 62619 is listed." } }
@@ -424,6 +424,11 @@ CONFIG.library.push(...[["TB-LD160",16,15.2,312,155,220,7.9,11.2,"15.8",118.5],[
   specs:{ chem:"LFP", volt:51.2, ah, kwh, usable:use, dod:95, contChg:chg, contDis:chg, maxA:dis, cycles:8000, testDoD:95, testC:0.5, ip:"IP40", kg, tmin:-20, tmax:55, comm:["CAN","RS485"], cooling:"natural", fire:"aerosol", parallel:16 } })));
 // Products sold by Riyada Energy (riyadaenergy.iq), an Iraqi store the site owner trusts as a source. Specs are from the store's
 // product pages, which cite each manufacturer's datasheet; the datasheet link is the one the store publishes.
+// EVE PLW-I-16.0 (sold in Iraq as RES-PLW-I-16.0): EVE datasheet sent by the site owner. Ah = 16.07 kWh ÷ 51.2 V.
+CONFIG.library.push({ cat:"battery", brand:"EVE", model:"RES-PLW-I-16.0", ds:"https://nastechsolar.com/content/STORAGE/EVE/PLW-I-16.0.pdf",
+  note:{ ar:"ليثيوم LFP · بطارية 48 فولت (1P16S) أرضية 16.07 كيلوواط ساعة (314 أمبير-ساعة) · شحن وتفريغ عادي 150 أمبير وأقصى 160 أمبير · 6000 دورة عند تفريغ 90% و25°م حتى 70% · IP20 للداخل فقط · 125 كغم · 910×500×241 ملم · عمر خدمة 10 سنوات · UN38.3 · متوافقة مع Deye وGrowatt وGoodWe وSolis وMegarevo وPylontech",
+        en:"LFP · 48 V (1P16S) floor battery, 16.07 kWh (314 Ah) · 150 A standard and 160 A max charge/discharge · 6000 cycles at 90% DoD, 25°C, to 70% · IP20 indoor only · 125 kg · 910×500×241 mm · 10-year service life · UN38.3 · works with Deye, Growatt, GoodWe, Solis, Megarevo, Pylontech" },
+  specs:{ chem:"LFP", volt:51.2, ah:314, kwh:16.07, dod:90, contChg:150, contDis:150, maxA:160, cycles:6000, testDoD:90, ip:"IP20", kg:125, comm:["CAN","RS485"], tmin:-20, tmax:60 } });
 // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
 CONFIG.gaId = "G-76H3GGE9BH";
 CONFIG.riyada = { ar:"المصدر: متجر طاقة الريادة (riyadaenergy.iq) نقلاً عن ورقة بيانات الشركة", en:"Source: Riyada Energy (riyadaenergy.iq), citing the manufacturer's datasheet" };
