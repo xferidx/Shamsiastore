@@ -92,6 +92,11 @@ header{background:linear-gradient(90deg,#0a5c44,#0e7d5a)}
 .adms{margin:0 0 18px;scroll-margin-top:150px}.adms h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#e8f3ef;color:#0b5c43}
 .adms h3 em{font-style:normal;margin-inline-start:auto;background:#0b6b4f;color:#fff;border-radius:99px;padding:1px 10px;font-size:13px}
 .adms.hi h3{background:#fff4dc;color:#6b4500}.adms.hi h3 em{background:#b5541a}
+.vk{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:0 0 12px}.vk div{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:8px;text-align:center}.vk b{display:block;font-size:24px;color:#0b6b4f}.vk small{color:#4a5a54;font-size:12px}.vk i{display:block;font-style:normal;font-size:11px;color:#5d6b66}
+.vch{display:flex;align-items:flex-end;gap:3px;height:120px;padding:6px 4px 0;border:1px solid var(--bd);border-radius:12px;background:#fff;margin:0 0 4px;direction:ltr}.vch div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}.vch span{display:block;width:100%;background:#0b6b4f;border-radius:4px 4px 0 0;min-height:2px}.vch em{font-style:normal;font-size:9px;color:#5d6b66;white-space:nowrap}
+.vgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}.vbx{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px}.vbx h4{margin:0 0 8px;font-size:14px}
+.vr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;margin:0 0 6px;font-size:13px}.vr small{color:#4a5a54}.vr i{grid-column:1/-1;display:block;height:6px;border-radius:9px;background:#e3ece8}.vr i u{display:block;height:100%;border-radius:9px;background:#0b6b4f}
+.vrng{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.vrng button.on{background:#0b6b4f;color:#fff;border-color:#0b6b4f}
 .card.pend{border:2px solid #f2b84b}
 header{padding:8px 12px 10px;row-gap:8px}
 .hn{display:flex;flex-wrap:wrap;gap:6px;width:100%}
@@ -401,6 +406,18 @@ small.warn{color:#9a6700;opacity:1}
 :root[data-theme=dark] .adms h3 em{background:#0b6b4f;color:#fff}
 :root[data-theme=dark] .adms.hi h3{background:#3c3117;color:#ebd5ad}
 :root[data-theme=dark] .adms.hi h3 em{background:#b5541a}
+:root[data-theme=dark] .vk div{background:#19221f;border:1px solid #36453e}
+:root[data-theme=dark] .vk b{color:#adebd9}
+:root[data-theme=dark] .vk small{color:#c3ceca}
+:root[data-theme=dark] .vk i{color:#bcc5c1}
+:root[data-theme=dark] .vch{border:1px solid #36453e;background:#19221f}
+:root[data-theme=dark] .vch span{background:#0b6b4f}
+:root[data-theme=dark] .vch em{color:#bcc5c1}
+:root[data-theme=dark] .vbx{background:#19221f;border:1px solid #36453e}
+:root[data-theme=dark] .vr small{color:#c3ceca}
+:root[data-theme=dark] .vr i{background:#25372f}
+:root[data-theme=dark] .vr i u{background:#0b6b4f}
+:root[data-theme=dark] .vrng button.on{background:#0b6b4f;color:#fff;border-color:#0b6b4f}
 :root[data-theme=dark] .card.pend{border:2px solid #f2b84b}
 :root[data-theme=dark] header .nb{background:#173d2d;color:#adebd8}
 :root[data-theme=dark] header .ns{background:#162639;color:#a4c1e8}
@@ -596,7 +613,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=66"></script>
+<script src="config.js?v=67"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -683,6 +700,27 @@ function trk(type,pid,oid){try{if(!db||!pid||!oid||oid=='undefined')return;if(S.
  const day=new Date().toISOString().slice(0,10);
  db.doc('stats/'+pid+'_'+day).set({pid,oid,day,[type]:firebase.firestore.FieldValue.increment(1)},{merge:true}).catch(()=>{})}catch(e){}}
 const dayStr=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+/* site-wide visitor counts: one Firestore doc per day (Baghdad time), written in small batches. Admin, test browsers and bots are not counted. */
+const VQ={};let VT=0;
+const bgNow=()=>new Date(Date.now()+3*36e5),bgDay=(n=0)=>new Date(bgNow()-n*864e5).toISOString().slice(0,10);
+const noTrk=()=>{try{return !!(navigator.webdriver||localStorage.noTrk||isAdmin()||/bot|crawl|spider|preview/i.test(navigator.userAgent))}catch(e){return true}};
+function vqAdd(k){VQ[k]=(VQ[k]||0)+1;clearTimeout(VT);VT=setTimeout(vFlush,4000)}
+function vFlush(){clearTimeout(VT);const ks=Object.keys(VQ);if(!ks.length)return;if(!db||noTrk()||!window.firebase){ks.forEach(k=>delete VQ[k]);return}
+ const inc=firebase.firestore.FieldValue.increment,day=bgDay(),o={day};
+ ks.forEach(k=>{const [a,b]=k.split('.');if(b)(o[a]=o[a]||{})[b]=inc(VQ[k]);else o[a]=inc(VQ[k]);delete VQ[k]});
+ db.doc('visits/'+day).set(o,{merge:true}).catch(()=>{})}
+addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')vFlush()});addEventListener('pagehide',vFlush);
+function vSrc(){let r='';try{r=(new URL(location.href).searchParams.get('utm_source')||document.referrer||'').toLowerCase()}catch(e){}const u=navigator.userAgent;
+ if(/whatsapp|wa\.me/.test(r)||/WhatsApp/i.test(u))return'wa';if(/facebook|fb\.|fbclid/.test(r+location.search)||/FBAN|FBAV|FB_IAB/.test(u))return'fb';if(/instagram/.test(r)||/Instagram/.test(u))return'ig';
+ if(/telegram|t\.me/.test(r)||/Telegram/i.test(u))return'tg';if(/tiktok/.test(r)||/TikTok|musical_ly/i.test(u))return'tt';if(/google\./.test(r))return'gg';if(/bing|yahoo|duckduckgo|yandex/.test(r))return'se';if(/t\.co|twitter|x\.com/.test(r))return'x';
+ if(!r||r.includes(location.host))return'dir';return'oth'}
+function vStart(){try{if(sessionStorage.vs)return;sessionStorage.vs=1}catch(e){return}let nw=0;try{if(!localStorage.vid){localStorage.vid=bgDay();nw=1}}catch(e){}
+ vqAdd('s');vqAdd(nw?'n':'r');vqAdd(/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'m':'d');vqAdd('src.'+vSrc());vqAdd('h.'+bgNow().getUTCHours())}
+function vPage(h){vqAdd('pv');vqAdd('pg.'+(h.startsWith('p-')?'product':(V[h]?h:'home')));if(window.gtag&&!noTrk())gtag('event','page_view',{page_title:document.title,page_location:location.href,page_path:'/'+h})}
+/* optional Google Analytics: set CONFIG.gaId (G-XXXXXXX) in config.js */
+function gaInit(){const id=C.gaId;if(!id||!/^G-[A-Z0-9]+$/.test(id))return;try{if(localStorage.noTrk||navigator.webdriver)return}catch(e){}
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id,{send_page_view:false,anonymize_ip:true});
+ const sc=document.createElement('script');sc.async=1;sc.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(sc)}
 const agg=(rows,a,b)=>{const r={views:0,wa:0,call:0,map:0};rows.forEach(x=>{if(x.day>=a&&x.day<=b)for(const k in r)r[k]+=x[k]||0});return r};
 const trend=(c,p)=>p?`${c>=p?'▲':'▼'} ${Math.abs(Math.round((c-p)/p*100))}%`:(c?'🆕':'');
 function statsHtml(){const rows=S.stats,H=`<h3 style="margin:0 0 6px">${t('statsT')}</h3>`;
@@ -791,7 +829,7 @@ const stagger=r=>r&&r.querySelectorAll('.grid>.card').forEach((c,i)=>c.style.ani
 const setF=el=>{S.f[el.dataset.f]=el.value;if(el.dataset.f=='cat'){S.f.tag='';return render()}const r=$('#res');if(r){r.innerHTML=S.view=='directory'?listDir():listP();stagger(r)}};
 const reduced=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 function go(v){if(location.hash.slice(1)==v)route();else location.hash=v}
-function route(){S.rd=0;if(!S.keepEdit){if(S.edit)S.tags=[];S.edit=null}S.keepEdit=0;const h=location.hash.slice(1)||'home';if(h.startsWith('p-')){S.pid=h.slice(2);S.view='detail';loadGal(S.pid);loadCerts(S.pid);loadRev(S.pid)}else S.view=V[h]?h:'home';S.anim=1;render();scrollTo(0,0)}
+function route(){S.rd=0;if(!S.keepEdit){if(S.edit)S.tags=[];S.edit=null}S.keepEdit=0;const h=location.hash.slice(1)||'home';if(h.startsWith('p-')){S.pid=h.slice(2);S.view='detail';loadGal(S.pid);loadCerts(S.pid);loadRev(S.pid)}else S.view=V[h]?h:'home';S.anim=1;render();scrollTo(0,0);vPage(h)}
 addEventListener('hashchange',route);
 function tween(el,to,dec=0){if(!el)return;const from=parseFloat(el.dataset.v)||0;el.dataset.v=to;if(reduced()){el.textContent=to.toFixed(dec);return}
  const t0=performance.now();(function s(n){const p=Math.min(1,(n-t0)/450),e=1-Math.pow(1-p,3);el.textContent=(from+(to-from)*e).toFixed(dec);if(p<1)requestAnimationFrame(s)})(t0)}
@@ -898,7 +936,7 @@ function listen(){unsub.forEach(u=>u());unsub=[];
  unsub.push(db.collection('hearts').onSnapshot(s=>{S.hearts={};s.docs.forEach(d=>S.hearts[d.id]=d.data().n||0);document.querySelectorAll('[data-hc]').forEach(e=>e.textContent=heartN(e.dataset.hc));const b=document.querySelector('.hrt b');if(b&&S.pid)b.textContent=heartN(S.pid)},()=>{}));
  unsub.push(db.collection('reviews').orderBy('created','desc').limit(500).onSnapshot(s=>{S.allRev=s.docs.map(d=>({id:d.id,...d.data()}));S.adminRev=S.allRev.slice(0,60);if(S.view=='admin'){const e=$('#admrv');if(e)e.innerHTML=admRevHtml()}if(S.view=='home'){const e=$('#hrv');if(e)e.outerHTML=homeRev()}document.querySelectorAll('[data-soc]').forEach(e=>e.innerHTML=socLine(e.dataset.soc))},()=>{}));
  unsub.push((isAdmin()?db.collection('news'):db.collection('news').where('status','==','live')).onSnapshot(s=>{S.news=s.docs.map(d=>({id:d.id,...d.data()}));dr()},e=>{S.news=S.news||[]}))}
-auth&&auth.onAuthStateChanged(async u=>{S.me=u;S.prof=u?(await db.doc('users/'+u.uid).get()).data()||null:null;listen();render()});
+auth&&auth.onAuthStateChanged(async u=>{S.me=u;try{if(u&&C.adminUids.includes(u.uid))localStorage.noTrk=1}catch(e){}S.prof=u?(await db.doc('users/'+u.uid).get()).data()||null:null;listen();render()});
 const dr=()=>{if(S.view=='admin'&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#newsAdm,.nadm'))return;if(['add','register','login','profile'].includes(S.view))return;if(S.view=='mine'&&document.activeElement&&document.activeElement.closest('#mine'))return;if(S.view=='home'&&document.activeElement?.closest('#calc'))return;render()};
 
 /* ---------- views ---------- */
@@ -1215,6 +1253,42 @@ const vReg=()=>{const r=S.role,I=(k,l,x='')=>`<div class=fld><label>${t(l)}</lab
  ${I('email','email','type=email')}${I('pass','pass','type=password')}<button class=pri data-a=reg>${t('register')}</button></form>`};
 const admRevHtml=()=>{const L=S.adminRev;if(!L)return '<p class=note>…</p>';if(!L.length)return `<p class=note>${L2('لا توجد تعليقات بعد','No reviews yet')}</p>`;
  return L.map(r=>{const p=S.prods.find(x=>x.id==r.pid)||{};return `<div class=rvi><div><b>${esc(r.name||'زبون')}</b>${r.stars?starsTxt(r.stars,'stars sm'):''}<small>${r.created?ago(r.created):''} · <a href="#p-${esc(r.pid)}">${esc((p.brand||'')+' '+(p.model||''))}</a></small><button class=dng data-a=rvdel data-id=${r.id} data-p=${esc(r.pid)}>🗑 ${L2('حذف','Delete')}</button></div><p>${esc(r.text)}</p></div>`}).join('')};
+async function loadVisits(){if(!db||!isAdmin()||Date.now()-(S.visAt||0)<60000)return;S.visAt=Date.now();const from=bgDay(89);
+ try{const [a,b]=await Promise.all([db.collection('visits').where('day','>=',from).get(),db.collection('stats').where('day','>=',from).get()]);
+  S.vis=a.docs.map(d=>d.data());S.vstats=b.docs.map(d=>d.data())}catch(e){S.vis=S.vis||[];S.vstats=S.vstats||[];S.visErr=e.message}
+ const el=$('#visd');if(el)el.innerHTML=visHtml()}
+const VSRC={wa:['واتساب','WhatsApp'],fb:['فيسبوك','Facebook'],ig:['إنستغرام','Instagram'],tg:['تيليجرام','Telegram'],tt:['تيك توك','TikTok'],gg:['بحث Google','Google search'],se:['محركات بحث أخرى','Other search engines'],x:['X (تويتر)','X (Twitter)'],dir:['مباشر (رابط محفوظ أو مكتوب)','Direct (saved or typed link)'],oth:['مواقع أخرى','Other websites']};
+const VPG={home:['الرئيسية','Home'],products:['المنتجات','Products'],product:['صفحات المنتجات','Product pages'],awards:['جوائز البطاريات','Battery awards'],invawards:['جوائز الانفرترات','Inverter awards'],guide:['دليل الشهادات','Certificates guide'],directory:['دليل الشركات','Companies'],compare:['المقارنة','Compare'],news:['الأخبار','News'],register:['تسجيل شركة','Company sign-up'],login:['دخول','Login'],add:['إضافة منتج','Add product'],mine:['منتجاتي','My products'],profile:['الملف الشخصي','Profile'],admin:['الإدارة','Admin']};
+const visHtml=()=>{const D=S.visD||7,a=bgDay(D-1),pa=bgDay(2*D-1),pb=bgDay(D),R=S.vis;if(!R)return`<p class=note>…</p>`;
+ const sumR=(rows,f)=>rows.reduce((t,x)=>t+(+x[f]||0),0),inR=(x,lo,hi)=>x.day>=lo&&x.day<=hi,cur=R.filter(x=>inR(x,a,'9999')),prv=R.filter(x=>inR(x,pa,pb));
+ const mapSum=(rows,f)=>{const o={};rows.forEach(x=>{for(const k in (x[f]||{}))o[k]=(o[k]||0)+(+x[f][k]||0)});return o};
+ const st=(S.vstats||[]),stC=st.filter(x=>x.day>=a),stP=st.filter(x=>x.day>=pa&&x.day<=pb),ss=(rows,f)=>rows.reduce((t,x)=>t+(+x[f]||0),0);
+ const kp=(n,p,lab,ic)=>`<div><b>${n.toLocaleString('en')}</b><small>${ic} ${lab}</small><i>${trend(n,p)||'&nbsp;'}</i></div>`;
+ const sv=sumR(cur,'s');
+ const days=[];for(let i=D-1;i>=0;i--)days.push(bgDay(i));const per=days.map(d=>{const x=R.find(r=>r.day==d);return x?(+x.s||0):0}),mx=Math.max(1,...per);
+ const lst=(o,lab,n=8)=>{const e=Object.entries(o).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]).slice(0,n),t=e.reduce((q,[,v])=>q+v,0)||1;return e.length?e.map(([k,v])=>`<div class=vr><span>${lab(k)}</span><small>${v.toLocaleString('en')} · ${Math.round(v/t*100)}%</small><i><u style="width:${Math.round(v/e[0][1]*100)}%"></u></i></div>`).join(''):`<p class=note>${L2('لا بيانات بعد','No data yet')}</p>`};
+ const L=v=>S.lang=='ar'?v[0]:v[1];
+ const dev=mapSum([],'x');dev.m=sumR(cur,'m');dev.d=sumR(cur,'d');
+ const nr={n:sumR(cur,'n'),r:sumR(cur,'r')};
+ const hrs=mapSum(cur,'h'),hmx=Math.max(1,...Object.values(hrs));
+ const pp={};stC.forEach(x=>{if(String(x.pid).startsWith('d-'))return;const o=pp[x.pid]=pp[x.pid]||{v:0,c:0};o.v+=+x.views||0;o.c+=(+x.wa||0)+(+x.call||0)+(+x.map||0)});
+ const topP=Object.entries(pp).sort((x,y)=>y[1].v-x[1].v||y[1].c-x[1].c).slice(0,8),tpMax=topP.length?topP[0][1].v||1:1;
+ const pname=id=>{const p=S.prods.find(x=>x.id==id);return p?`<a href="#p-${p.id}">${esc(p.brand)} ${esc(p.model)}</a> <small>${esc(own(p).name||'')}</small>`:L2('منتج محذوف','Deleted product')};
+ const coC={};stC.forEach(x=>{const o=coC[x.oid]=coC[x.oid]||0;coC[x.oid]=o+(+x.wa||0)+(+x.call||0)+(+x.map||0)});
+ const uname=id=>esc((S.users.find(u=>u.id==id)||{}).name||'—');
+ return `<div class=vrng>${[[1,L2('اليوم','Today')],[7,L2('7 أيام','7 days')],[30,L2('30 يوماً','30 days')],[90,L2('90 يوماً','90 days')]].map(([n,l])=>`<button class="${D==n?'on':''}" data-a=visd data-n=${n}>${l}</button>`).join('')}<button data-a=visr>↻ ${L2('تحديث','Refresh')}</button></div>
+ ${S.visErr?`<p class=warn>⚠️ ${L2('تعذّرت قراءة الإحصائيات. هل نشرت قواعد Firebase الجديدة؟','Could not read the statistics. Did you publish the new Firebase rules?')} <small dir=ltr>${esc(S.visErr)}</small></p>`:''}
+ <div class=vk>${kp(sv,sumR(prv,'s'),L2('زيارة','visits'),'👥')}${kp(nr.n,sumR(prv,'n'),L2('زائر جديد','new visitors'),'🆕')}${kp(sumR(cur,'pv'),sumR(prv,'pv'),L2('صفحة مشاهدة','page views'),'📄')}${kp(ss(stC,'views'),ss(stP,'views'),L2('مشاهدة منتج','product views'),'👁')}${kp(ss(stC,'wa'),ss(stP,'wa'),L2('ضغطة واتساب','WhatsApp taps'),'💬')}${kp(ss(stC,'call'),ss(stP,'call'),L2('اتصال','calls'),'📞')}</div>
+ <p class=note style="margin:0 0 6px">${L2('السهم يقارن بالفترة السابقة بنفس الطول. لا تُحسب زياراتك أنت (المدير).','Arrows compare with the previous period of the same length. Your own (admin) visits are not counted.')}</p>
+ ${D>1?`<h4 style="margin:10px 0 4px">${L2('الزيارات يومياً','Visits per day')}</h4><div class=vch>${per.map((v,i)=>`<div title="${days[i]}: ${v}"><em>${v||''}</em><span style="height:${Math.round(v/mx*100)}%"></span><em>${D<=31||i%7==0?days[i].slice(8):''}</em></div>`).join('')}</div>`:''}
+ <div class=vgr>
+ <div class=vbx><h4>🔗 ${L2('من أين جاء الزوار','Where visitors came from')}</h4>${lst(mapSum(cur,'src'),k=>L(VSRC[k]||[k,k]))}</div>
+ <div class=vbx><h4>📄 ${L2('أكثر الصفحات زيارة','Most visited pages')}</h4>${lst(mapSum(cur,'pg'),k=>L(VPG[k]||[k,k]))}</div>
+ <div class=vbx><h4>🔥 ${L2('أكثر المنتجات مشاهدة','Most viewed products')}</h4>${topP.length?topP.map(([id,o])=>`<div class=vr><span>${pname(id)}</span><small>👁 ${o.v} · 💬📞 ${o.c}</small><i><u style="width:${Math.round(o.v/tpMax*100)}%"></u></i></div>`).join(''):`<p class=note>${L2('لا بيانات بعد','No data yet')}</p>`}</div>
+ <div class=vbx><h4>🏪 ${L2('الشركات الأكثر تواصلاً معها','Companies contacted most')}</h4>${lst(coC,uname,6)}</div>
+ <div class=vbx><h4>📱 ${L2('الأجهزة','Devices')}</h4>${lst({m:dev.m,d:dev.d},k=>k=='m'?L2('موبايل','Phone'):L2('كمبيوتر','Computer'))}<h4 style="margin-top:10px">🔁 ${L2('جدد أم عائدون','New or returning')}</h4>${lst(nr,k=>k=='n'?L2('زوار جدد','New visitors'):L2('زوار عائدون','Returning visitors'))}</div>
+ <div class=vbx><h4>🕒 ${L2('أوقات الذروة (بتوقيت بغداد)','Busiest hours (Baghdad time)')}</h4><div class=vch style="height:90px">${Array.from({length:24},(_,i)=>{const v=+hrs[i]||0;return `<div title="${i}:00 → ${v}"><span style="height:${Math.round(v/hmx*100)}%"></span><em>${i%3==0?i:''}</em></div>`}).join('')}</div></div>
+ </div>${C.gaId?`<p style="margin-top:10px"><a class=btn href="https://analytics.google.com/" target=_blank rel=noopener>📊 ${L2('تفاصيل أكثر في Google Analytics (الدول والمدن والزوار الآن)','More detail in Google Analytics (countries, cities, live visitors)')}</a></p>`:''}`};
 const admSec=(id,ic,title,n,body,hi)=>`<section class="adms${hi&&n?' hi':''}" id=adm-${id}><h3><span>${ic}</span>${title}<em>${n}</em></h3>${body}</section>`;
 const vAdm=()=>{if(!isAdmin())return'';const ar=S.lang=='ar';
  const ts=u=>u.created?.seconds||0,ats=u=>u.approvedAt?.seconds||u.created?.seconds||0;
@@ -1226,7 +1300,8 @@ const vAdm=()=>{if(!isAdmin())return'';const ar=S.lang=='ar';
  const ucard=u=>`<div class="card${u.approved?'':' pend'}"><b>${esc(u.name)}</b><small>${t(u.role)} · ${cityLbl(u)} · <a href="tel:${esc(u.phone||'')}">${esc(u.phone||'')}</a></small>${u.created?`<small>🕒 ${ago(u.created)}</small>`:''}${u.managed?`<div class=mvb><small>🧑‍💼 ${L2('أضافتها الإدارة','Added by admin')} · ${S.prods.filter(p=>p.ownerId==u.id).length} ${t('sProds')}</small><div class=row2><select id=mv-${u.id}><option value="">${L2('انقلها إلى حساب التاجر…','Move to the dealer account…')}</option>${S.users.filter(x=>!x.managed&&x.id!=u.id).map(x=>`<option value=${x.id}>${esc(x.name||'')}</option>`).join('')}</select><button data-a=mcMove data-id=${u.id}>➡️ ${L2('نقل','Move')}</button></div></div>`:''}<div class=bar>${u.approved?'':`<button class=pri data-a=ap data-id=${u.id}>${t('approve')}</button>`}<button data-a=au data-id=${u.id}>${u.authorized?'✓ ':''}${t('auth')}</button><button class=dng data-a=rej data-id=${u.id}>🗑 ${t('delCo')}</button></div></div>`;
  const pcard=p=>`<div class=card><b>${esc(p.brand)} ${esc(p.model)}</b><small>${esc(own(p).name||'')}</small>${(p.certOk||[]).map(k=>`<button data-a=revoke data-id=${p.id} data-k=${k}>✕ ${esc((ctag(k)||{}).label||k)}</button>`).join('')}${normCerts(p).filter(c=>c.st=='certified'&&!(p.certOk||[]).includes(c.k)).map(c=>`<button class=pri data-a=certok data-id=${p.id} data-k=${c.k}>✓ ${L2('تأكيد','Confirm')} ${esc((ctag(c.k)||{}).label||c.k)}</button>`).join('')}${dsLink(p,x=>x)}<div class=bar><button data-a=vf data-id=${p.id}>${p.verified?'✓ ':''}${t('verified')}</button><button data-a=dso data-id=${p.id}>${p.dsOk?'✓ ':''}${t('dv')}</button><button data-a=edit data-id=${p.id}>✎ ${t('edit')}</button><button data-a=nocmp data-id=${p.id}>${p.noCmp?'✓ ':''}🚫 ${S.lang=='ar'?'إخفاء من المقارنة':'Hide from compare'}</button><button data-a=del data-id=${p.id}>✕</button></div>${suspect(p)&&!p.noCmp?`<small class=warn>⚠ ${S.lang=='ar'?'قيم مشكوك فيها (suspect values)':'Suspect values'}</small>`:''}</div>`;
  const chip=(id,ic,lab,n,warn)=>`<a class="admc${warn&&n?' w':''}" href="#adm-${id}" data-a=admgo data-s=${id}><span>${ic}</span><b>${n}</b><small>${lab}</small></a>`;
- return `<div class=admh>${chip('pend','🏢',ar?'شركات بانتظار الموافقة':'Companies to approve',pend.length,1)}${chip('certs','📜',ar?'شهادات للمراجعة':'Certificates to review',nCert,1)}${chip('prods','⚠️',ar?'منتجات مشكوك فيها':'Suspect products',nSus,1)}${chip('news','📰',ar?'أخبار غير منشورة':'Unpublished news',nDraft,0)}</div>`
+ return `<div class=admh>${chip('vis','📊',ar?'زيارات اليوم':'Visits today',((S.vis||[]).find(x=>x.day==bgDay())||{}).s||0,0)}${chip('pend','🏢',ar?'شركات بانتظار الموافقة':'Companies to approve',pend.length,1)}${chip('certs','📜',ar?'شهادات للمراجعة':'Certificates to review',nCert,1)}${chip('prods','⚠️',ar?'منتجات مشكوك فيها':'Suspect products',nSus,1)}${chip('news','📰',ar?'أخبار غير منشورة':'Unpublished news',nDraft,0)}</div>`
+ +admSec('vis','📊',L2('الزوار وأداء الموقع','Visitors and site performance'),'',`<div id=visd>${visHtml()}</div>`)
  +admSec('pend','🏢',ar?'شركات بانتظار الموافقة':'Companies awaiting approval',pend.length,pend.length?`<div class=grid>${pend.map(ucard).join('')}</div>`:`<p class=note>✅ ${ar?'لا توجد شركات بانتظار الموافقة':'No companies waiting'}</p>`,1)
  +admSec('certs','📜',t('certsT'),nCert,`<div id=ac>${certListHtml()}</div>`,1)
  +admSec('onb','🧑‍💼',L2('إضافة الشركات والمنتجات بالنيابة','Onboard companies and products'),'',admTools())
@@ -1388,14 +1463,14 @@ const V={invawards:vInv,awards:vAwards,guide:vGuide,mine:vMine,home:vHome,profil
 function render(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
  const NAVI={home:['🏠','nb'],products:['🛒','nb'],news:['📰','nb'],directory:['📇','nb'],compare:['⚖️','nb'],mine:['📦','ns'],add:['➕','na'],profile:['👤','ns'],admin:['🛠️','nx'],login:['🔑','nl']};
 const nav=(v,k)=>`<button class="hb ${(NAVI[v]||['','nb'])[1]} ${S.view==v?'act':''}" data-a=view data-v=${v}><i>${(NAVI[v]||[''])[0]}</i>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</button>`;
- $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v96</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
+ $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v97</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
  const app=$('#app');app.innerHTML=(fbErr?`<p style="padding:10px;background:#fff3cd;border-radius:10px;margin:0 0 10px">⚠ ${S.lang=='ar'?'لم يتم ربط Firebase بعد — عدّل إعدادات firebase في config.js':'Firebase is not connected — fill in the firebase settings in config.js'}<br><small dir=ltr>${esc(fbErr)}</small></p>`:'')+(S.ready||!['home','products','detail'].includes(S.view)?V[S.view]():skel());
  if(S.anim){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');S.anim=0}
  if(S.fill&&S.view=='add'){const fm=$('#pform');fillForm(fm,S.fill);S.fill=null;paint2(fm,validate(curSet(),collect(fm),peers(collect(fm))))}
  if(S.view=='add'&&!S.edit)applyDefs($('#pform'));
  if(S.view=='detail'){const dp=S.prods.find(x=>x.id==S.pid);if(dp)trk('views',dp.id,dp.ownerId)}
  if(['profile','mine'].includes(S.view)){loadStats();fillPS()}
- if(S.view=='admin')loadAdminCerts();
+ if(S.view=='admin'){loadAdminCerts();loadVisits()}
  stagger(app);initSlider();reveal();fabObs();showInstall();if(!S.menu)renderMenu();$('#ft').innerHTML=`<img class=flogo src="logo-full.webp" alt="${t('ftT')}" width=180 height=204 loading=lazy><div><b>${t('ftT')}</b></div><div>${t('ftS')}</div><div><button data-a=view data-v=guide>📘 ${t('guide')}</button> <button data-a=view data-v=awards>🏆 ${t('awBtn')}</button> <a href="${SPON_URL}" target=_blank rel="noopener sponsored" style="color:inherit">🏠 ${t('sponT')}</a></div>`;if(S.view=='home')calcRun()}
 
 /* ---------- live validation ---------- */
@@ -1485,6 +1560,8 @@ const A={
   const last=lsGet('rvlast',0);if(Date.now()-last<60000)return toast(ar?'انتظر دقيقة قبل نشر تعليق آخر':'Please wait a minute before posting again');
   el.disabled=true;try{await db.collection('reviews').add({pid:d.id,name,text:text.slice(0,500),stars,created:firebase.firestore.FieldValue.serverTimestamp()});lsSet('rvlast',Date.now());toast(ar?'شكراً، تم نشر تعليقك ✅':'Thanks, your review is posted ✅');await loadRev(d.id)}catch(e){toast(e.message);el.disabled=false}},
  rvdel:async d=>{if(!confirm(S.lang=='ar'?'حذف هذا التعليق؟':'Delete this review?'))return;try{await db.doc('reviews/'+d.id).delete();toast('🗑');if(S.rev&&S.rev[d.p])S.rev[d.p]=S.rev[d.p].filter(r=>r.id!=d.id);const e=$('#rvbox'),p=S.prods.find(x=>x.id==d.p);if(e&&p)e.outerHTML=revBox(p)}catch(e){toast(e.message)}},
+ visd:d=>{S.visD=+d.n;const e=$('#visd');if(e)e.innerHTML=visHtml()},
+ visr:()=>{S.visAt=0;S.vis=null;const e=$('#visd');if(e)e.innerHTML=visHtml();loadVisits()},
  admgo:d=>{const e=document.getElementById('adm-'+d.s);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},
  theme:()=>{const d=isDark()?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.theme=d}catch(e){}setTcm();render()},
  open:d=>go('p-'+d.id),
@@ -1567,5 +1644,5 @@ document.addEventListener('change',e=>{const el=e.target;
  });
 document.addEventListener('click',e=>{if(!e.target.closest('#tip,.ti'))$('#tip').hidden=true});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-trk]');if(a)trk(a.dataset.trk,a.dataset.pid,a.dataset.oid)});
-if(!db)S.ready=true;route();
+if(!db)S.ready=true;gaInit();vStart();route();
 </script></body></html>

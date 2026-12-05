@@ -424,6 +424,8 @@ CONFIG.library.push(...[["TB-LD160",16,15.2,312,155,220,7.9,11.2,"15.8",118.5],[
   specs:{ chem:"LFP", volt:51.2, ah, kwh, usable:use, dod:95, contChg:chg, contDis:chg, maxA:dis, cycles:8000, testDoD:95, testC:0.5, ip:"IP40", kg, tmin:-20, tmax:55, comm:["CAN","RS485"], cooling:"natural", fire:"aerosol", parallel:16 } })));
 // Products sold by Riyada Energy (riyadaenergy.iq), an Iraqi store the site owner trusts as a source. Specs are from the store's
 // product pages, which cite each manufacturer's datasheet; the datasheet link is the one the store publishes.
+// Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
+CONFIG.gaId = "";
 CONFIG.riyada = { ar:"المصدر: متجر طاقة الريادة (riyadaenergy.iq) نقلاً عن ورقة بيانات الشركة", en:"Source: Riyada Energy (riyadaenergy.iq), citing the manufacturer's datasheet" };
 CONFIG.library.push(
  { cat:"battery", brand:"Deye", model:"SE-F16-C", ds:"https://prosunenergy.com/wp-content/uploads/2026/04/Deye-SE-F16-Battery-User-Manual.pdf",
