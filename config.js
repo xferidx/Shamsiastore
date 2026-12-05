@@ -182,6 +182,17 @@ CONFIG.library = [
     cat:"inverter", brand:"Chisage", model:`Jup-${kw}${g}-LE`, ds:"https://chisagess.com/wp-content/uploads/2025/11/%E3%80%90Data-Sheet%E3%80%91Jup-Series-V2.5.9.11-1.pdf",
     note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · −45…60°م ويخفّض القدرة فوق 45°م · حتى 20 جهاز على التوازي · IEC 62109`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 2× rated power for 10 s · −45…60 °C, derating above 45 °C · up to 20 in parallel · IEC 62109` },
     specs:{ itype:"hybrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, eff:97.9, comm:["CAN","RS485"], ip:"IP65", kg:34 } }))),
+  // Chisage Eris-5/6/6.6G1-LE and Ven-3…6.6 G1/G2-LE: single-phase 48 V hybrids sold in Iraq as "Eris" and "Venus" (official chisagess.com datasheets, 2026)
+  ...[[5,110,8000],[6,135,9600],[6.6,150,10560]].map(([kw,a,pv]) => ({
+    cat:"inverter", brand:"Chisage", model:`Eris-${kw}G1-LE`, ds:"https://chisagess.com/wp-content/uploads/2026/11/%E3%80%90DATASHEET%E3%80%91Eris-5-6-6.6G1-LE.pdf",
+    note:{ ar:`هجين أحادي الطور (Eris) لبطاريات 48 فولت (40–60) · شحن/تفريغ ${a} أمبير · ألواح حتى ${pv} واط و500 فولت · ضعف القدرة لمدة 10 ثوانٍ · انتقال 5 ملي ثانية · مدخل مولّد مستقل · −40…60°م ويخفّض القدرة فوق 45°م · حتى 20 على التوازي (بدون شبكة) · IP65 · IEC 62109-1/-2`,
+           en:`Single-phase hybrid (Eris) for 48 V batteries (40–60 V) · ${a} A charge/discharge · up to ${pv} W PV, 500 V · 2× rated power for 10 s · 5 ms switch-over · separate generator input · −40…60 °C, derating above 45 °C · up to 20 in parallel (off-grid) · IP65 · IEC 62109-1/-2` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, eff:97.6, comm:["CAN","RS485","WiFi"], ip:"IP65", kg:19 } })),
+  ...[[3,60,4500,22],[3.6,75,5400,22],[4,85,6000,22],[5,110,7500,23],[6,135,9000,23],[6.6,150,9900,23]].flatMap(([kw,a,pv,kg]) => ["G1","G2"].map(g => ({
+    cat:"inverter", brand:"Chisage", model:`Ven-${kw}${g}-LE`, alias:`Venus ${kw}`, ds:"https://chisagess.com/wp-content/uploads/2026/11/%E3%80%90DATASHEET%E3%80%91Ven-3-6.6G1G2-LE.pdf",
+    note:{ ar:`هجين أحادي الطور (Venus) لبطاريات 48 فولت (40–60) · شحن/تفريغ ${a} أمبير · ألواح حتى ${pv} واط و500 فولت · ضعف القدرة لمدة 10 ثوانٍ · مدخل مولّد مستقل · −45…60°م ويخفّض القدرة فوق 45°م · حتى 20 على التوازي (بدون شبكة) · IP65 · IEC 62109-1/-2`,
+           en:`Single-phase hybrid (Venus) for 48 V batteries (40–60 V) · ${a} A charge/discharge · up to ${pv} W PV, 500 V · 2× rated power for 10 s · separate generator input · −45…60 °C, derating above 45 °C · up to 20 in parallel (off-grid) · IP65 · IEC 62109-1/-2` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, eff:97.6, comm:["CAN","RS485"], ip:"IP65", kg:g=="G1"?kg:kg+1.5 } }))),
   // iTel IPV-8K48U / IPV-12K48U: single-phase 48 V hybrid, IP54 (official itel-life.com datasheet)
   ...[[8,"IPV-8K48U",93,20,"160/180"],[12,"IPV-12K48U",95,28.5,"210/250"]].map(([kw,m,eff,kg,a]) => ({
     cat:"inverter", brand:"iTel", model:m, ds:"https://www.itel-life.com/fileadmin/assets/img/ESS/User_Manual/IP54_IPV-8K48U_IPV-12K48U_Datasheet.pdf",
