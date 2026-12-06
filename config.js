@@ -343,6 +343,9 @@ CONFIG.awards = {
    { id:"eve", brand:"EVE", model:"RES-PLW-I-16.0", ch:[0,60], dis:[-20,60], cyc:6000, dod:90, crate:null, eol:70, ip:"IP20",
      certs:["UN38.3"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"ورقة EVE الرسمية: حرارة الشحن 0–60°م والتفريغ -20–60°م. الشهادة المؤكدة UN38.3 فقط، أما IEC 62619 وCE فمكتوب أن التصميم «متوافق» معها وليس أنها شهادة صادرة. ورقة PLW-I-16.0 (من الموزّع) تذكر 6000 دورة عند تفريغ 90% و25°م حتى 70% من السعة، ولا تذكر تيار الاختبار.", en:"Official EVE sheet: charge 0–60°C, discharge -20–60°C. Only UN38.3 is stated as certified; for IEC 62619 and CE the sheet says the design is \"compliant with\" them, not that a certificate was issued. The PLW-I-16.0 sheet (from the distributor) gives 6000 cycles at 90% DoD and 25°C to 70% capacity, with no test current stated." } },
+   { id:"basengreen", brand:"BasenGreen", model:"BR-VT-LV 16KWH", ch:[0,60], dis:[-20,60], cyc:8000, dod:80, crate:0.5, eol:null, ip:"IP55",
+     certs:[], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
+     note:{ ar:"ورقة BasenGreen الرسمية: حرارة الشحن 0–60°م والتفريغ -20–60°م، و8000 دورة عند تفريغ 80% وتيار 0.5C و25°م (نهاية العمر غير مذكورة). IP55. الورقة لا تذكر أي شهادة.", en:"Official BasenGreen sheet: charge 0–60°C, discharge -20–60°C; 8000 cycles at 80% DoD, 0.5C, 25°C (end-of-life level not stated). IP55. The sheet lists no certificates." } },
    { id:"srne", brand:"SRNE", model:"SR-EOS15B", ch:[0,45], dis:[-10,45], cyc:8000, dod:80, crate:0.5, eol:null, ip:"IP65",
      certs:["UN38.3","MSDS","EN 55032","EN 61000-3-2"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"لا يذكر معيار سلامة للبطارية مثل IEC 62619.", en:"No battery safety standard such as IEC 62619 is listed." } }
