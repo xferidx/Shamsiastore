@@ -613,7 +613,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=101"></script>
+<script src="config.js?v=102"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -803,7 +803,7 @@ function waLink(p,c){const ar=S.lang=='ar',o=p?own(p):{};
  return `https://wa.me/${p?String(o.whatsapp||o.phone||'').replace(/\D/g,'').replace(/^0/,'964'):''}?text=${encodeURIComponent(m)}`}
 function matches(c,city){
  if(!(c.panels>0||c.bat>0))return '';
- const ps=S.prods.filter(p=>p.stock!='out'&&p.price>0&&(!city||inCity(own(p),city)));
+ const ps=S.prods.filter(p=>!['out','soon'].includes(p.stock)&&p.price>0&&(!city||inCity(own(p),city)));
  const row=(p,qty,extra)=>{const o=own(p),tot=qty>1?` × ${qty} = ${fmt(p.price*qty)} IQD`:'';
   return `<div class=mrow><img src="${esc(p.thumb||'')}" alt="" data-a=open data-id=${p.id}><div><b data-a=open data-id=${p.id}>${esc(p.brand)} ${esc(p.model)}</b><small>${esc(extra||'')}</small><div>${fmt(p.price)} IQD${tot}</div><small>${esc(o.name||'')} · ${cityLbl(o)}</small></div><a class="btn wa" data-trk=wa data-pid=${p.id} data-oid=${p.ownerId} target=_blank rel=noopener href="${waLink(p,c)}">${t('askPrice')}</a></div>`};
  const kits=ps.filter(p=>pset(p)=='kit'&&p.invKw>=c.load*.8&&p.invKw<=Math.max(c.inv,c.load)*1.5).sort((a,b)=>Math.abs(a.invKw-c.inv)-Math.abs(b.invKw-c.inv)||a.price-b.price).slice(0,3);
@@ -1088,8 +1088,9 @@ function meterUpd(){const c=S.cr;if(!c||!$('#gfg'))return;const kw=c.peak||0,ar=
  const ic=(e,n,m)=>Array.from({length:Math.min(n,m)},(_,i)=>`<span style="--i:${i}">${e}</span>`).join('')+(n>m?`<small>+${n-m}</small>`:''),
   row=(l,e,n,m,x)=>`<div class=sr><span class=sl>${l}</span><div class=si>${n?ic(e,n,m):'—'}</div><em>${x}</em></div>`;
  $('#stk').innerHTML=row('☀️ '+t('mtP'),'☀️',c.panels,14,'× '+c.panels)+row('🔌 '+t('mtI'),'🔌',c.inv?1:0,1,c.inv+' kW')+row('🔋 '+t('mtB'),'🔋',c.mods,8,c.bp.txt)}
+const stkTag=p=>{const o=p.stock&&p.stock!='in'&&C.tail.find(f=>f.k=='stock').opts.find(x=>x[0]==p.stock);return o?`<span class="tag stk">${{order:'📦',soon:'🕒',out:'⛔'}[p.stock]||''} ${esc(L2(o[1],o[2]))}</span>`:''};
 const card=p=>{const o=own(p),on=S.cmp.includes(p.id);
- return `<div class=card data-pid=${p.id}><div class=ph><img data-a=open data-id=${p.id} src="${esc(p.thumb||'')}" alt=""><button class=eye type=button data-a=ql data-id=${p.id} aria-label="quick look">👁</button></div><b data-a=open data-id=${p.id} style="cursor:pointer">${esc(p.brand)} ${esc(p.model)}</b><div>${badges(p)}</div>${qStrip(p)}<div>${certChips(p,{max:3})}</div><div>${money(p)}</div><small class="${stale(p.priceAt||p.created)?'warn':''}">${t('priceUpd')}: ${ago(p.priceAt||p.created)}</small>
+ return `<div class=card data-pid=${p.id}><div class=ph><img data-a=open data-id=${p.id} src="${esc(p.thumb||'')}" alt=""><button class=eye type=button data-a=ql data-id=${p.id} aria-label="quick look">👁</button></div><b data-a=open data-id=${p.id} style="cursor:pointer">${esc(p.brand)} ${esc(p.model)}</b><div>${badges(p)}</div>${qStrip(p)}<div>${certChips(p,{max:3})}</div><div>${money(p)} ${stkTag(p)}</div><small class="${stale(p.priceAt||p.created)?'warn':''}">${t('priceUpd')}: ${ago(p.priceAt||p.created)}</small>
  <small>${esc(o.name||'')} ${o.authorized?`<span class="tag au">${t('auth')}</span>`:''} · ${cityLbl(o)}</small>
  <div class=bar><a class="btn wa" data-trk=wa data-pid=${p.id} data-oid=${p.ownerId} target=_blank href="${wa(o.whatsapp||o.phone)}">${t('wa')}</a><span class=socl data-soc=${p.id}>${socLine(p.id)}</span>${p.noCmp||p.quick?'':`<button data-a=cmp data-id=${p.id}>${on?'✓ ':''}${t('compare')}</button>`}</div></div>`};
 const listP=()=>{const f=S.f,q=(f.q||'').toLowerCase(),l=S.prods.filter(p=>(!f.cat||p.cat==f.cat)&&(!f.tag||(p.tags||[]).includes(f.tag))&&(!f.brand||p.brand==f.brand)&&inCity(own(p),f.city)&&(!q||(p.brand+' '+p.model).toLowerCase().includes(q)));
@@ -1463,7 +1464,7 @@ const V={invawards:vInv,awards:vAwards,guide:vGuide,mine:vMine,home:vHome,profil
 function render(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
  const NAVI={home:['🏠','nb'],products:['🛒','nb'],news:['📰','nb'],directory:['📇','nb'],compare:['⚖️','nb'],mine:['📦','ns'],add:['➕','na'],profile:['👤','ns'],admin:['🛠️','nx'],login:['🔑','nl']};
 const nav=(v,k)=>`<button class="hb ${(NAVI[v]||['','nb'])[1]} ${S.view==v?'act':''}" data-a=view data-v=${v}><i>${(NAVI[v]||[''])[0]}</i>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</button>`;
- $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v101</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
+ $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v102</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
  const app=$('#app');app.innerHTML=(fbErr?`<p style="padding:10px;background:#fff3cd;border-radius:10px;margin:0 0 10px">⚠ ${S.lang=='ar'?'لم يتم ربط Firebase بعد — عدّل إعدادات firebase في config.js':'Firebase is not connected — fill in the firebase settings in config.js'}<br><small dir=ltr>${esc(fbErr)}</small></p>`:'')+(S.ready||!['home','products','detail'].includes(S.view)?V[S.view]():skel());
  if(S.anim){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');S.anim=0}
  if(S.fill&&S.view=='add'){const fm=$('#pform');fillForm(fm,S.fill);S.fill=null;paint2(fm,validate(curSet(),collect(fm),peers(collect(fm))))}

@@ -32,7 +32,7 @@ const CONFIG = {
   ],
   tail: [
     { k:"price", type:"num", req:1, ar:"السعر", en:"Price", unit:"IQD", better:"lo" },
-    { k:"stock", type:"sel", req:1, ar:"المخزون", en:"Stock", opts:[["in","متوفر","In stock"],["order","حسب الطلب","On order"],["out","نافد","Out of stock"]] },
+    { k:"stock", type:"sel", req:1, ar:"المخزون", en:"Stock", opts:[["in","متوفر","In stock"],["order","حسب الطلب","On order"],["soon","قريباً","Coming soon"],["out","نافد","Out of stock"]] },
     { k:"warranty", type:"num", ar:"الضمان", en:"Warranty", unit:"yr", better:"hi", max:15 }
   ],
   /* Spec fields per "set". set = battery | inverter | ctrl | panel | mount | acc | kit (see setOf) */
