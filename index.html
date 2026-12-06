@@ -262,6 +262,20 @@ small.warn{color:#9a6700;opacity:1}
 .rad:has(input:checked){border-color:var(--g);background:#e9f6f0;font-weight:700}
 
 .ph{position:relative}.eye{position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.93);box-shadow:0 2px 8px rgba(0,0,0,.22);font-size:16px;cursor:pointer}
+.grid.pg{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.card.pc{padding:8px;gap:3px;text-align:center;align-items:center}
+.card.pc .ph{width:100%}.card.pc img{height:120px;background:#fff}
+.card.pc .eye{width:30px;height:30px;font-size:14px;top:6px}
+.pcaw{position:absolute;top:6px;inset-inline-start:6px;font-size:20px;cursor:pointer;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+.pcb{font-size:17px;line-height:1.2;margin-top:4px;cursor:pointer}
+.pcm{font-size:12.5px;font-weight:600;color:var(--mut,#5b6b64);word-break:break-word;line-height:1.3}
+.pcc{font-size:13px;font-weight:700;color:#1e7a57}
+.pcp{font-size:18px;font-weight:900;color:#b7791f;margin-top:2px}.pcp small{font-size:12px}
+.pco{font-size:11.5px;color:var(--mut,#5b6b64);line-height:1.35}
+.pcf{display:flex;gap:5px;width:100%;margin-top:auto;padding-top:6px;align-items:center}.pcf .wa{flex:1;padding:7px 4px;font-size:14px;text-align:center}
+.pcx{padding:6px 10px;border-radius:10px}.pcx.on{background:#1e7a57;color:#fff}
+.card.pc .socl{margin:0;flex-wrap:nowrap;gap:4px}.card.pc .socl .soc1,.card.pc .socl>span:not(.soc1){display:none}.pcf .pcx,.pcf .hrt{flex:none}
+.card.pc .tag.stk{font-size:11.5px;padding:2px 8px}
 .card img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .qk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.qk span{display:inline-flex;align-items:center;gap:4px;background:#f1f6f4;border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:600}.qk i{font-style:normal}
 .qk .vd{margin-inline-start:auto;padding:3px 5px;background:transparent}.vd i{width:11px;height:11px;border-radius:50%;background:#b8c2bd;display:block}.vd.on i{background:#1fa273;animation:vdp 2s infinite}
@@ -524,6 +538,12 @@ small.warn{color:#9a6700;opacity:1}
 :root[data-theme=dark] .rad{border:1px solid #36453e;background:#19221f}
 :root[data-theme=dark] .rad:has(input:checked){border-color:var(--g);background:#173929}
 :root[data-theme=dark] .eye{background:rgba(255,255,255,0.14)}
+:root[data-theme=dark] .card.pc img{background:#19221f}
+:root[data-theme=dark] .pcm{color:var(--mut,#bcc6c1)}
+:root[data-theme=dark] .pcc{color:#acead2}
+:root[data-theme=dark] .pcp{color:#e5c495}
+:root[data-theme=dark] .pco{color:var(--mut,#bcc6c1)}
+:root[data-theme=dark] .pcx.on{background:#1e7a57;color:#fff}
 :root[data-theme=dark] .qk span{background:#1d2e27}
 :root[data-theme=dark] .qk .vd{background:transparent}
 :root[data-theme=dark] .vd i{background:#3f584f}
@@ -613,7 +633,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=102"></script>
+<script src="config.js?v=103"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -1089,12 +1109,14 @@ function meterUpd(){const c=S.cr;if(!c||!$('#gfg'))return;const kw=c.peak||0,ar=
   row=(l,e,n,m,x)=>`<div class=sr><span class=sl>${l}</span><div class=si>${n?ic(e,n,m):'—'}</div><em>${x}</em></div>`;
  $('#stk').innerHTML=row('☀️ '+t('mtP'),'☀️',c.panels,14,'× '+c.panels)+row('🔌 '+t('mtI'),'🔌',c.inv?1:0,1,c.inv+' kW')+row('🔋 '+t('mtB'),'🔋',c.mods,8,c.bp.txt)}
 const stkTag=p=>{const o=p.stock&&p.stock!='in'&&C.tail.find(f=>f.k=='stock').opts.find(x=>x[0]==p.stock);return o?`<span class="tag stk">${{order:'📦',soon:'🕒',out:'⛔'}[p.stock]||''} ${esc(L2(o[1],o[2]))}</span>`:''};
-const card=p=>{const o=own(p),on=S.cmp.includes(p.id);
- return `<div class=card data-pid=${p.id}><div class=ph><img data-a=open data-id=${p.id} src="${esc(p.thumb||'')}" alt=""><button class=eye type=button data-a=ql data-id=${p.id} aria-label="quick look">👁</button></div><b data-a=open data-id=${p.id} style="cursor:pointer">${esc(p.brand)} ${esc(p.model)}</b><div>${badges(p)}</div>${qStrip(p)}<div>${certChips(p,{max:3})}</div><div>${money(p)} ${stkTag(p)}</div><small class="${stale(p.priceAt||p.created)?'warn':''}">${t('priceUpd')}: ${ago(p.priceAt||p.created)}</small>
- <small>${esc(o.name||'')} ${o.authorized?`<span class="tag au">${t('auth')}</span>`:''} · ${cityLbl(o)}</small>
- <div class=bar><a class="btn wa" data-trk=wa data-pid=${p.id} data-oid=${p.ownerId} target=_blank href="${wa(o.whatsapp||o.phone)}">${t('wa')}</a><span class=socl data-soc=${p.id}>${socLine(p.id)}</span>${p.noCmp||p.quick?'':`<button data-a=cmp data-id=${p.id}>${on?'✓ ':''}${t('compare')}</button>`}</div></div>`};
+const card=p=>{const o=own(p),on=S.cmp.includes(p.id),c=capTag(p),aw=prodAwards(p),w=aw.some(h=>h.pl==1);
+ return `<div class="card pc" data-pid=${p.id}><div class=ph><img data-a=open data-id=${p.id} src="${esc(p.thumb||'')}" alt="" loading=lazy><button class=eye type=button data-a=ql data-id=${p.id} aria-label="quick look">👁</button>${aw.length?`<span class=pcaw data-a=view data-v=awards title="${esc(L2('من جوائز','From the awards')+' '+C.awards.year)}">${w?'🏆':'🥈'}</span>`:''}</div>
+ <b class=pcb data-a=open data-id=${p.id}>${esc(p.brand)}</b><small class=pcm dir=ltr>${esc(p.model)}</small>${c?`<span class=pcc dir=ltr>${c}</span>`:''}
+ <div class=pcp>${fmt(p.price)} <small>${L2('د.ع','IQD')}</small>${stale(p.priceAt||p.created)?` <small class=warn title="${esc(t('priceUpd')+': '+ago(p.priceAt||p.created))}">⏱</small>`:''}</div>${stkTag(p)}
+ <small class=pco>${esc(o.name||'')}${o.authorized?' ✅':''} · ${cityLbl(o)}</small>
+ <div class=pcf><a class="btn wa" data-trk=wa data-pid=${p.id} data-oid=${p.ownerId} target=_blank href="${wa(o.whatsapp||o.phone)}">${t('wa')}</a>${p.noCmp||p.quick?'':`<button class="pcx ${on?'on':''}" data-a=cmp data-id=${p.id} title="${esc(t('compare'))}" aria-label="${esc(t('compare'))}">${on?'✓':'⚖️'}</button>`}<span class=socl data-soc=${p.id}>${socLine(p.id)}</span></div></div>`};
 const listP=()=>{const f=S.f,q=(f.q||'').toLowerCase(),l=S.prods.filter(p=>(!f.cat||p.cat==f.cat)&&(!f.tag||(p.tags||[]).includes(f.tag))&&(!f.brand||p.brand==f.brand)&&inCity(own(p),f.city)&&(!q||(p.brand+' '+p.model).toLowerCase().includes(q)));
- return `<div class=grid>${l.map(card).join('')||`<p>${t('empty')}</p>`}</div>`};
+ return `<div class="grid pg">${l.map(card).join('')||`<p>${t('empty')}</p>`}</div>`};
 const vP=()=>bar(['q','city','cat','brand'])+`<div id=res>${listP()}</div>`;
 /* ===== Customer interactions: hearts, star ratings and comments (anonymous, name defaults to زبون) ===== */
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
@@ -1464,7 +1486,7 @@ const V={invawards:vInv,awards:vAwards,guide:vGuide,mine:vMine,home:vHome,profil
 function render(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
  const NAVI={home:['🏠','nb'],products:['🛒','nb'],news:['📰','nb'],directory:['📇','nb'],compare:['⚖️','nb'],mine:['📦','ns'],add:['➕','na'],profile:['👤','ns'],admin:['🛠️','nx'],login:['🔑','nl']};
 const nav=(v,k)=>`<button class="hb ${(NAVI[v]||['','nb'])[1]} ${S.view==v?'act':''}" data-a=view data-v=${v}><i>${(NAVI[v]||[''])[0]}</i>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</button>`;
- $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v102</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
+ $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v103</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
  const app=$('#app');app.innerHTML=(fbErr?`<p style="padding:10px;background:#fff3cd;border-radius:10px;margin:0 0 10px">⚠ ${S.lang=='ar'?'لم يتم ربط Firebase بعد — عدّل إعدادات firebase في config.js':'Firebase is not connected — fill in the firebase settings in config.js'}<br><small dir=ltr>${esc(fbErr)}</small></p>`:'')+(S.ready||!['home','products','detail'].includes(S.view)?V[S.view]():skel());
  if(S.anim){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');S.anim=0}
  if(S.fill&&S.view=='add'){const fm=$('#pform');fillForm(fm,S.fill);S.fill=null;paint2(fm,validate(curSet(),collect(fm),peers(collect(fm))))}
