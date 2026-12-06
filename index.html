@@ -645,7 +645,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=108"></script>
+<script src="config.js?v=109"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -1436,11 +1436,11 @@ const vMine=()=>{if(!S.me||!canSell())return `<p>${t('need')}</p>`;const l=S.pro
 const INVK=[
  {k:'heat',max:25,ar:'تحمّل الحرارة',en:'Heat',sc:r=>r.heat=='full'?25:r.tmax>=60&&r.heat=='45'?18:r.tmax>=60?15:10,
   v:r=>`${r.tmax}°C${r.heat=='full'?L2(' · قدرة كاملة فوق 45°',' · full power >45°'):r.heat=='45'?L2(' · يخفّض فوق 45°',' · derates >45°'):L2(' · التخفيض غير مذكور',' · derating not stated')}`},
- {k:'ovl',max:20,ar:'تشغيل المكيفات والماطورات',en:'Starting loads',sc:r=>r.ovl[0]>=2?(r.ovl[1]>=10?20:14):8,v:r=>`${r.ovl[0]*100}%${r.ovl[1]?' · '+r.ovl[1]+'s':''}`},
+ {k:'ovl',max:20,ar:'تشغيل المكيفات والماطورات',en:'Starting loads',sc:r=>!r.ovl?0:r.ovl[0]>=2?(r.ovl[1]>=10?20:14):8,v:r=>!r.ovl?L2('غير مذكور','not stated'):`${r.ovl[0]*100}%${r.ovl[1]?' · '+r.ovl[1]+'s':''}`},
  {k:'eff',max:15,ar:'الكفاءة',en:'Efficiency',sc:r=>Math.max(0,Math.min(15,(r.eff-90)/8*15)),v:r=>r.eff+'%'},
  {k:'sw',max:10,ar:'سرعة التحويل',en:'Switch-over',sc:r=>r.sw==null?0:r.sw<=4?10:r.sw<=6?8:6,v:r=>r.sw==null?L2('غير مذكور','not stated'):'≤'+r.sw+' ms'},
  {k:'bat',max:10,ar:'تيار البطارية',en:'Battery current',sc:r=>Math.min(10,r.bat/190*10),v:r=>r.bat+' A'},
- {k:'ip',max:10,ar:'الحماية من الغبار والماء',en:'Ingress protection',sc:r=>({IP66:10,IP65:9,IP54:6,IP20:2})[r.ip]||0,v:r=>r.ip},
+ {k:'ip',max:10,ar:'الحماية من الغبار والماء',en:'Ingress protection',sc:r=>({IP66:10,IP65:9,IP54:6,IP20:2})[r.ip]||0,v:r=>r.ip||L2('غير مذكور','not stated')},
  {k:'war',max:5,ar:'الضمان',en:'Warranty',sc:r=>r.war==null?0:r.war>=10?5:r.war>=5?4:r.war>=3?3:2,v:r=>r.war==null?L2('غير مذكور','not stated'):r.war+L2(' سنوات',' yr')},
  {k:'par',max:5,ar:'التوازي',en:'Parallel',sc:r=>r.par==null?0:r.par>=16?5:r.par>=6?4:2,v:r=>r.par==null?L2('غير مذكور','not stated'):r.par}];
 const invScore=r=>INVK.reduce((a,c)=>a+c.sc(r),0);
@@ -1509,7 +1509,7 @@ const V={invawards:vInv,awards:vAwards,guide:vGuide,mine:vMine,home:vHome,profil
 function render(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
  const NAVI={home:['🏠','nb'],products:['🛒','nb'],news:['📰','nb'],directory:['📇','nb'],compare:['⚖️','nb'],mine:['📦','ns'],add:['➕','na'],profile:['👤','ns'],admin:['🛠️','nx'],login:['🔑','nl']};
 const nav=(v,k)=>`<button class="hb ${(NAVI[v]||['','nb'])[1]} ${S.view==v?'act':''}" data-a=view data-v=${v}><i>${(NAVI[v]||[''])[0]}</i>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</button>`;
- $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v108</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
+ $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v109</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
  const app=$('#app');app.innerHTML=(fbErr?`<p style="padding:10px;background:#fff3cd;border-radius:10px;margin:0 0 10px">⚠ ${S.lang=='ar'?'لم يتم ربط Firebase بعد — عدّل إعدادات firebase في config.js':'Firebase is not connected — fill in the firebase settings in config.js'}<br><small dir=ltr>${esc(fbErr)}</small></p>`:'')+(S.ready||!['home','products','detail'].includes(S.view)?V[S.view]():skel());
  if(S.anim){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');S.anim=0}
  if(S.fill&&S.view=='add'){const fm=$('#pform');fillForm(fm,S.fill);S.fill=null;paint2(fm,validate(curSet(),collect(fm),peers(collect(fm))))}
