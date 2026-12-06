@@ -16,7 +16,7 @@ const CONFIG = {
   // Note: this file is public, so anyone could use the token to message YOU. If that happens, revoke it in @BotFather.
   telegram: { token: "9213157732:AAEzgjDhgBaHaOU-E029fC1DOY7tBnwxkks", chatId: "129051601" },
   cities: [["Baghdad","بغداد"],["Basra","البصرة"],["Mosul","الموصل"],["Erbil","أربيل"],["Sulaymaniyah","السليمانية"],["Duhok","دهوك"],["Kirkuk","كركوك"],["Najaf","النجف"],["Karbala","كربلاء"],["Nasiriyah","الناصرية"],["Amarah","العمارة"],["Diwaniyah","الديوانية"],["Hillah","الحلة"],["Kut","الكوت"],["Ramadi","الرمادي"],["Fallujah","الفلوجة"],["Tikrit","تكريت"],["Baqubah","بعقوبة"],["Samawah","السماوة"]],
-  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE"],
+  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen"],
   limits: {
     cyclesMax: { LFP:15000, NMC:6000, LEAD:3000 },
     kwhTol: 0.05,                   // kWh vs V x Ah / 1000
@@ -462,6 +462,12 @@ CONFIG.library.push({ cat:"battery", brand:"EVE", model:"RES-PLW-I-16.0", ds:"ht
   note:{ ar:"ليثيوم LFP · بطارية 48 فولت (1P16S) أرضية 16.07 كيلوواط ساعة (314 أمبير-ساعة) · شحن وتفريغ عادي 150 أمبير وأقصى 160 أمبير · 6000 دورة عند تفريغ 90% و25°م حتى 70% · IP20 للداخل فقط · 125 كغم · 910×500×241 ملم · عمر خدمة 10 سنوات · UN38.3 · متوافقة مع Deye وGrowatt وGoodWe وSolis وMegarevo وPylontech",
         en:"LFP · 48 V (1P16S) floor battery, 16.07 kWh (314 Ah) · 150 A standard and 160 A max charge/discharge · 6000 cycles at 90% DoD, 25°C, to 70% · IP20 indoor only · 125 kg · 910×500×241 mm · 10-year service life · UN38.3 · works with Deye, Growatt, GoodWe, Solis, Megarevo, Pylontech" },
   specs:{ chem:"LFP", volt:51.2, ah:314, kwh:16.07, dod:90, contChg:150, contDis:150, maxA:160, cycles:6000, testDoD:90, ip:"IP20", kg:125, comm:["CAN","RS485"], tmin:-20, tmax:60 } });
+// BasenGreen BR-VT-LV 15/16/32 kWh floor-mounted 48 V LiFePO4 (official basenpower.com datasheet, sent by the site owner).
+CONFIG.library.push(...[["BR-VT-LV 15KWH",300,15.36,122,"885×500×255"],["BR-VT-LV 16KWH",314,16.08,123,"885×500×255"],["BR-VT-LV 32KWH",628,32.15,245,"800×420×650"]].map(([m,ah,kwh,kg,dim]) => ({
+  cat:"battery", brand:"BasenGreen", model:m, ds:"https://www.basenpower.com/wp-content/uploads/2025/09/BR-VT-Series-BasenGreen-Floor-Mounted-Battery_Datasheet.pdf",
+  note:{ ar:`ليثيوم LFP · بطارية 48 فولت أرضية ${kwh} كيلوواط ساعة (${ah} أمبير-ساعة) · شحن/تفريغ حتى 200 أمبير · 8000 دورة عند تفريغ 80% وتيار 0.5C و25°م · حرارة الشحن 0–60°م والتفريغ −20…60°م · IP55 · ${kg} كغم · ${dim} ملم · حتى 16 على التوازي · CAN وRS485 وRS232 مع بلوتوث وواي فاي · ضمان 10 سنوات (أو عدد الدورات أيهما أسبق) · خيارات: تدفئة، مروحة تبريد، موازنة نشطة، شاشة لمس، إطفاء حريق · الورقة لا تذكر شهادات`,
+        en:`LFP · 48 V floor battery, ${kwh} kWh (${ah} Ah) · up to 200 A charge/discharge · 8000 cycles at 80% DoD, 0.5C, 25°C · charge 0–60 °C, discharge −20…60 °C · IP55 · ${kg} kg · ${dim} mm · up to 16 in parallel · CAN, RS485, RS232 plus Bluetooth and Wi-Fi · 10-year warranty (or cycle life, whichever first) · options: heating, cooling fan, active balancer, touchscreen, fire protection · no certificates listed on the sheet` },
+  specs:{ chem:"LFP", volt:51.2, ah, kwh, maxA:200, cycles:8000, testDoD:80, testC:0.5, ip:"IP55", kg, tmin:-20, tmax:60, comm:["CAN","RS485","RS232","Bluetooth","WiFi"], fire:"optional", parallel:16 } })));
 // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
 CONFIG.gaId = "G-76H3GGE9BH";
 CONFIG.riyada = { ar:"المصدر: متجر طاقة الريادة (riyadaenergy.iq) نقلاً عن ورقة بيانات الشركة", en:"Source: Riyada Energy (riyadaenergy.iq), citing the manufacturer's datasheet" };
