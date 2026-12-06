@@ -260,6 +260,15 @@ CONFIG.library = [
     cat:"inverter", brand:"SRNE", model:m, ds:"https://www.srnesolar.com/userfiles/files/2024/09/11/SRNE_ASF%20series_48V_8~10kW_EU_Solar%20storage%20inverter_Datasheet_V1.0.pdf",
     note:{ ar:`منفصل (أوف قريد) 48 فولت · شحن ${a} أمبير · ضعف القدرة (يشغّل محرك ${hp}) · تحويل 10 ملي ثانية · كفاءة 92% · −10…55°م ويخفّض فوق 45°م · IP20 للداخل فقط · ضمان سنتين`, en:`Off-grid 48 V · ${a} A charging · 2× power (runs a ${hp} motor) · 10 ms switch · 92% efficiency · −10…55 °C, derating above 45 °C · IP20 indoor only · 2-year warranty` },
     specs:{ itype:"offgrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, eff:92, comm:["CAN","RS485"], ip:"IP20", kg:27 } })),
+  // SRNE ASP4880S180-H / ASP48100S200-H (EU datasheet V1.1) and ASP48120S200-Pro (EU datasheet V00): single-phase 230 V off-grid 48 V.
+  // The US ASP 4–6.5 kW models (120/240 V split-phase, grid input 65–140 V) are left out: they do not fit Iraq's 230 V grid.
+  ...[["ASP4880S180-H",8,180,100,"5HP",5500,"https://www.srnesolar.com/userfiles/files/2024/09/11/SRNE_ASP%20series_48V_8~10kW_EU_Solar%20storage%20inverter_datasheet_V1.1.pdf"],
+      ["ASP48100S200-H",10,200,120,"6HP",5500,"https://www.srnesolar.com/userfiles/files/2024/09/11/SRNE_ASP%20series_48V_8~10kW_EU_Solar%20storage%20inverter_datasheet_V1.1.pdf"],
+      ["ASP48120S200-Pro",12,200,150,"6HP",6600,"https://www.srnesolar.com/userfiles/files/2026/01/04/SRNE_ASP48120S200-Pro_EU_Single-Phase_Off-grid_Solar%20Storage%20Inverter_Datasheet_V00.pdf"]].map(([m,kw,a,g,hp,pv,ds]) => ({
+    cat:"inverter", brand:"SRNE", model:m, ds,
+    note:{ ar:`منفصل (أوف قريد) 230 فولت أحادي الطور لبطاريات 48 فولت (40–60) · شحن حتى ${a} أمبير (${g} من الشبكة/المولّدة) · ألواح ${pv}+${pv} واط على مدخلين MPPT حتى 500 فولت · ضعف القدرة (يشغّل محرك ${hp}) · تحويل 10 ملي ثانية${m.endsWith("-H")?" · يعمل بدون بطارية":""} · كفاءة 92% · −10…55°م ويخفّض فوق 45°م · حتى 6 على التوازي · IP20 للداخل فقط · ضمان سنتين · IEC 62109-1/-2`,
+           en:`Off-grid 230 V single-phase for 48 V batteries (40–60 V) · up to ${a} A charging (${g} A from grid/generator) · PV ${pv}+${pv} W on 2 MPPT inputs, up to 500 V · 2× power (runs a ${hp} motor) · 10 ms switch${m.endsWith("-H")?" · works without a battery":""} · 92% efficiency · −10…55 °C, derating above 45 °C · up to 6 in parallel · IP20 indoor only · 2-year warranty · IEC 62109-1/-2` },
+    specs:{ itype:"offgrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, eff:92, comm:["CAN","RS485"], ip:"IP20", kg:27 } })),
   // Solax X1-Lite-LV 8/10/12 kW: single-phase 48 V hybrid (official solaxpower.com datasheet V1.5)
   ...[[8,190,2],[10,220,2],[12,250,3]].map(([kw,a,mppt]) => ({
     cat:"inverter", brand:"Solax", model:`X1-Lite-${kw}K-LV`, ds:"https://www.solaxpower.com/uploads/file/solax-x1-lite-lv-datasheet-en.pdf",
