@@ -171,6 +171,7 @@ CONFIG.fieldsAll = set => [...CONFIG.head, ...CONFIG.fields[set], ...CONFIG.tail
 /* ===== Datasheet library ("memory"): known models with their official datasheet link and key specs.
    When a company types one of these models in the add-product form, the site offers to fill the specs and the link.
    Add new entries as datasheets arrive. Only put numbers copied from the official datasheet. ===== */
+CONFIG.chisageCat = "https://chisagess.com/wp-content/uploads/2025/04/CHISAGE-ESS-Product-Catalogue-Global-V2.5.3.6_compressed.pdf";
 CONFIG.library = [
   // Chisage Merc-20/25/29.9/30/35/40/50/60G1-HE: three-phase high-voltage hybrid (datasheet from systemenergy.ro)
   ...[[20,2],[25,2],[29.9,3],[30,3],[35,4],[40,4],[50,5],[60,5]].map(([kw,mppt]) => ({
@@ -193,6 +194,27 @@ CONFIG.library = [
     note:{ ar:`هجين أحادي الطور (Venus) لبطاريات 48 فولت (40–60) · شحن/تفريغ ${a} أمبير · ألواح حتى ${pv} واط و500 فولت · ضعف القدرة لمدة 10 ثوانٍ · مدخل مولّد مستقل · −45…60°م ويخفّض القدرة فوق 45°م · حتى 20 على التوازي (بدون شبكة) · IP65 · IEC 62109-1/-2`,
            en:`Single-phase hybrid (Venus) for 48 V batteries (40–60 V) · ${a} A charge/discharge · up to ${pv} W PV, 500 V · 2× rated power for 10 s · separate generator input · −45…60 °C, derating above 45 °C · up to 20 in parallel (off-grid) · IP65 · IEC 62109-1/-2` },
     specs:{ itype:"hybrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, eff:97.6, comm:["CAN","RS485"], ip:"IP65", kg:g=="G1"?kg:kg+1.5 } }))),
+  // Chisage catalogue (Global V2.5.3.6, official chisagess.com): Mars three-phase 48 V hybrids, Ven-2.5G1-LE and the off-grid CE series.
+  // Micro-inverters, grid-tie (on-grid) inverters and batteries in the catalogue are left out on purpose (not imported to Iraq).
+  ...[[5,120,7500,38],[6,130,9000,40],[8,200,12000,42],[10,220,15000,44],[12,250,18000,44],[14,280,20000,45]].flatMap(([kw,a,pv,kg]) => ["G1","G2"].map(g => ({
+    cat:"inverter", brand:"Chisage", model:`Mars-${kw}${g}-LE`, ds:CONFIG.chisageCat,
+    note:{ ar:`هجين ثلاثي الطور لبطاريات 48 فولت (40–60) · شحن/تفريغ ${a} أمبير · ألواح حتى ${pv} واط و800 فولت · ${kw<12?"ضعف القدرة":"18 كيلوواط"} لمدة 10 ثوانٍ · حمل غير متوازن 100% وحتى 5 كيلوواط لكل طور · شاشة لمس 7 إنش · مدخل مولّد مستقل · −45…60°م ويخفّض القدرة فوق 45°م · حتى 20 على التوازي (بدون شبكة) · IP65 · IEC 62109-1/-2`,
+           en:`Three-phase hybrid for 48 V batteries (40–60 V) · ${a} A charge/discharge · up to ${pv} W PV, 800 V · ${kw<12?"2× rated power":"18 kW"} for 10 s · 100% unbalanced output, up to 5 kW per phase · 7-inch touchscreen · separate generator input · −45…60 °C, derating above 45 °C · up to 20 in parallel (off-grid) · IP65 · IEC 62109-1/-2` },
+    specs:{ itype:"hybrid", phase:"3", kw, mppt:2, pvVmax:800, battV:48, eff:97.9, comm:["CAN","RS485"], ip:"IP65", kg } }))),
+  { cat:"inverter", brand:"Chisage", model:"Ven-2.5G1-LE", alias:"Venus 2.5", ds:CONFIG.chisageCat,
+    note:{ ar:"هجين أحادي الطور (Venus) لبطاريات 48 فولت (40–60) · شحن/تفريغ 60 أمبير · ألواح حتى 500 فولت · ضعف القدرة لمدة 10 ثوانٍ · مدخل مولّد مستقل · −45…60°م ويخفّض القدرة فوق 45°م · حتى 20 على التوازي (بدون شبكة) · IP65 · IEC 62109-1/-2",
+           en:"Single-phase hybrid (Venus) for 48 V batteries (40–60 V) · 60 A charge/discharge · PV up to 500 V · 2× rated power for 10 s · separate generator input · −45…60 °C, derating above 45 °C · up to 20 in parallel (off-grid) · IP65 · IEC 62109-1/-2" },
+    specs:{ itype:"hybrid", phase:"1", kw:2.5, mppt:2, pvVmax:500, battV:48, comm:["CAN","RS485"], ip:"IP65" } },
+  ...[["CE2430-EU-80-H",3.3,24,1,4000,80,"6",6.8,"",""],
+      ["CE4830-EU-60-H",3,48,1,4400,60,"6",10.9,"",""],
+      ["CE4850-EU-80-H",5,48,1,5200,80,"10",10.9,"",""],
+      ["CEP4850-EU-80-H",5,48,1,5500,80,"",10.5," · حتى 6 أجهزة على التوازي"," · up to 6 in parallel"],
+      ["CE4880-EU-180-H",8,48,2,11000,180,"16",27,"",""],
+      ["CE48100-EU-200-H",10,48,2,11000,200,"20",27,"",""]].map(([m,kw,bv,mppt,pv,a,peak,kg,par,parEn]) => ({
+    cat:"inverter", brand:"Chisage", model:m, ds:CONFIG.chisageCat,
+    note:{ ar:`انفرتر أوف كريد (بدون شبكة) موجة جيبية نقية لبطاريات ${bv} فولت (ليثيوم أو رصاص) · ${kw} كيلوواط${peak?` وذروة ${peak} kVA`:""} · شاحن شمسي MPPT حتى ${pv} واط و500 فولت · شحن حتى ${a} أمبير · زمن التحويل 10 ملي ثانية · تبريد بمراوح · −${m.startsWith("CE2430")?10:15}…55°م${par} · IEC 62109`,
+           en:`Off-grid pure sine wave inverter for ${bv} V batteries (lithium or lead-acid) · ${kw} kW${peak?`, ${peak} kVA peak`:""} · MPPT solar charger up to ${pv} W, 500 V · up to ${a} A charging · 10 ms transfer time · fan cooled · −${m.startsWith("CE2430")?10:15}…55 °C${parEn} · IEC 62109` },
+    specs:{ itype:"offgrid", phase:"1", kw, mppt, pvVmax:500, battV:bv, comm:["RS485"], kg } })),
   // iTel IPV-8K48U / IPV-12K48U: single-phase 48 V hybrid, IP54 (official itel-life.com datasheet)
   ...[[8,"IPV-8K48U",93,20,"160/180"],[12,"IPV-12K48U",95,28.5,"210/250"]].map(([kw,m,eff,kg,a]) => ({
     cat:"inverter", brand:"iTel", model:m, ds:"https://www.itel-life.com/fileadmin/assets/img/ESS/User_Manual/IP54_IPV-8K48U_IPV-12K48U_Datasheet.pdf",
