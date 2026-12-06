@@ -279,6 +279,11 @@ CONFIG.library = [
     note:{ ar:`هجين ${kw} كيلوواط 230 فولت أحادي الطور لبطاريات 48 فولت (40–60) · شحن شمسي 100 أمبير ومن الشبكة/المولّدة 60 أمبير · ألواح ${pv} واط على مدخلين MPPT حتى 500 فولت · ضعف القدرة (يشغّل محرك ${hp}) · تحويل 10 ملي ثانية · −25…60°م · حتى 6 على التوازي · IP65 يصلح للتركيب الخارجي · 20 كغم · ضمان 5 سنوات · IEC 62109-1/-2`,
            en:`Hybrid ${kw} kW, 230 V single-phase, for 48 V batteries (40–60 V) · 100 A solar charging, 60 A from grid/generator · PV ${pv} W on 2 MPPT inputs, up to 500 V · 2× surge (runs a ${hp} motor) · 10 ms switch · −25…60 °C · up to 6 in parallel · IP65, outdoor-rated · 20 kg · 5-year warranty · IEC 62109-1/-2` },
     specs:{ itype:"hybrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, comm:["CAN","RS485"], ip:"IP65", kg:20 } })),
+  // SRNE AEP4860S135-H: 6 kW single-phase 230 V off-grid, IP65 (official SRNE datasheet V00, Nov 2025)
+  { cat:"inverter", brand:"SRNE", model:"AEP4860S135-H", ds:"https://www.srnesolar.com/userfiles/files/2025/11/06/SRNE_AEP4860S135-H_Single-Phase_Off-grid_Solar%20Storage%20Inverter_Datasheet_V00%5B20251103%5D.pdf",
+    note:{ ar:"منفصل (أوف قريد) 6 كيلوواط 230 فولت أحادي الطور لبطاريات 48 فولت (40–60) · شحن وتفريغ حتى 135 أمبير (من الألواح أو الشبكة/المولّدة) · ألواح 6000+6000 واط على مدخلين MPPT حتى 500 فولت ويبدأ من 60 فولت · ضعف القدرة لمدة 10 ثوانٍ · تحويل 10 ملي ثانية · كفاءة 97.5% · −40…60°م ويخفّض فوق 45°م · حتى 6 على التوازي · IP65 يصلح للتركيب الخارجي · 17.5 كغم · ضمان 5 سنوات · IEC 62109-1/-2",
+           en:"Off-grid 6 kW, 230 V single-phase, for 48 V batteries (40–60 V) · up to 135 A charge/discharge (from PV or grid/generator) · PV 6000+6000 W on 2 MPPT inputs, up to 500 V, starts at 60 V · 2× rated power for 10 s · 10 ms switch · 97.5% efficiency · −40…60 °C, derating above 45 °C · up to 6 in parallel · IP65, outdoor-rated · 17.5 kg · 5-year warranty · IEC 62109-1/-2" },
+    specs:{ itype:"offgrid", phase:"1", kw:6, mppt:2, pvVmax:500, battV:48, eff:97.5, comm:["CAN","RS485"], ip:"IP65", kg:17.5 } },
   // Solax X1-Lite-LV 8/10/12 kW: single-phase 48 V hybrid (official solaxpower.com datasheet V1.5)
   ...[[8,190,2],[10,220,2],[12,250,3]].map(([kw,a,mppt]) => ({
     cat:"inverter", brand:"Solax", model:`X1-Lite-${kw}K-LV`, ds:"https://www.solaxpower.com/uploads/file/solax-x1-lite-lv-datasheet-en.pdf",
