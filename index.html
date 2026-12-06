@@ -276,6 +276,7 @@ small.warn{color:#9a6700;opacity:1}
 .pcx{padding:6px 10px;border-radius:10px}.pcx.on{background:#1e7a57;color:#fff}
 .card.pc .socl{margin:0;flex-wrap:nowrap;gap:4px}.card.pc .socl .soc1,.card.pc .socl>span:not(.soc1){display:none}.pcf .pcx,.pcf .hrt{flex:none}
 .card.pc .tag.stk{font-size:11.5px;padding:2px 8px}
+#fsug .qsrc,#qsug .qsrc{max-height:440px;overflow-y:auto}
 .card img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .qk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.qk span{display:inline-flex;align-items:center;gap:4px;background:#f1f6f4;border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:600}.qk i{font-style:normal}
 .qk .vd{margin-inline-start:auto;padding:3px 5px;background:transparent}.vd i{width:11px;height:11px;border-radius:50%;background:#b8c2bd;display:block}.vd.on i{background:#1fa273;animation:vdp 2s infinite}
@@ -633,7 +634,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=103"></script>
+<script src="config.js?v=104"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -1172,16 +1173,19 @@ const sameish=(a,b)=>{a=nrm(a);b=nrm(b);return !!a&&!!b&&Math.min(a.length,b.len
 /* models already on the site (with full specs) matching a brand/model, best-verified first */
 const libProds=()=>(C.library||[]).map((e,i)=>({id:'lib'+i,lib:1,cat:e.cat,pset:e.cat,tags:[],brand:e.brand,model:e.model,datasheet:e.ds,libSrc:e.src,alias:e.alias,note:e.note,...e.specs}));
 const srcById=id=>String(id).startsWith('lib')?libProds().find(x=>x.id==id):S.prods.find(x=>x.id==id);
-const specSrc=(cat,brand,model)=>{const lib=libProds().filter(p=>p.cat==cat&&nrm(brand)&&sameish(p.brand,brand)&&(!nrm(model)||sameish(p.model,model)||!!p.alias&&sameish(p.alias,model)));
- if(!nrm(model))return lib.slice(0,8);const seen=new Set(lib.map(p=>nrm(p.brand)+nrm(p.model)));
- return lib.slice(0,4).concat(S.prods.filter(p=>p.cat==cat&&!p.quick&&(!nrm(brand)||sameish(p.brand,brand))&&sameish(p.model,model))
-  .sort((x,y)=>(!!y.verified+!!y.dsOk)-(!!x.verified+!!x.dsOk)).filter(p=>{const k=nrm(p.brand)+nrm(p.model);if(seen.has(k))return false;seen.add(k);return true})).slice(0,6)};
+const SUBT={hybrid:'hybrid',offgrid:'offgrid',ongrid:'ongrid',pumpinv:'pump'};
+const tagFit=(p,tags)=>{if(!tags||!tags.length)return true;const ty=tags.filter(k=>SUBT[k]).map(k=>SUBT[k]),ph=tags.filter(k=>k=='ph1'||k=='ph3').map(k=>k.slice(2));
+ return (!ty.length||!p.itype||ty.includes(p.itype))&&(!ph.length||!p.phase||ph.includes(String(p.phase)))};
+const specSrc=(cat,brand,model,tags,max=8)=>{const lib=libProds().filter(p=>p.cat==cat&&nrm(brand)&&sameish(p.brand,brand)&&(!nrm(model)||sameish(p.model,model)||!!p.alias&&sameish(p.alias,model))&&tagFit(p,tags));
+ if(!nrm(model))return lib.slice(0,max);const seen=new Set(lib.map(p=>nrm(p.brand)+nrm(p.model)));
+ return lib.slice(0,Math.max(4,max-2)).concat(S.prods.filter(p=>p.cat==cat&&!p.quick&&(!nrm(brand)||sameish(p.brand,brand))&&sameish(p.model,model))
+  .sort((x,y)=>(!!y.verified+!!y.dsOk)-(!!x.verified+!!x.dsOk)).filter(p=>{const k=nrm(p.brand)+nrm(p.model);if(seen.has(k))return false;seen.add(k);return true})).slice(0,Math.max(6,max))};
 const specCopy=p=>{const o={tags:p.tags||[],pset:pset(p)};C.fieldsAll(pset(p)).forEach(f=>{if(!SPECSKIP.includes(f.k)&&p[f.k]!=null&&p[f.k]!=='')o[f.k]=p[f.k]});if(p.datasheet)o.datasheet=p.datasheet;return o};
-const qSug=()=>{const f=$('#qform'),el=$('#qsug');if(!f||!el)return;const cat=(f.querySelector('[name=qcat]:checked')||{}).value||S.cat,L=specSrc(cat,f.elements.brand.value,f.elements.model.value);
+const qSug=()=>{const f=$('#qform'),el=$('#qsug');if(!f||!el)return;const cat=(f.querySelector('[name=qcat]:checked')||{}).value||S.cat,L=specSrc(cat,f.elements.brand.value,f.elements.model.value,null,30);
  if(S.qsrc&&!L.some(p=>p.id==S.qsrc))S.qsrc=null;const hasLib=L.some(p=>p.lib);
  el.innerHTML=L.length?`<div class=qsrc><b>${hasLib?'📄':'📋'} ${hasLib?L2('موديلات معروفة مع ورقة البيانات — اختر موديلك لملء المواصفات والرابط:','Known models with datasheets — pick yours to fill the specs and link:'):L2('موديل موجود في الموقع — انسخ مواصفاته بضغطة:','This model is already on the site — copy its specs in one tap:')}</b>${L.map(p=>`<button type=button class="${S.qsrc==p.id?'on':''}" data-a=qpick data-id=${p.id}>${S.qsrc==p.id?'✅':p.lib?'📄':'📋'} ${esc(p.brand)} ${esc(p.model)} ${p.lib?`<small>${p.datasheet?L2('ورقة بيانات رسمية','official datasheet'):p.libSrc=='photo'?L2('من صورة الموزّع','from the distributor photo'):L2('من بيانات الجوائز','from the awards data')}</small>`:p.verified?`<small>✓ ${t('verified')}</small>`:''}</button>`).join('')}</div>`:(nrm(f.elements.model.value)?`<p class=note>${L2('لا يوجد هذا الموديل في الموقع بعد. سيُنشر بدون مواصفات، ويمكنك إكمالها لاحقاً من «منتجاتي».','This model is not on the site yet. It will be published without specs; you can complete them later from "My products".')}</p>`:'')};
 const fSug=()=>{const f=$('#pform');if(!f||!f.elements.model)return;let el=$('#fsug');if(!el){f.elements.model.closest('.fld').insertAdjacentHTML('afterend','<div id=fsug></div>');el=$('#fsug')}
- const L=specSrc(S.cat,f.elements.brand.value,f.elements.model.value).filter(p=>p.lib);
+ const L=specSrc(S.cat,f.elements.brand.value,f.elements.model.value,S.tags,60).filter(p=>p.lib);
  el.innerHTML=L.length?`<div class=qsrc><b>📄 ${L2('موديلات معروفة مع ورقة البيانات — اضغط على موديلك لملء المواصفات ورابط ورقة البيانات:','Known models with datasheets — tap yours to fill the specs and datasheet link:')}</b>${L.map(p=>`<button type=button data-a=fpick data-id=${p.id}>📄 ${esc(p.brand)} ${esc(p.model)} <small>${esc(p.note&&typeof p.note=='object'?p.note[S.lang]:p.note||'')}</small></button>`).join('')}</div>`:''};
 const vQuick=()=>`<form id=qform class=form onsubmit="return false"><datalist id=bl>${C.brands.map(b=>`<option>${b}</option>`).join('')}</datalist>${qTabs()}${ownerPick()}
  <p class=note>⚡ ${L2('أضف منتجك بأقل من دقيقة: الاسم والسعر وصورة فقط. المواصفات تُنسخ تلقائياً إن كان الموديل موجوداً، أو تكملها لاحقاً.','Add your product in under a minute: name, price and a photo. Specs are copied automatically if the model already exists, or you can complete them later.')}</p>
@@ -1486,7 +1490,7 @@ const V={invawards:vInv,awards:vAwards,guide:vGuide,mine:vMine,home:vHome,profil
 function render(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
  const NAVI={home:['🏠','nb'],products:['🛒','nb'],news:['📰','nb'],directory:['📇','nb'],compare:['⚖️','nb'],mine:['📦','ns'],add:['➕','na'],profile:['👤','ns'],admin:['🛠️','nx'],login:['🔑','nl']};
 const nav=(v,k)=>`<button class="hb ${(NAVI[v]||['','nb'])[1]} ${S.view==v?'act':''}" data-a=view data-v=${v}><i>${(NAVI[v]||[''])[0]}</i>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</button>`;
- $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v103</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
+ $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v104</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
  const app=$('#app');app.innerHTML=(fbErr?`<p style="padding:10px;background:#fff3cd;border-radius:10px;margin:0 0 10px">⚠ ${S.lang=='ar'?'لم يتم ربط Firebase بعد — عدّل إعدادات firebase في config.js':'Firebase is not connected — fill in the firebase settings in config.js'}<br><small dir=ltr>${esc(fbErr)}</small></p>`:'')+(S.ready||!['home','products','detail'].includes(S.view)?V[S.view]():skel());
  if(S.anim){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');S.anim=0}
  if(S.fill&&S.view=='add'){const fm=$('#pform');fillForm(fm,S.fill);S.fill=null;paint2(fm,validate(curSet(),collect(fm),peers(collect(fm))))}
@@ -1508,7 +1512,7 @@ document.addEventListener('input',e=>{if(e.target.classList?.contains('bad')){e.
 document.addEventListener('change',e=>{const el=e.target;
  if(el.name=='cat'&&el.closest('#pform')){clrDefs(el.closest('#pform'));const d=loose(el.closest('#pform'));S.cat=el.value;S.tags=[];render();fillForm($('#pform'),d);applyDefs($('#pform'))}
  else if(el.name=='tags'&&el.closest('#pform')){const f=el.closest('#pform'),nt=[...f.querySelectorAll('[name=tags]:checked')].map(x=>x.value);
-  if(C.setOf(S.cat,nt)!=curSet()){clrDefs(f);const d=loose(f);S.tags=nt;render();fillForm($('#pform'),d);applyDefs($('#pform'))}else{S.tags=nt;paint2(f,validate(curSet(),collect(f),peers(collect(f))))}}
+  if(C.setOf(S.cat,nt)!=curSet()){clrDefs(f);const d=loose(f);S.tags=nt;render();fillForm($('#pform'),d);applyDefs($('#pform'))}else{S.tags=nt;paint2(f,validate(curSet(),collect(f),peers(collect(f))))}fSug()}
  else if(el.dataset.f!==undefined&&el.dataset.f!=='q')setF(el);
  else if(el.dataset.stk!==undefined){db.doc('products/'+el.dataset.id).update({stock:el.value,stockAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>toast(t('saved'))).catch(e=>toast(e.message))}
  else if(el.dataset.prc!==undefined){const x=+el.value;if(!(x>0)){toast(t('fix'));return}el.blur();db.doc('products/'+el.dataset.id).update({price:x,priceAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>toast(t('saved'))).catch(e=>toast(e.message))}
