@@ -520,6 +520,29 @@ CONFIG.library.push(
    specs:{itype:"offgrid",kw,phase:"1",mppt:kw>6?2:1,pvVmax:500,battV:48,...(kw>6?{eff:94.5}:{}),comm:["RS485","WiFi"],kg}}))
 );
 
+// Sako — official 2026 Solar Catalogue 220V (Canton Fair autumn edition); no public datasheet link, src:"catalog"
+CONFIG.library.push(
+ ...[["E-SUN 4.2K",3.6,24,93.5,120,8.2,null,"RS485"],["E-SUN 6.2K",5.5,48,94,120,8.2,null,"RS485"],["E-SUN 12K",12,48,94,160,15,null,"RS485"],
+     ["E-SUN II 5KVA",5,24,93.5,160,7.59,null,"RS485"],["E-SUN II 6.5KVA",6.5,48,94,120,7.92,null,"RS485"],
+     ["SUNON-ULTRA 4.2KW",4.2,24,93,140,10.9,null,"RS232,WiFi"],["SUNON-ULTRA 6.2KW",6.2,48,93,120,11.6,null,"RS232,WiFi"],
+     ["SUNON V 4.5KVA",4.2,24,93,120,11.9,null,"RS232,RS485,WiFi"],["SUNON V 6.5KVA",6.2,48,93,120,12.6,null,"RS232,RS485,WiFi"],
+     ["SUNPOLO-KING 4.2KW",4.2,24,93,120,12,9,"RS232,RS485,WiFi"],["SUNPOLO-KING 6.2KW",6.2,48,93,120,12.3,9,"RS232,RS485,WiFi"],
+     ["SUNPOLO-6KW",6,48,94,120,8,6,"RS485"],["SUNPOLO-12KW",12,48,94,160,15,6,"RS485"],["SUNPOLO-14KW",14,48,94,250,18,6,"RS485"]
+ ].map(([m,kw,bv,eff,batA,kg,par,comm])=>({cat:"inverter",brand:"Sako",model:m,ds:"",src:"catalog",
+   note:{ar:`أوف كريد ${kw} كيلوواط على ${bv} فولت، شحن حتى ${batA} أمبير، ألواح حتى ${m.startsWith("SUNPOLO-KING")?450:500} فولت${par?`، حتى ${par} على التوازي`:'، بدون توازي'}، تحويل 10 ملي ثانية (UPS)`,en:`${kw} kW ${bv} V off-grid, up to ${batA} A charging, PV up to ${m.startsWith("SUNPOLO-KING")?450:500} V${par?`, up to ${par} in parallel`:', no parallel'}, 10 ms transfer (UPS)`},
+   specs:{itype:"offgrid",kw,phase:"1",mppt:1,pvVmax:m.startsWith("SUNPOLO-KING")?450:500,battV:bv,batA,eff,comm:comm.split(","),...(m.startsWith("SUNPOLO-KING")?{ip:"IP20"}:{}),kg}})),
+ ...[["SUNIN-6KM2-L1P1-ATEU",6,125,2,21.5],["SUNIN-8KM2-L1P1-ATEU",8,190,2,21.5],["SUNIN-10KM3-L1P1-EU",10,220,3,21.5],["SUNIN-12KM3-L1P1-EU",12,250,3,21.5],["SUNIN-16KM3-L1P1-EU",16,275,3,40]
+ ].map(([m,kw,batA,mppt,kg])=>({cat:"inverter",brand:"Sako",model:m,ds:"",src:"catalog",alias:`SUNIN ${kw}K`,
+   note:{ar:`هايبرد أحادي الطور ${kw} كيلوواط، IP66، تيار بطارية ${batA} أمبير، ضعف القدرة لمدة 15 ثانية، يعمل حتى 60°م ويخفّض فوق 45°م، شهادات IEC 62109 وIEC 61727 وIEC 62116`,en:`${kw} kW single-phase hybrid, IP66, ${batA} A battery, 2× power for 15 s, runs to 60 °C (derates above 45 °C), IEC 62109 / 61727 / 62116`},
+   specs:{itype:"hybrid",kw,phase:"1",mppt,pvVmax:500,battV:48,batA,eff:98,comm:["RS485"],ip:"IP66",kg}})),
+ ...[["Li-Sun SK-51.2V100Ah",100,5.12,4.61,50,100,150,6000,49.3],["Li-Sun SK-51.2V200Ah",200,10.24,9.22,100,150,150,6000,84],["Li-Sun SK-51.2V320Ah",320,16.38,14.75,160,200,300,8000,115],
+     ["Li-Sun SK-51.2V400Ah",400,20.48,18.43,200,300,300,6000,188.5],["Li-Sun SK-51.2V600Ah",600,30.72,27.65,300,300,450,8000,233],["Li-Sun SK-51.2V640Ah",640,32.77,29.49,300,300,450,8000,235.7],
+     ["Li-Cube SK-51.2V100Ah",100,5.12,4.61,50,100,150,6000,46],["Li-Cube SK-51.2V200Ah",200,10.24,9.22,100,150,200,6000,83.4],["Li-Cube SK-51.2V314Ah",314,16.08,14.47,150,200,300,6000,111.5]
+ ].map(([m,ah,kwh,usable,chg,dis,peak,cyc,kg])=>({cat:"battery",brand:"Sako",model:m,ds:"",src:"catalog",alias:m.split(" ")[1],
+   note:{ar:`${kwh} كيلوواط ساعة 51.2 فولت (${m.startsWith("Li-Cube")?"رف/تكديس":"جداري أو أرضي"})، ${cyc} دورة عند 80% DoD و0.2C حتى 60% من السعة (ظرف اختبار سهل)، IP20، UN38.3`,en:`${kwh} kWh 51.2 V (${m.startsWith("Li-Cube")?"rack/stack":"wall or floor"}), ${cyc} cycles at 80% DoD, 0.2C to 60% EOL (lenient test), IP20, UN38.3`},
+   specs:{chem:"LFP",volt:51.2,ah,kwh,usable,dod:90,contChg:chg,contDis:dis,maxA:dis,peakA:peak,peakSec:1,cycles:cyc,testDoD:80,testC:0.2,ip:"IP20",kg,tmin:-10,tmax:50,comm:["CAN","RS485"],fire:"none",parallel:15}}))
+);
+
 // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
 CONFIG.gaId = "G-76H3GGE9BH";
 CONFIG.riyada = { ar:"المصدر: متجر طاقة الريادة (riyadaenergy.iq) نقلاً عن ورقة بيانات الشركة", en:"Source: Riyada Energy (riyadaenergy.iq), citing the manufacturer's datasheet" };
