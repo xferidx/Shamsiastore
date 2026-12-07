@@ -311,6 +311,7 @@ CONFIG.certTags = [
  { k:"ul1973", label:"UL 1973", tier:"main", src:"article", ar:"امتحان سلامة أمريكي للبطاريات الثابتة، ويشبه IEC 62619 في الهدف.", en:"An American safety exam for stationary batteries, with the same goal as IEC 62619." },
  { k:"ul9540a", label:"UL 9540A", tier:"main", src:"article", ar:"طريقة اختبار حريق (fire test method): يشعلون خلية (cell) واحدة عمداً ويسجّلون هل ينتقل الحريق إلى بقية الخلايا. نتيجتها بيانات تُستعمل في تقييم السلامة وليست شهادة نجاح مثل الباقي، فاسأل عن التقرير.", en:"A fire test method: one cell is set on fire on purpose and they record whether the fire spreads to the other cells. It produces data used in safety assessment rather than a pass/fail certificate like the others, so ask for the report." },
  { k:"ul9540", label:"UL 9540", tier:"main", src:"added", ar:"معيار أمريكي لسلامة نظام تخزين الطاقة كاملاً وليس الخلية فقط، ويعتمد عادةً على نتائج UL 9540A.", en:"An American safety standard for the complete energy-storage system, not just the cell. It usually relies on UL 9540A results." },
+ { k:"vde2510", label:"VDE-AR-E 2510-50", tier:"main", src:"added", ar:"معيار ألماني صارم لسلامة بطاريات التخزين المنزلية الثابتة: يفحص البطارية كاملة (الخلايا ونظام الإدارة BMS والغلاف) ضد الشحن الزائد والقصر والحرارة والحريق.", en:"A strict German safety standard for stationary home storage batteries: it tests the whole battery (cells, BMS and enclosure) against overcharge, short circuit, heat and fire." },
  { k:"un383", label:"UN38.3", tier:"basic", src:"article", ar:"اختبار للنقل (transport test: ارتفاع واهتزاز وصدمات). كل بطارية نظامية تحمله، فوجوده لا يعني أنها ممتازة.", en:"A transport test (altitude, vibration, shocks). Every legitimate battery has it, so having it does not make a battery excellent." },
  { k:"ce", label:"CE", tier:"basic", src:"article", ar:"علامة أوروبية، وغالباً إقرار من الشركة نفسها.", en:"A European mark, often a declaration made by the company itself." },
  { k:"cb", label:"CB", tier:"basic", src:"added", ar:"نظام CB: تقرير اختبار دولي تعترف به دول كثيرة فلا يُعاد الاختبار في كل بلد.", en:"The CB Scheme: an international test report recognised by many countries, so the product is not retested in each one." },
@@ -321,8 +322,6 @@ CONFIG.certTags = [
  { k:"lvd", label:"LVD", tier:"basic", src:"added", ar:"توجيه الجهد المنخفض الأوروبي: متطلبات السلامة الكهربائية للأجهزة ضمن نطاق جهد معيّن.", en:"The EU Low Voltage Directive: electrical safety requirements for equipment within a certain voltage range." },
  { k:"rohs", label:"RoHS", tier:"basic", src:"article", ar:"يخص المواد الضارة بالبيئة.", en:"Concerns materials that are harmful to the environment." },
  { k:"msds", label:"MSDS", tier:"basic", src:"article", ar:"ورقة معلومات وليست شهادة.", en:"An information sheet, not a certificate." },
- { k:"iraqcoc", label:"Iraq CoC (COSQC)", tier:"basic", src:"added", ar:"شهادة مطابقة عراقية (Certificate of Conformity) ضمن برنامج الجهاز المركزي للتقييس والسيطرة النوعية، تصدرها شركات فحص معتمدة مثل SGS أو Bureau Veritas أو Intertek حتى تدخل البضاعة للعراق. تعتمد على تقارير اختبار IEC ولا تغني عنها.", en:"Iraqi Certificate of Conformity under the COSQC programme, issued by approved inspection firms such as SGS, Bureau Veritas or Intertek so goods can enter Iraq. It relies on IEC test reports and does not replace them." },
- { k:"saso", label:"SASO / SABER", tier:"basic", src:"added", ar:"شهادة مطابقة سعودية من هيئة المواصفات SASO عبر منصة SABER، وكثير من البضاعة الواصلة للمنطقة تحملها. تعتمد هي أيضاً على اختبارات IEC.", en:"Saudi conformity certificate from SASO via the SABER platform; much of the stock reaching the region carries it. It also relies on IEC tests." },
  { k:"cec", label:"CEC", tier:"basic", src:"added", ar:"اختصار يُستعمل لجهتين مختلفتين: مجلس الطاقة النظيفة الأسترالي (Clean Energy Council) أو لجنة الطاقة في كاليفورنيا (California Energy Commission). كلاهما قائمة موافقة للأداء أو الأهلية وليست اختبار حريق. اسأل التاجر أي واحدة يقصد.", en:"An abbreviation used by two different bodies: the Australian Clean Energy Council or the California Energy Commission. Both are approval/eligibility listings, not a fire test. Ask the dealer which one is meant." }
 ];
 /* Example batteries for the guide table. From manufacturer datasheets: the dealer must verify. cell = cells carry it, pack = the battery pack carries it */
@@ -692,8 +691,8 @@ CONFIG.guide = {
   final:{ h:"نصيحتنا الأخيرة", p:"ابحث دائماً عن هذه الأربع، **واطلب نسخة الشهادة (certificate copy) لموديلك:**", items:[
    ["iec62619","امتحان السلامة الأساسي (core safety test): قصر دائرة وشحن زائد وحرارة."],
    ["iec63056","سلامة بطاريات تخزين الطاقة المنزلية (home energy storage)."],
-   ["iraqcoc","شهادة المطابقة العراقية (Certificate of Conformity): تثبت أن الموديل دخل العراق بشكل نظامي ومفحوص."],
-   ["saso","شهادة المطابقة السعودية (SASO / SABER): نراها كثيراً على البضاعة الواصلة للمنطقة. الشهادتان تعتمدان على اختبارات IEC، فاطلب معها تقرير IEC 62619."] ] },
+   ["vde2510","معيار ألماني صارم يفحص البطارية كاملة (الخلايا ونظام الإدارة والغلاف) ضد الشحن الزائد والقصر والحريق."],
+   ["cb","شهادة CB من مختبر مستقل معروف (مثل TÜV أو SGS أو Intertek) تثبت أن الاختبار جرى فعلاً على هذا الموديل، وليس مجرد إقرار من الشركة."] ] },
   legendH:"كيف نعرض الشهادات في الموقع", glossH:"مصطلحات أخرى قد تراها في صفحات المنتجات"
  },
  en:{
@@ -758,8 +757,8 @@ CONFIG.guide = {
   final:{ h:"Our final advice", p:"Always look for these four, **and ask for a copy of the certificate for your model:**", items:[
    ["iec62619","The core safety exam (short circuit, overcharge and heat)."],
    ["iec63056","Safety of home energy-storage batteries."],
-   ["iraqcoc","The Iraqi Certificate of Conformity: shows the model entered Iraq legally and was inspected."],
-   ["saso","The Saudi conformity certificate (SASO / SABER), common on stock reaching the region. Both rely on IEC tests, so also ask for the IEC 62619 report."] ] },
+   ["vde2510","A strict German standard that tests the whole battery (cells, BMS and enclosure) against overcharge, short circuit and fire."],
+   ["cb","A CB certificate from a known independent lab (such as TÜV, SGS or Intertek) proving the tests were actually done on this model, not just a company declaration."] ] },
   legendH:"How certificates are shown on this site", glossH:"Other abbreviations you may see on product pages"
  }
 };
