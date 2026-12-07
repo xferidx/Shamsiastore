@@ -70,6 +70,7 @@ const CONFIG = {
       { k:"mppt", type:"num", ar:"عدد MPPT", en:"MPPT trackers", better:"hi", max:12 },
       { k:"pvVmax", type:"num", ar:"أقصى جهد ألواح", en:"Max PV voltage", unit:"V", max:1500 },
       { k:"battV", type:"num", ar:"جهد البطارية (إن وُجد)", en:"Battery voltage (if any)", unit:"V", max:800 },
+      { k:"batA", type:"num", ar:"أقصى تيار شحن البطارية", en:"Max battery charge current", unit:"A", better:"hi", max:1000 },
       { k:"eff", type:"num", ar:"الكفاءة", en:"Efficiency", unit:"%", max:99.5, better:"hi" },
       { k:"comm", type:"multi", ar:"الاتصال", en:"Communication", opts:[["CAN"],["RS485"],["RS232"],["Bluetooth"],["WiFi"]] },
       { k:"ip", type:"sel", ar:"درجة IP", en:"IP rating", opts: IP.map(x=>[x]) },
@@ -895,3 +896,27 @@ rules_version='2'; service cloud.firestore { match /databases/{d}/documents {
   }
 }}
 */
+
+// Max battery charge current (A) per inverter, from each official datasheet (Horizon = GoodWe ES-C10 rebrand)
+(()=>{const A={
+ "Jup-3":70,"Jup-5":120,"Jup-6":140,"Jup-8":190,"Jup-10":210,
+ "Mars-5":120,"Mars-6":130,"Mars-8":200,"Mars-10":220,"Mars-12":250,"Mars-14":280,
+ "Ven-3":60,"Ven-3.6":75,"Ven-4":85,"Ven-5":110,"Ven-6":135,"Ven-6.6":150,"Eris-5":110,"Eris-6":135,"Eris-6.6":150,
+ "CE2430-EU-80-H":80,"CE4830-EU-60-H":80,"CE4850-EU-80-H":80,"CEP4850-EU-80-H":80,"CE4880-EU-180-H":180,"CE48100-EU-200-H":200,
+ "IPV-8K48U":160,"IPV-12K48U":210,
+ "S6-EH1P3K-L-PLUS":70,"S6-EH1P3.6K-L-PLUS":80,"S6-EH1P5K-L-PLUS":112,"S6-EH1P6K-L-PLUS":135,"S6-EH1P8K-L-PLUS":190,
+ "3000-ES-C10":70,"3600-ES-C10":90,"5000-ES-C10":120,"6000-ES-C10":140,"8000-ES-C10":160,"10K-ES-C10":200,"12K-ES-C10":240,
+ "MG5RL":120,"MG6RL":135,"MG8RL":190,"MG10RL":220,
+ "SUN-5K-SG01LP1":120,"SUN-6K-SG01LP1":135,"SUN-7.6K-SG01LP1":190,"SUN-8K-SG01LP1":190,
+ "SUN-5K-SG05LP1-EU":120,"SUN-6K-SG05LP1-EU":135,"SUN-8K-SG05LP1-EU":190,"SUN-10K-SG05LP1-EU":210,
+ "SUN-3K-OG03LP1-EU":70,"SUN-3.6K-OG03LP1-EU":90,"SUN-5K-OG03LP1-EU":120,"SUN-6.6K-OG03LP1-EU":140,
+ "SPH 4000TL3 BH":25,"SPH 5000TL3 BH":25,"SPH 6000TL3 BH":25,"SPH 7000TL3 BH":25,"SPH 8000TL3 BH":25,"SPH 10000TL3 BH":25,
+ "SPM 8000TL-HU":165,"SPM 10000TL-HU":200,
+ "ASF4880S180-H":180,"ASF48100S200-H":200,"ASP4880S180-H":180,"ASP48100S200-H":200,"ASP48120S200-Pro":200,
+ "HYP4860S100-H":100,"HESP4840S100-H":100,"HESP4846S100-H":100,"HESP4850S100-H":100,"HESP4855S100-H":100,"HESP4860S100-H":100,"AEP4860S135-H":135,
+ "X1-Lite-8K-LV":190,"X1-Lite-10K-LV":220,"X1-Lite-12K-LV":250,
+ "X1-HYB-3.0-LV":75,"X1-HYB-3.7-LV":75,"X1-HYB-4.0-LV":75,"X1-HYB-5.0-LV":120,"X1-HYB-6.0-LV":120,
+ "IVGM5KLP1G1":120,"IVGM6KLP1G1":135,"IVGM7K6LP1G1":190,"IVGM8KLP1G1":190,"IVEM6048-II":120,"IVEM8048-II":150,"IVEM12048-II":240};
+ const k=m=>A[m]??A[m.replace(/^(HZ|GW)/,'')]??A[m.replace(/G[12]-LE$/,'')];
+ CONFIG.library.forEach(e=>{if(e.cat=="inverter"&&e.specs&&e.specs.batA==null){const v=k(e.model);if(v)e.specs.batA=v}});
+})();
