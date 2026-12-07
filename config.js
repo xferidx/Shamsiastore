@@ -16,7 +16,7 @@ const CONFIG = {
   // Note: this file is public, so anyone could use the token to message YOU. If that happens, revoke it in @BotFather.
   telegram: { token: "9213157732:AAEzgjDhgBaHaOU-E029fC1DOY7tBnwxkks", chatId: "129051601" },
   cities: [["Baghdad","بغداد"],["Basra","البصرة"],["Mosul","الموصل"],["Erbil","أربيل"],["Sulaymaniyah","السليمانية"],["Duhok","دهوك"],["Kirkuk","كركوك"],["Najaf","النجف"],["Karbala","كربلاء"],["Nasiriyah","الناصرية"],["Amarah","العمارة"],["Diwaniyah","الديوانية"],["Hillah","الحلة"],["Kut","الكوت"],["Ramadi","الرمادي"],["Fallujah","الفلوجة"],["Tikrit","تكريت"],["Baqubah","بعقوبة"],["Samawah","السماوة"]],
-  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen"],
+  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen","Sako"],
   limits: {
     cyclesMax: { LFP:15000, NMC:6000, LEAD:3000 },
     kwhTol: 0.05,                   // kWh vs V x Ah / 1000
