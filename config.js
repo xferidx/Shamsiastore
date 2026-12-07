@@ -321,6 +321,8 @@ CONFIG.certTags = [
  { k:"lvd", label:"LVD", tier:"basic", src:"added", ar:"توجيه الجهد المنخفض الأوروبي: متطلبات السلامة الكهربائية للأجهزة ضمن نطاق جهد معيّن.", en:"The EU Low Voltage Directive: electrical safety requirements for equipment within a certain voltage range." },
  { k:"rohs", label:"RoHS", tier:"basic", src:"article", ar:"يخص المواد الضارة بالبيئة.", en:"Concerns materials that are harmful to the environment." },
  { k:"msds", label:"MSDS", tier:"basic", src:"article", ar:"ورقة معلومات وليست شهادة.", en:"An information sheet, not a certificate." },
+ { k:"iraqcoc", label:"Iraq CoC (COSQC)", tier:"basic", src:"added", ar:"شهادة مطابقة عراقية (Certificate of Conformity) ضمن برنامج الجهاز المركزي للتقييس والسيطرة النوعية، تصدرها شركات فحص معتمدة مثل SGS أو Bureau Veritas أو Intertek حتى تدخل البضاعة للعراق. تعتمد على تقارير اختبار IEC ولا تغني عنها.", en:"Iraqi Certificate of Conformity under the COSQC programme, issued by approved inspection firms such as SGS, Bureau Veritas or Intertek so goods can enter Iraq. It relies on IEC test reports and does not replace them." },
+ { k:"saso", label:"SASO / SABER", tier:"basic", src:"added", ar:"شهادة مطابقة سعودية من هيئة المواصفات SASO عبر منصة SABER، وكثير من البضاعة الواصلة للمنطقة تحملها. تعتمد هي أيضاً على اختبارات IEC.", en:"Saudi conformity certificate from SASO via the SABER platform; much of the stock reaching the region carries it. It also relies on IEC tests." },
  { k:"cec", label:"CEC", tier:"basic", src:"added", ar:"اختصار يُستعمل لجهتين مختلفتين: مجلس الطاقة النظيفة الأسترالي (Clean Energy Council) أو لجنة الطاقة في كاليفورنيا (California Energy Commission). كلاهما قائمة موافقة للأداء أو الأهلية وليست اختبار حريق. اسأل التاجر أي واحدة يقصد.", en:"An abbreviation used by two different bodies: the Australian Clean Energy Council or the California Energy Commission. Both are approval/eligibility listings, not a fire test. Ask the dealer which one is meant." }
 ];
 /* Example batteries for the guide table. From manufacturer datasheets: the dealer must verify. cell = cells carry it, pack = the battery pack carries it */
@@ -690,8 +692,8 @@ CONFIG.guide = {
   final:{ h:"نصيحتنا الأخيرة", p:"ابحث دائماً عن هذه الأربع، **واطلب نسخة الشهادة (certificate copy) لموديلك:**", items:[
    ["iec62619","امتحان السلامة الأساسي (core safety test): قصر دائرة وشحن زائد وحرارة."],
    ["iec63056","سلامة بطاريات تخزين الطاقة المنزلية (home energy storage)."],
-   ["ul1973","امتحان سلامة أمريكي للبطاريات الثابتة (stationary batteries)."],
-   ["ul9540a","امتحان انتشار الحريق بين الخلايا (fire propagation)."] ] },
+   ["iraqcoc","شهادة المطابقة العراقية (Certificate of Conformity): تثبت أن الموديل دخل العراق بشكل نظامي ومفحوص."],
+   ["saso","شهادة المطابقة السعودية (SASO / SABER): نراها كثيراً على البضاعة الواصلة للمنطقة. الشهادتان تعتمدان على اختبارات IEC، فاطلب معها تقرير IEC 62619."] ] },
   legendH:"كيف نعرض الشهادات في الموقع", glossH:"مصطلحات أخرى قد تراها في صفحات المنتجات"
  },
  en:{
@@ -756,8 +758,8 @@ CONFIG.guide = {
   final:{ h:"Our final advice", p:"Always look for these four, **and ask for a copy of the certificate for your model:**", items:[
    ["iec62619","The core safety exam (short circuit, overcharge and heat)."],
    ["iec63056","Safety of home energy-storage batteries."],
-   ["ul1973","An American safety exam for stationary batteries."],
-   ["ul9540a","The exam for fire spreading between cells."] ] },
+   ["iraqcoc","The Iraqi Certificate of Conformity: shows the model entered Iraq legally and was inspected."],
+   ["saso","The Saudi conformity certificate (SASO / SABER), common on stock reaching the region. Both rely on IEC tests, so also ask for the IEC 62619 report."] ] },
   legendH:"How certificates are shown on this site", glossH:"Other abbreviations you may see on product pages"
  }
 };
