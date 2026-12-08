@@ -381,6 +381,9 @@ CONFIG.awards = {
    { id:"srnesf", brand:"SRNE", model:"SR-SF16B-Pro", ch:[0,55], dis:[-10,55], cyc:8000, dod:null, crate:null, eol:null, ip:"IP30",
      certs:["IEC 62619","UN38.3","MSDS","EN IEC 61000-6"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"ورقة بيانات SRNE الرسمية لسلسلة SF-Pro (V00). 16.07 كيلوواط ساعة و314 أمبير ساعة، شحن/تفريغ 200 أمبير، إطفاء إيروسول، IP30 للداخل، ضمان 10 سنوات. الورقة تذكر 8000 دورة دون عمق التفريغ أو سرعة الشحن، لذلك لا يدخل ترتيب العمر.", en:"Official SRNE SF-Pro series datasheet (V00). 16.07 kWh, 314 Ah, 200 A charge/discharge, aerosol fire suppression, IP30 for indoors, 10-year warranty. The sheet lists 8000 cycles without the depth of discharge or C-rate, so it is not ranked for life." } },
+   { id:"alplivo", brand:"AlpSolarr", model:"LIVO-16E", ch:[0,60], dis:[-20,60], cyc:6000, dod:90, crate:0.5, eol:80, ip:"IP20",
+     certs:["UN38.3"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
+     note:{ ar:"من كتالوج AlpSolarr الرسمي 2026. 16.08 كيلوواط ساعة و314 أمبير ساعة، شحن/تفريغ حتى 200 أمبير، 6000 دورة عند 90% و0.5C حتى 80% من السعة، IP20 للداخل، ضمان 5 سنوات. لا يذكر معيار سلامة للبطارية مثل IEC 62619 (فقط UN38.3).", en:"From the official AlpSolarr 2026 catalogue. 16.08 kWh, 314 Ah, up to 200 A charge/discharge, 6000 cycles at 90% and 0.5C to 80% EOL, IP20 for indoors, 5-year warranty. No battery safety standard such as IEC 62619 is listed (UN38.3 only)." } },
    { id:"srne", brand:"SRNE", model:"SR-EOS15B", ch:[0,45], dis:[-10,45], cyc:8000, dod:80, crate:0.5, eol:null, ip:"IP65",
      certs:["UN38.3","MSDS","EN 55032","EN 61000-3-2"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"لا يذكر معيار سلامة للبطارية مثل IEC 62619.", en:"No battery safety standard such as IEC 62619 is listed." } }
