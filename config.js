@@ -546,6 +546,14 @@ CONFIG.library.push(
    specs:{chem:"LFP",volt:51.2,ah,kwh,usable,dod:90,contChg:chg,contDis:dis,maxA:dis,peakA:peak,peakSec:1,cycles:cyc,testDoD:80,testC:0.2,ip:"IP20",kg,tmin:-10,tmax:50,comm:["CAN","RS485"],fire:"none",parallel:15}}))
 );
 
+// SRNE SF-Pro series 5~30 kWh (official datasheet V00, includes SF15B-Pro). Cycle test DoD/C-rate not stated on the sheet
+CONFIG.library.push(...[["SR-SF05B-Pro",100,5.12,70,100,120,6000,46],["SR-SF10B-Pro",205,10.49,140,200,240,6000,90],["SR-SF15B-Pro",280,14.33,200,200,250,6000,120],
+  ["SR-SF16B-Pro",314,16.07,200,200,250,8000,122],["SR-SF20B-Pro",392,20.07,250,250,300,9000,148],["SR-SF30B-Pro",588,30.1,300,300,350,10000,208]]
+ .map(([m,ah,kwh,chg,dis,peak,cyc,kg])=>({cat:"battery",brand:"SRNE",model:m,alias:m.replace("SR-","").replace("B-Pro"," Pro"),
+  ds:"https://www.srnesolar.com/userfiles/files/2026/09/11/SRNE_SF-Pro%20series_5~30kWh_Solar%20Storage%20Battery_Datasheet_V00(%E5%8C%85%E6%8B%AC15B).pdf",
+  note:{ar:`${kwh} كيلوواط ساعة 51.2 فولت، ${cyc} دورة (ظروف الاختبار غير مذكورة)، شحن/تفريغ حتى ${chg}/${dis} أمبير، IEC 62619، إطفاء إيروسول، IP30، ضمان 10 سنوات، تركيب جداري أو أرضي`,en:`${kwh} kWh 51.2 V, ${cyc} cycles (test conditions not stated), charge/discharge up to ${chg}/${dis} A, IEC 62619, aerosol fire suppression, IP30, 10-year warranty, wall or floor mounting`},
+  specs:{chem:"LFP",volt:51.2,ah,kwh,contChg:chg,contDis:dis,maxA:Math.max(chg,dis),peakA:peak,peakSec:10,cycles:cyc,ip:"IP30",kg,tmin:-10,tmax:55,comm:["CAN","RS485"],cooling:"natural",fire:"aerosol",parallel:32}})));
+
 // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
 CONFIG.gaId = "G-76H3GGE9BH";
 CONFIG.riyada = { ar:"المصدر: متجر طاقة الريادة (riyadaenergy.iq) نقلاً عن ورقة بيانات الشركة", en:"Source: Riyada Energy (riyadaenergy.iq), citing the manufacturer's datasheet" };
