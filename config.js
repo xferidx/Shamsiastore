@@ -174,6 +174,8 @@ CONFIG.fieldsAll = set => [...CONFIG.head, ...CONFIG.fields[set], ...CONFIG.tail
 /* ===== Datasheet library ("memory"): known models with their official datasheet link and key specs.
    When a company types one of these models in the add-product form, the site offers to fill the specs and the link.
    Add new entries as datasheets arrive. Only put numbers copied from the official datasheet. ===== */
+/* Seasonal theme: Christmas & New Year. Shows automatically between from and to (MM-DD); set on:false to turn it off */
+CONFIG.season = { xmas: { on: true, from: "12-01", to: "01-06" } };
 CONFIG.chisageCat = "https://chisagess.com/wp-content/uploads/2025/04/CHISAGE-ESS-Product-Catalogue-Global-V2.5.3.6_compressed.pdf";
 CONFIG.library = [
   // Chisage Merc-20/25/29.9/30/35/40/50/60G1-HE: three-phase high-voltage hybrid (datasheet from systemenergy.ro)

@@ -91,7 +91,17 @@ header{box-shadow:0 2px 10px rgba(0,0,0,.18)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body{background:radial-gradient(1100px 480px at 90% -8%,#dff1e8,transparent),var(--bg);min-height:100vh}
 header{background:linear-gradient(90deg,#0a5c44,#0e7d5a)}
-.brand{display:flex;align-items:center;gap:8px}.brand img{width:42px;height:42px;border-radius:50%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}footer img.flogo{width:180px;height:auto;border-radius:14px;margin-bottom:6px}.brand small{font-weight:400;opacity:.55;font-size:11px}
+.brand{display:flex;align-items:center;gap:8px}
+html.xmas .brand{position:relative}html.xmas .brand::before{content:"🎅";position:absolute;inset-inline-start:22px;top:-9px;font-size:20px;transform:rotate(-18deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));pointer-events:none}
+html.xmas header{border-bottom:0;padding-bottom:16px}
+html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:10px;background:radial-gradient(circle,#ff4d4d 3px,transparent 4px) 0 0/48px 10px,radial-gradient(circle,#ffd54a 3px,transparent 4px) 12px 0/48px 10px,radial-gradient(circle,#4dd2ff 3px,transparent 4px) 24px 0/48px 10px,radial-gradient(circle,#7dff7a 3px,transparent 4px) 36px 0/48px 10px;animation:xtw 1.6s steps(2) infinite;pointer-events:none}
+@keyframes xtw{50%{filter:brightness(.55)}}
+.xbar{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:4px;padding:4px 8px;border-radius:12px;background:linear-gradient(90deg,#b3121f,#d6303b 50%,#b3121f);color:#fff;font-weight:700;font-size:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.xbar button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:99px;padding:2px 10px;font-size:13px;min-height:0;cursor:pointer}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#snow i{position:absolute;top:-24px;color:#fff;opacity:.75;font-style:normal;text-shadow:0 0 4px rgba(120,160,200,.7);animation:xsn linear infinite}
+@keyframes xsn{to{transform:translate3d(var(--dx,20px),105vh,0) rotate(220deg)}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}html.xmas header::after{animation:none}}.brand img{width:42px;height:42px;border-radius:50%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}footer img.flogo{width:180px;height:auto;border-radius:14px;margin-bottom:6px}.brand small{font-weight:400;opacity:.55;font-size:11px}
 .admh{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:4px 0 14px}
 .admc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;background:#fff;border:1px solid var(--bd);text-decoration:none;color:var(--tx);text-align:center}
 .admc span{font-size:20px}.admc b{font-size:22px;line-height:1.1}.admc small{font-size:12px;opacity:.8}
@@ -429,6 +439,10 @@ small.warn{color:#9a6700;opacity:1}
 :root[data-theme=dark] .toast{background:#1b2a25;color:#fff}
 :root[data-theme=dark] body{background:radial-gradient(1100px 480px at 90% -8%,#1c3f2d,transparent),#1e2925}
 :root[data-theme=dark] header{background:linear-gradient(90deg,#0a5c44,#0e7d5a)}
+:root[data-theme=dark].xmas header::after{background:radial-gradient(circle,#ff4d4d 3px,transparent 4px) 0 0/48px 10px,radial-gradient(circle,#ffd54a 3px,transparent 4px) 12px 0/48px 10px,radial-gradient(circle,#4dd2ff 3px,transparent 4px) 24px 0/48px 10px,radial-gradient(circle,#7dff7a 3px,transparent 4px) 36px 0/48px 10px}
+:root[data-theme=dark] .xbar{background:linear-gradient(90deg,#b3121f,#d6303b 50%,#b3121f);color:#fff}
+:root[data-theme=dark] .xbar button{background:rgba(255,255,255,0.14);color:#fff}
+:root[data-theme=dark] #snow i{color:#fff}
 :root[data-theme=dark] .admc{background:#19221f;border:1px solid #36453e;color:#d6e5e0}
 :root[data-theme=dark] .admc.w{background:#3c3117;border-color:#f2b84b;color:#ebd5ad}
 :root[data-theme=dark] .adms h3{background:#1d372d;color:#adebd8}
@@ -648,7 +662,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=114"></script>
+<script src="config.js?v=115"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -959,7 +973,7 @@ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==
 function showInstall(){document.querySelectorAll('.inst').forEach(b=>b.hidden=standalone()||!(S.ip||isIOS))}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.ip=e;showInstall()});
 addEventListener('appinstalled',()=>{S.ip=null;showInstall()});
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));addEventListener('load',()=>{try{xsnow()}catch(e){}});
 const cnt=r=>r.querySelectorAll('[data-cnt]').forEach(b=>tween(b,+b.dataset.cnt));
 function fabObs(){const f=$('#fab'),c=$('#calc');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(es=>f.classList.toggle('off',es[0].isIntersecting),{threshold:.15}).observe(c)}
 function reveal(){const els=$$('.rv'),first=!S.rd;S.rd=1;
@@ -1139,6 +1153,9 @@ const listP=()=>{const f=S.f,q=(f.q||'').toLowerCase(),l=S.prods.filter(p=>(!f.c
  return `<div class="grid pg">${l.map(card).join('')||`<p>${t('empty')}</p>`}</div>`};
 const vP=()=>bar(['q','city','cat','brand'])+`<div id=res>${listP()}</div>`;
 /* ===== Customer interactions: hearts, star ratings and comments (anonymous, name defaults to زبون) ===== */
+const xmasOn=()=>{const x=C.season&&C.season.xmas;if(!x||!x.on)return false;const d=new Date(),md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return x.from<=x.to?md>=x.from&&md<=x.to:(md>=x.from||md<=x.to)};
+function xsnow(){let el=document.getElementById('snow');const on=xmasOn()&&!lsGet('xnosnow',0);document.documentElement.classList.toggle('xmas',xmasOn());if(!on){if(el)el.remove();return}if(el)return;el=document.createElement('div');el.id='snow';el.setAttribute('aria-hidden','true');
+ el.innerHTML=Array.from({length:22},()=>{const sz=8+Math.random()*12,dur=9+Math.random()*10;return `<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${sz.toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random()*dur).toFixed(1)}s;--dx:${(Math.random()*60-30).toFixed(0)}px">${Math.random()<.5?'❄':'•'}</i>`}).join('');document.body.appendChild(el)}
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 const hearted=id=>lsGet('hearted',[]).includes(id);
 const heartN=id=>Math.max(0,(S.hearts||{})[id]||0);
@@ -1516,7 +1533,7 @@ const V={invawards:vInv,awards:vAwards,guide:vGuide,mine:vMine,home:vHome,profil
 function render(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
  const NAVI={home:['🏠','nb'],products:['🛒','nb'],news:['📰','nb'],directory:['📇','nb'],compare:['⚖️','nb'],mine:['📦','ns'],add:['➕','na'],profile:['👤','ns'],admin:['🛠️','nx'],login:['🔑','nl']};
 const nav=(v,k)=>`<button class="hb ${(NAVI[v]||['','nb'])[1]} ${S.view==v?'act':''}" data-a=view data-v=${v}><i>${(NAVI[v]||[''])[0]}</i>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</button>`;
- $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v114</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>`;
+ $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v115</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>${xmasOn()&&!lsGet('xhide',0)?`<div class=xbar>🎄 ${L2('عيد ميلاد مجيد وسنة جديدة سعيدة','Merry Christmas & Happy New Year')} ⛄🎁<button data-a=xsnow title="${lsGet('xnosnow',0)?L2('تشغيل الثلج','Snow on'):L2('إيقاف الثلج','Snow off')}" aria-label="${lsGet('xnosnow',0)?L2('تشغيل الثلج','Snow on'):L2('إيقاف الثلج','Snow off')}">${lsGet('xnosnow',0)?'❄️':'🚫❄️'}</button><button data-a=xhide aria-label="${L2('إخفاء','Hide')}">✕</button></div>`:''}`;
  const app=$('#app');app.innerHTML=(fbErr?`<p style="padding:10px;background:#fff3cd;border-radius:10px;margin:0 0 10px">⚠ ${S.lang=='ar'?'لم يتم ربط Firebase بعد — عدّل إعدادات firebase في config.js':'Firebase is not connected — fill in the firebase settings in config.js'}<br><small dir=ltr>${esc(fbErr)}</small></p>`:'')+(S.ready||!['home','products','detail'].includes(S.view)?V[S.view]():skel());
  if(S.anim){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');S.anim=0}
  if(S.fill&&S.view=='add'){const fm=$('#pform');fillForm(fm,S.fill);S.fill=null;paint2(fm,validate(curSet(),collect(fm),peers(collect(fm))))}
@@ -1633,6 +1650,8 @@ const A={
   else{const f=S.prods.find(x=>x.id==S.cmp[0]);if(f&&pset(f)!=pset(p))return toast(t('cmpc'));if(S.cmp.length>=3)S.cmp.shift();S.cmp.push(d.id)}render()},
  clear:()=>{S.cmp=[];render()},
  menu:()=>{S.menu=!S.menu;renderMenu()},
+ xhide:()=>{lsSet('xhide',Date.now());render()},
+ xsnow:()=>{lsSet('xnosnow',lsGet('xnosnow',0)?0:1);xsnow();render()},
  co:d=>{S.f={q:d.n};S.menu=false;renderMenu();go('directory')},
  tag:d=>{S.f={cat:d.c,tag:d.t||''};S.menu=false;renderMenu();go('products')},
  edit:d=>{const p=S.prods.find(x=>x.id==d.id);if(!p)return;S.cat=p.cat;S.tags=[...(p.tags||[])];const fill={};
