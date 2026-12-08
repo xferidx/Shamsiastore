@@ -16,7 +16,7 @@ const CONFIG = {
   // Note: this file is public, so anyone could use the token to message YOU. If that happens, revoke it in @BotFather.
   telegram: { token: "9213157732:AAEzgjDhgBaHaOU-E029fC1DOY7tBnwxkks", chatId: "129051601" },
   cities: [["Baghdad","بغداد"],["Basra","البصرة"],["Mosul","الموصل"],["Erbil","أربيل"],["Sulaymaniyah","السليمانية"],["Duhok","دهوك"],["Kirkuk","كركوك"],["Najaf","النجف"],["Karbala","كربلاء"],["Nasiriyah","الناصرية"],["Amarah","العمارة"],["Diwaniyah","الديوانية"],["Hillah","الحلة"],["Kut","الكوت"],["Ramadi","الرمادي"],["Fallujah","الفلوجة"],["Tikrit","تكريت"],["Baqubah","بعقوبة"],["Samawah","السماوة"]],
-  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen","Sako"],
+  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen","Sako","AlpSolarr"],
   limits: {
     cyclesMax: { LFP:15000, NMC:6000, LEAD:3000 },
     kwhTol: 0.05,                   // kWh vs V x Ah / 1000
@@ -556,6 +556,34 @@ CONFIG.library.push(...[["SR-SF05B-Pro",100,5.12,70,100,120,6000,46],["SR-SF10B-
   ds:"https://www.srnesolar.com/userfiles/files/2026/09/11/SRNE_SF-Pro%20series_5~30kWh_Solar%20Storage%20Battery_Datasheet_V00(%E5%8C%85%E6%8B%AC15B).pdf",
   note:{ar:`${kwh} كيلوواط ساعة 51.2 فولت، ${cyc} دورة (ظروف الاختبار غير مذكورة)، شحن/تفريغ حتى ${chg}/${dis} أمبير، IEC 62619، إطفاء إيروسول، IP30، ضمان 10 سنوات، تركيب جداري أو أرضي`,en:`${kwh} kWh 51.2 V, ${cyc} cycles (test conditions not stated), charge/discharge up to ${chg}/${dis} A, IEC 62619, aerosol fire suppression, IP30, 10-year warranty, wall or floor mounting`},
   specs:{chem:"LFP",volt:51.2,ah,kwh,contChg:chg,contDis:dis,maxA:Math.max(chg,dis),peakA:peak,peakSec:10,cycles:cyc,ip:"IP30",kg,tmin:-10,tmax:55,comm:["CAN","RS485"],cooling:"natural",fire:"aerosol",parallel:32}})));
+
+// AlpSolarr (Ligoo) — official product catalogue 2026-08 (Chinese); no per-model datasheet link, src:"catalog"
+CONFIG.library.push(
+ ...[["PULSE S2 8kW",8,120,160,2,"IP21",15.5,2,"10s@120%, 5s@200%"],["PULSE S2 11kW",11,150,220,2,"IP21",15.5,2,"10s@120%, 5s@200%"],
+     ["PULSE S3 4kW",4,80,100,1,"IP66",14.5,5,"10s@150%, 5s@200%"],["PULSE S3 6kW",6,125,135,1,"IP66",14.5,5,"10s@150%, 5s@200%"],
+     ["PULSE S4 Lite 6kW",6,125,125,2,"IP66",15.5,5,"10s@150%, 5s@200%"],["PULSE S4 8kW",8,165,165,2,"IP66",15.5,5,"10s@150%, 5s@200%"],
+     ["PULSE S4 Pro 10kW",10,165,165,2,"IP66",15.5,5,"10s@150%, 5s@200%"],["PULSE S4 Ultra 12kW",12,200,200,2,"IP66",15.5,5,"10s@150%, 5s@200%"],
+     ["PULSE S4 Mini 4kW",4,100,100,1,"IP66",9.8,5,"10s@150%, 5s@200%"],["PULSE S4 Mini Pro 6kW",6,125,125,1,"IP66",9.8,5,"10s@150%, 5s@200%"]
+ ].map(([m,kw,chg,dis,mppt,ip,kg,war,ovl])=>({cat:"inverter",brand:"AlpSolarr",model:m,ds:"",src:"catalog",
+   note:{ar:`هايبرد أحادي الطور ${kw} كيلوواط 48 فولت، شحن/تفريغ حتى ${chg}/${dis} أمبير، ألواح حتى 500 فولت، ${ip}، تحمّل زائد ${ovl}، ضمان ${war} سنوات${ip=="IP66"?'، يعمل حتى 60°م ويخفّض فوق 45°م':''}، حتى 6 على التوازي`,en:`${kw} kW 48 V single-phase hybrid, ${chg}/${dis} A charge/discharge, PV up to 500 V, ${ip}, overload ${ovl}, ${war}-year warranty${ip=="IP66"?', runs to 60 °C (derates above 45 °C)':''}, up to 6 in parallel`},
+   specs:{itype:"hybrid",kw,phase:"1",mppt,pvVmax:500,battV:48,batA:chg,eff:97,comm:["RS485","CAN",...(m.startsWith("PULSE S2")||m.startsWith("PULSE S3")?["RS232"]:[]),"WiFi"],ip,kg}})),
+ ...[["ROSA G2 8kW",8,180],["ROSA G2 10kW",10,200],["ROSA G2 12kW",12,230]].map(([m,kw,a])=>({cat:"inverter",brand:"AlpSolarr",model:m,ds:"",src:"catalog",
+   note:{ar:`هايبرد أحادي الطور ${kw} كيلوواط 48 فولت، شحن/تفريغ حتى ${a} أمبير، 3 MPPT، ضعف القدرة لمدة 10 ثوانٍ، IP66، يعمل حتى 60°م ويخفّض فوق 45°م، ضمان 5 سنوات (10 اختياري)، VDE-AR-N 4105 وG99 وNRS 097`,en:`${kw} kW 48 V single-phase hybrid, ${a} A charge/discharge, 3 MPPT, 2× power for 10 s, IP66, runs to 60 °C (derates above 45 °C), 5-year warranty (10 optional), VDE-AR-N 4105 / G99 / NRS 097`},
+   specs:{itype:"hybrid",kw,phase:"1",mppt:3,pvVmax:500,battV:48,batA:a,eff:97.8,comm:["RS485","CAN","WiFi"],ip:"IP66",kg:39}})),
+ ...[["ROSA T2 5kW",5,97.5],["ROSA T2 6kW",6,97.5],["ROSA T2 8kW",8,97.8],["ROSA T2 10kW",10,98],["ROSA T2 12kW",12,98.4]].map(([m,kw,eff])=>({cat:"inverter",brand:"AlpSolarr",model:m,ds:"",src:"catalog",
+   note:{ar:`هايبرد ثلاثي الطور ${kw} كيلوواط لبطاريات الجهد العالي (135–800 فولت، 33 أمبير)، ألواح حتى 1000 فولت، بدون مراوح، 1.5× لمدة 10 ثوانٍ، IP66، ضمان 5 سنوات (10 اختياري)، حتى 6 على التوازي`,en:`${kw} kW three-phase hybrid for high-voltage batteries (135–800 V, 33 A), PV up to 1000 V, fanless, 1.5× for 10 s, IP66, 5-year warranty (10 optional), up to 6 in parallel`},
+   specs:{itype:"hybrid",kw,phase:"3",mppt:2,pvVmax:1000,battV:400,batA:33,eff,comm:["RS485","CAN","WiFi"],ip:"IP66"}})),
+ {cat:"battery",brand:"AlpSolarr",model:"LIVO-Y",ds:"",src:"catalog",
+   note:{ar:"5.12 كيلوواط ساعة 51.2 فولت جدارية، 6000 دورة عند 90% DoD حتى 70% من السعة، شحن من 0 إلى 50°م وتفريغ من −15 إلى 55°م، IP65 (داخلي/خارجي)، حتى 16 على التوازي، ضمان 5 سنوات (10 اختياري)، UN38.3",en:"5.12 kWh 51.2 V wall-mounted, 6000 cycles at 90% DoD to 70% EOL, charge 0–50 °C / discharge −15–55 °C, IP65 (indoor/outdoor), up to 16 in parallel, 5-year warranty (10 optional), UN38.3"},
+   specs:{chem:"LFP",volt:51.2,ah:100,kwh:5.12,contChg:100,contDis:100,maxA:100,cycles:6000,testDoD:90,ip:"IP65",kg:45,tmin:-15,tmax:55,comm:["CAN","RS485"],cooling:"natural",parallel:16}},
+ {cat:"battery",brand:"AlpSolarr",model:"LIVO-16E",ds:"",src:"catalog",
+   note:{ar:"16.08 كيلوواط ساعة 51.2 فولت أرضية، 6000 دورة عند 90% DoD و0.5C حتى 80% من السعة، شحن من 0 إلى 60°م وتفريغ من −20 إلى 60°م، IP20 (داخلي)، حتى 16 على التوازي، ضمان 5 سنوات، UN38.3",en:"16.08 kWh 51.2 V floor-standing, 6000 cycles at 90% DoD, 0.5C to 80% EOL, charge 0–60 °C / discharge −20–60 °C, IP20 (indoor), up to 16 in parallel, 5-year warranty, UN38.3"},
+   specs:{chem:"LFP",volt:51.2,ah:314,kwh:16.08,contChg:200,contDis:200,maxA:200,cycles:6000,testDoD:90,testC:0.5,ip:"IP20",kg:115,tmin:-20,tmax:60,comm:["CAN","RS485"],cooling:"natural",parallel:16}},
+ ...[["CH510K2M001",10.24,204.8,113.2],["CH515K3M001",15.36,307.2,160.7],["CH520K4M001",20.48,409.6,208.2],["CH525K6M001",25.6,512,255.7],["CH530K7M001",30.72,614.4,303.2]]
+ .map(([m,kwh,volt,kg])=>({cat:"battery",brand:"AlpSolarr",model:m,alias:`COMO-H5 ${kwh}kWh`,ds:"",src:"catalog",
+   note:{ar:`بطارية جهد عالي ${kwh} كيلوواط ساعة (${volt} فولت) لعاكسات ثلاثية الطور مثل ROSA T2، 6000 دورة عند 90% DoD حتى 70% من السعة، سخّان داخلي (شحن حتى −20°م)، وحدة إطفاء داخلية، IP65، IEC 62619، ضمان 5 سنوات (10 اختياري)`,en:`${kwh} kWh high-voltage battery (${volt} V) for three-phase inverters such as ROSA T2, 6000 cycles at 90% DoD to 70% EOL, built-in heater (charges down to −20 °C), built-in fire module, IP65, IEC 62619, 5-year warranty (10 optional)`},
+   specs:{chem:"LFP",volt,ah:50,kwh,contChg:50,contDis:50,maxA:50,cycles:6000,testDoD:90,ip:"IP65",kg,tmin:-20,tmax:55,comm:["CAN","RS485"],cooling:"natural",parallel:12}}))
+);
 
 // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
 CONFIG.gaId = "G-76H3GGE9BH";
