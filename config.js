@@ -609,6 +609,28 @@ CONFIG.library.push(
    specs:{itype:"ongrid",kw,phase:"3",mppt:2,pvVmax:1100,eff,comm:["RS485","WiFi"],ip:"IP65",...(kg?{kg}:{})}}))
 );
 
+// SOFAR low-voltage (48 V) range — official datasheets from sofarsolar.com download center (en-INT)
+CONFIG.library.push(
+ ...[["HYD-3K-LS1-PRO",3,175,75],["HYD-3.6K-LS1-PRO",3.6,175,90],["HYD-4K-LS1-PRO",4,175,100],["HYD-4.6K-LS1-PRO",4.6,175,115],["HYD-5K-LS1-PRO",5,175,125],
+     ["HYD-6K-LS1-PRO",6,190,150],["HYD-7K-LS1-PRO",7,190,175],["HYD-7.6K-LS1-PRO",7.6,190,190],["HYD-8K-LS1-PRO",8,190,190]]
+ .map(([m,kw,chg,dis])=>({cat:"inverter",brand:"Sofar",model:m,ds:"https://www.sofarsolar.com/upload/file/20260825/1787618291422019291.pdf",
+   note:{ar:`هايبرد أحادي الطور ${kw} كيلوواط على بطارية 48 فولت، شحن حتى ${chg} أمبير وتفريغ حتى ${dis} أمبير، 2 MPPT وألواح حتى 500 فولت، ضعف القدرة لمدة 10 ثوانٍ، تحويل 4 ملي ثانية، مخرج حمل ذكي/مولّدة، IP66، يعمل حتى 60°م ويخفّض فوق 50°م`,en:`${kw} kW single-phase hybrid on a 48 V battery, up to ${chg} A charge / ${dis} A discharge, 2 MPPT, PV up to 500 V, 2× power for 10 s, 4 ms switch-over, smart-load/generator port, IP66, runs to 60 °C (derates above 50 °C)`},
+   specs:{itype:"hybrid",kw,phase:"1",mppt:2,pvVmax:500,battV:48,batA:chg,eff:97.6,comm:["RS485","CAN","Bluetooth","WiFi"],ip:"IP66",kg:24}})),
+ ...[["HYD-10K-LS1",10,210],["HYD-12K-LS1",12,250]].map(([m,kw,a])=>({cat:"inverter",brand:"Sofar",model:m,ds:"https://www.sofarsolar.com/upload/file/20260509/1778291276928095324.pdf",
+   note:{ar:`هايبرد أحادي الطور ${kw} كيلوواط على بطارية 48 فولت، شحن/تفريغ حتى ${a} أمبير، 2 MPPT وألواح حتى 550 فولت، ضعف القدرة لمدة 10 ثوانٍ، تحويل 4 ملي ثانية، IP66، يعمل حتى 60°م ويخفّض فوق 45°م`,en:`${kw} kW single-phase hybrid on a 48 V battery, up to ${a} A charge/discharge, 2 MPPT, PV up to 550 V, 2× power for 10 s, 4 ms switch-over, IP66, runs to 60 °C (derates above 45 °C)`},
+   specs:{itype:"hybrid",kw,phase:"1",mppt:2,pvVmax:550,battV:48,batA:a,eff:97.6,comm:["RS485","CAN","WiFi"],ip:"IP66",kg:30}})),
+ ...[["HYD-5K-LT1",5,240,120],["HYD-6K-LT1",6,240,135],["HYD-6.5K-LT1",6.5,240,145],["HYD-8K-LT1",8,240,190],["HYD-9.9K-LT1-A",9.9,240,205],["HYD-10K-LT1",10,240,210],["HYD-12K-LT1",12,240,240],["HYD-15K-LT1",15,350,300],["HYD-20K-LT1",20,350,350]]
+ .map(([m,kw,chg,dis])=>({cat:"inverter",brand:"Sofar",model:m,ds:"https://www.sofarsolar.com/upload/file/20260803/1785747208523002883.pdf",
+   note:{ar:`هايبرد ثلاثي الطور ${kw} كيلوواط على بطارية 48 فولت (جهد منخفض)، شحن حتى ${chg} أمبير وتفريغ حتى ${dis} أمبير، 2 MPPT وألواح حتى 1000 فولت، ضعف القدرة لمدة 10 ثوانٍ، تحويل 4 ملي ثانية، IP66، يعمل حتى 60°م ويخفّض فوق 45°م`,en:`${kw} kW three-phase hybrid on a 48 V (low-voltage) battery, up to ${chg} A charge / ${dis} A discharge, 2 MPPT, PV up to 1000 V, 2× power for 10 s, 4 ms switch-over, IP66, runs to 60 °C (derates above 45 °C)`},
+   specs:{itype:"hybrid",kw,phase:"3",mppt:2,pvVmax:1000,battV:48,batA:chg,eff:97.6,comm:["RS485","CAN","WiFi"],ip:"IP66",kg:52}})),
+ {cat:"battery",brand:"Sofar",model:"SF-5KWH-L1",ds:"https://www.sofarsolar.com/upload/file/20260813/1786608830885005444.pdf",
+   note:{ar:"5.12 كيلوواط ساعة 51.2 فولت (رف/جداري/أرضي)، 6000 دورة أو أكثر عند 90% DoD و0.2C، شحن/تفريغ 50 أمبير (تفريغ أقصى 100)، شحن من 0 إلى 55°م وتفريغ من −20 إلى 60°م، IP20، حتى 16 على التوازي",en:"5.12 kWh 51.2 V (rack/wall/floor), ≥6000 cycles at 90% DoD and 0.2C, 50 A charge/discharge (100 A max discharge), charge 0–55 °C / discharge −20–60 °C, IP20, up to 16 in parallel"},
+   specs:{chem:"LFP",volt:51.2,ah:100,kwh:5.12,dod:90,contChg:50,contDis:50,maxA:100,cycles:6000,testDoD:90,testC:0.2,ip:"IP20",kg:45,tmin:-20,tmax:60,comm:["CAN","RS485"],cooling:"natural",parallel:16}},
+ {cat:"battery",brand:"Sofar",model:"SF-16KWH-L1-PLUS",ds:"https://www.sofarsolar.com/upload/file/20260915/1789438583146054936.pdf",
+   note:{ar:"16 كيلوواط ساعة 51.2 فولت (أرضي على عجلات أو جداري)، 8000 دورة عند 90% DoD و0.2C، شحن/تفريغ 150 أمبير (تفريغ أقصى 200)، شحن من 0 إلى 55°م وتفريغ من −20 إلى 60°م، IP65، حتى 16 على التوازي، ضمان 10 سنوات. يوجد إصدار بشاشة LCD",en:"16 kWh 51.2 V (floor on casters or wall), 8000 cycles at 90% DoD and 0.2C, 150 A charge/discharge (200 A max discharge), charge 0–55 °C / discharge −20–60 °C, IP65, up to 16 in parallel, 10-year warranty. Also available with an LCD"},
+   specs:{chem:"LFP",volt:51.2,ah:314,kwh:16,dod:90,contChg:150,contDis:150,maxA:200,cycles:8000,testDoD:90,testC:0.2,ip:"IP65",kg:115,tmin:-20,tmax:60,comm:["CAN","RS485"],cooling:"natural",parallel:16}}
+);
+
 // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
 CONFIG.gaId = "G-76H3GGE9BH";
 CONFIG.riyada = { ar:"المصدر: متجر طاقة الريادة (riyadaenergy.iq) نقلاً عن ورقة بيانات الشركة", en:"Source: Riyada Energy (riyadaenergy.iq), citing the manufacturer's datasheet" };
