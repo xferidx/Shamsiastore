@@ -16,7 +16,7 @@ const CONFIG = {
   // Note: this file is public, so anyone could use the token to message YOU. If that happens, revoke it in @BotFather.
   telegram: { token: "9213157732:AAEzgjDhgBaHaOU-E029fC1DOY7tBnwxkks", chatId: "129051601" },
   cities: [["Baghdad","بغداد"],["Basra","البصرة"],["Mosul","الموصل"],["Erbil","أربيل"],["Sulaymaniyah","السليمانية"],["Duhok","دهوك"],["Kirkuk","كركوك"],["Najaf","النجف"],["Karbala","كربلاء"],["Nasiriyah","الناصرية"],["Amarah","العمارة"],["Diwaniyah","الديوانية"],["Hillah","الحلة"],["Kut","الكوت"],["Ramadi","الرمادي"],["Fallujah","الفلوجة"],["Tikrit","تكريت"],["Baqubah","بعقوبة"],["Samawah","السماوة"]],
-  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen","Sako","AlpSolarr"],
+  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen","Sako","AlpSolarr","Sofar"],
   limits: {
     cyclesMax: { LFP:15000, NMC:6000, LEAD:3000 },
     kwhTol: 0.05,                   // kWh vs V x Ah / 1000
@@ -586,6 +586,27 @@ CONFIG.library.push(
  .map(([m,kwh,volt,kg])=>({cat:"battery",brand:"AlpSolarr",model:m,alias:`COMO-H5 ${kwh}kWh`,ds:"",src:"catalog",
    note:{ar:`بطارية جهد عالي ${kwh} كيلوواط ساعة (${volt} فولت) لعاكسات ثلاثية الطور مثل ROSA T2، 6000 دورة عند 90% DoD حتى 70% من السعة، سخّان داخلي (شحن حتى −20°م)، وحدة إطفاء داخلية، IP65، IEC 62619، ضمان 5 سنوات (10 اختياري)`,en:`${kwh} kWh high-voltage battery (${volt} V) for three-phase inverters such as ROSA T2, 6000 cycles at 90% DoD to 70% EOL, built-in heater (charges down to −20 °C), built-in fire module, IP65, IEC 62619, 5-year warranty (10 optional)`},
    specs:{chem:"LFP",volt,ah:50,kwh,contChg:50,contDis:50,maxA:50,cycles:6000,testDoD:90,ip:"IP65",kg,tmin:-20,tmax:55,comm:["CAN","RS485"],cooling:"natural",parallel:12}}))
+);
+
+// SOFAR — official catalogue V5.5 (2024-09, AU edition). Residential hybrids + on-grid; C&I (25 kW+) left out
+CONFIG.library.push(
+ ...[["HYD 5KTL-3PH",5,25,98,33],["HYD 6KTL-3PH",6,25,98,33],["HYD 8KTL-3PH",8,25,98,33],["HYD 10KTL-3PH",10,50,98.2,37],["HYD 15KTL-3PH",15,50,98.2,37],["HYD 20KTL-3PH",20,50,98.2,37]]
+ .map(([m,kw,a,eff,kg])=>({cat:"inverter",brand:"Sofar",model:m,ds:"https://www.sofarsolar.com/upload/file/20240909/1725865164760042743.pdf",src:"catalog",
+   note:{ar:`هايبرد ثلاثي الطور ${kw} كيلوواط لبطاريات الجهد العالي (180–800 فولت، ${a} أمبير${a>25?' على مدخلين':''})، ألواح حتى 1000 فولت، 2 MPPT، ذروة 1.5× لمدة 60 ثانية، يتحمّل أحمال غير متوازنة، تحويل أقل من 10 ملي ثانية، IP65، يعمل من −30 إلى 60°م، كفاءة ${eff}%`,en:`${kw} kW three-phase hybrid for high-voltage batteries (180–800 V, ${a} A${a>25?' over two inputs':''}), PV up to 1000 V, 2 MPPT, 1.5× peak for 60 s, unbalanced loads supported, <10 ms switch-over, IP65, −30 to 60 °C, ${eff}% efficiency`},
+   specs:{itype:"hybrid",kw,phase:"3",mppt:2,pvVmax:1000,battV:400,batA:a,eff,comm:["RS485","CAN","WiFi","Bluetooth"],ip:"IP65",kg}})),
+ ...[["ESI 5K-S1",5],["ESI 6K-S1",6]].map(([m,kw])=>({cat:"inverter",brand:"Sofar",model:m,ds:"https://www.sofarsolar.com/upload/file/20240909/1725865164760042743.pdf",src:"catalog",
+   note:{ar:`نظام تخزين متكامل أحادي الطور ${kw} كيلوواط: وحدة عاكس + 1 إلى 6 وحدات بطارية BTS 5K (5.12–30.72 كيلوواط ساعة، 400 فولت، 20 أمبير)، ألواح حتى 550 فولت، 2 MPPT، ذروة 1.5× لمدة 60 ثانية، تحويل 10 ملي ثانية، IP65، IEC 62619 للبطارية`,en:`${kw} kW single-phase all-in-one ESS: inverter module + 1–6 BTS 5K battery modules (5.12–30.72 kWh, 400 V, 20 A), PV up to 550 V, 2 MPPT, 1.5× peak for 60 s, 10 ms switch-over, IP65, battery IEC 62619`},
+   specs:{itype:"hybrid",kw,phase:"1",mppt:2,pvVmax:550,battV:400,batA:20,comm:["RS485","CAN","WiFi"],ip:"IP65",kg:22.5}})),
+ ...[["3KTLM-G3",3,2,98.2,9.2],["3.6KTLM-G3",3.68,2,98.2,9.2],["4KTLM-G3",4,2,98.2,9.2],["4.6KTLM-G3",4.6,2,98.2,9.2],["5KTLM-G3-A",5,2,98.4,10],["6KTLM-G3",6,2,98.4,10],
+     ["7KTLM-G3",7,3,98.1,17.5],["8KTLM-G3",8,3,98.1,17.5],["9KTLM-G3",9,3,98.1,17.5],["10KTLM-G3",10,3,98.1,18.5],["10.5KTLM-G3",10.5,3,98.1,18.5]]
+ .map(([m,kw,mppt,eff,kg])=>({cat:"inverter",brand:"Sofar",model:"SOFAR "+m,alias:m,ds:"https://www.sofarsolar.com/upload/file/20240909/1725865164760042743.pdf",src:"catalog",
+   note:{ar:`أون كريد أحادي الطور ${kw} كيلوواط (بدون بطارية)، ${mppt} MPPT، ألواح حتى 600 فولت، كفاءة ${eff}%، IP65، تبريد طبيعي`,en:`${kw} kW single-phase on-grid (no battery), ${mppt} MPPT, PV up to 600 V, ${eff}% efficiency, IP65, natural cooling`},
+   specs:{itype:"ongrid",kw,phase:"1",mppt,pvVmax:600,eff,comm:["RS485","WiFi"],ip:"IP65",kg}})),
+ ...[["3.3KTLX-G3",3,98.4,17],["4.4KTLX-G3",4,98.4,17],["5KTLX-G3-A",5,98.4,17],["6.6KTLX-G3",6,98.4,17],["8.8KTLX-G3-A",8,98.5,18],["10KTLX-G3-A",10,98.5,18],["11KTLX-G3-A",10,98.5,18],["12KTLX-G3",12,98.5,18],
+     ["15KTLX-G3-A",15,98.6,null],["17KTLX-G3",17,98.6,null],["20KTLX-G3-A",20,98.6,null],["22KTLX-G3",22,98.6,null],["24KTLX-G3-A",24,98.6,null]]
+ .map(([m,kw,eff,kg])=>({cat:"inverter",brand:"Sofar",model:"SOFAR "+m,alias:m,ds:"https://www.sofarsolar.com/upload/file/20240909/1725865164760042743.pdf",src:"catalog",
+   note:{ar:`أون كريد ثلاثي الطور ${kw} كيلوواط (بدون بطارية)، 2 MPPT، ألواح حتى 1100 فولت، كفاءة ${eff}%، IP65`,en:`${kw} kW three-phase on-grid (no battery), 2 MPPT, PV up to 1100 V, ${eff}% efficiency, IP65`},
+   specs:{itype:"ongrid",kw,phase:"3",mppt:2,pvVmax:1100,eff,comm:["RS485","WiFi"],ip:"IP65",...(kg?{kg}:{})}}))
 );
 
 // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
