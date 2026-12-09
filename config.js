@@ -384,6 +384,9 @@ CONFIG.awards = {
    { id:"alplivo", brand:"AlpSolarr", model:"LIVO-16E", ch:[0,60], dis:[-20,60], cyc:6000, dod:90, crate:0.5, eol:80, ip:"IP20",
      certs:["UN38.3"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"من كتالوج AlpSolarr الرسمي 2026. 16.08 كيلوواط ساعة و314 أمبير ساعة، شحن/تفريغ حتى 200 أمبير، 6000 دورة عند 90% و0.5C حتى 80% من السعة، IP20 للداخل، ضمان 5 سنوات. لا يذكر معيار سلامة للبطارية مثل IEC 62619 (فقط UN38.3).", en:"From the official AlpSolarr 2026 catalogue. 16.08 kWh, 314 Ah, up to 200 A charge/discharge, 6000 cycles at 90% and 0.5C to 80% EOL, IP20 for indoors, 5-year warranty. No battery safety standard such as IEC 62619 is listed (UN38.3 only)." } },
+   { id:"sofar16", brand:"Sofar", model:"SF-16KWH-L1-PLUS", ch:[0,55], dis:[-20,60], cyc:8000, dod:90, crate:0.2, eol:null, ip:"IP65",
+     certs:[], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
+     note:{ ar:"ورقة بيانات SOFAR الرسمية (V1.1، أيلول 2026). 16 كيلوواط ساعة، شحن/تفريغ 150 أمبير (تفريغ أقصى 200)، IP65، ضمان 10 سنوات. 8000 دورة عند 90% DoD لكن بتيار 0.2C (أسهل من 0.5C) ونهاية العمر غير مذكورة. الورقة لا تذكر أي شهادة سلامة.", en:"Official SOFAR datasheet (V1.1, Sept 2026). 16 kWh, 150 A charge/discharge (200 A max discharge), IP65, 10-year warranty. 8000 cycles at 90% DoD but at 0.2C (easier than 0.5C) and the end-of-life point is not stated. The sheet lists no safety certificate." } },
    { id:"srne", brand:"SRNE", model:"SR-EOS15B", ch:[0,45], dis:[-10,45], cyc:8000, dod:80, crate:0.5, eol:null, ip:"IP65",
      certs:["UN38.3","MSDS","EN 55032","EN 61000-3-2"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"لا يذكر معيار سلامة للبطارية مثل IEC 62619.", en:"No battery safety standard such as IEC 62619 is listed." } }
