@@ -639,6 +639,13 @@ CONFIG.library.push({cat:"battery",brand:"Better Energy",model:"ELESHELL16K",ali
   note:{ar:"16.08 كيلوواط ساعة 51.2 فولت (314 أمبير ساعة)، أكثر من 8000 دورة عند 80% DoD، شحن/تفريغ مستمر 200 أمبير (10.24 كيلوواط)، تعمل من 0 إلى 50°م، IP54، جداري أو أرضي، حتى 16 على التوازي، ضمان 5/10 سنوات، الشهادات: IEC 62619 وUN38.3 وCE-EMC",en:"16.08 kWh 51.2 V (314 Ah), >8000 cycles at 80% DoD, 200 A continuous charge/discharge (10.24 kW), operates 0–50 °C, IP54, wall or floor, up to 16 in parallel, 5/10-year warranty, certs: IEC 62619, UN38.3, CE-EMC"},
   specs:{chem:"LFP",volt:51.2,ah:314,kwh:16.08,contChg:200,contDis:200,maxA:200,cycles:8000,testDoD:80,ip:"IP54",kg:121,tmin:0,tmax:50,comm:["RS232","RS485","CAN"],parallel:16}});
 
+// Jinko Tiger Neo 66HL4M-BDV 625–650 W — official datasheet JKM625-650N-66HL4M-BDV-Z1-EU (jinkosolar.eu)
+CONFIG.library.push(...[[625,23.14,49.28,16.14],[630,23.32,49.48,16.20],[635,23.51,49.68,16.26],[640,23.69,49.88,16.32],[645,23.88,50.08,16.38],[650,24.06,50.28,16.44]]
+ .map(([w,eff,voc,isc])=>({cat:"panel",brand:"Jinko",model:`JKM${w}N-66HL4M-BDV`,alias:`Tiger Neo ${w}`,ds:"https://jinkosolar.eu/wp-content/uploads/2024/10/JKM625-650N-66HL4M-BDV-Z1-EU.pdf",
+  note:{ar:"Tiger Neo لوح N-type TOPCon ثنائي الوجه (زجاج-زجاج 2+2 ملم) · 132 خلية · معامل حرارة −0.29%/°م · 2382×1134×30 ملم · 1500 فولت · يعمل من −40 إلى 70°م · ضمان المنتج 12 سنة والقدرة 30 سنة (≥87.4%) · الموديلات من 625 إلى 650 واط",
+        en:"Tiger Neo N-type TOPCon bifacial (2+2 mm glass-glass) · 132 cells · −0.29 %/°C · 2382×1134×30 mm · 1500 V · −40 to 70 °C · 12-year product, 30-year power warranty (≥87.4%) · 625–650 W models"},
+  specs:{watt:w,cell:"topcon",voc,isc,eff,ip:"IP68",kg:32.4}})));
+
 // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
 CONFIG.gaId = "G-76H3GGE9BH";
 CONFIG.riyada = { ar:"المصدر: متجر طاقة الريادة (riyadaenergy.iq) نقلاً عن ورقة بيانات الشركة", en:"Source: Riyada Energy (riyadaenergy.iq), citing the manufacturer's datasheet" };
