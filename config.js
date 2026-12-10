@@ -16,7 +16,7 @@ const CONFIG = {
   // Note: this file is public, so anyone could use the token to message YOU. If that happens, revoke it in @BotFather.
   telegram: { token: "9213157732:AAEzgjDhgBaHaOU-E029fC1DOY7tBnwxkks", chatId: "129051601" },
   cities: [["Baghdad","بغداد"],["Basra","البصرة"],["Mosul","الموصل"],["Erbil","أربيل"],["Sulaymaniyah","السليمانية"],["Duhok","دهوك"],["Kirkuk","كركوك"],["Najaf","النجف"],["Karbala","كربلاء"],["Nasiriyah","الناصرية"],["Amarah","العمارة"],["Diwaniyah","الديوانية"],["Hillah","الحلة"],["Kut","الكوت"],["Ramadi","الرمادي"],["Fallujah","الفلوجة"],["Tikrit","تكريت"],["Baqubah","بعقوبة"],["Samawah","السماوة"]],
-  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen","Sako","AlpSolarr","Sofar"],
+  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen","Sako","AlpSolarr","Sofar","Better Energy"],
   limits: {
     cyclesMax: { LFP:15000, NMC:6000, LEAD:3000 },
     kwhTol: 0.05,                   // kWh vs V x Ah / 1000
@@ -633,6 +633,11 @@ CONFIG.library.push(
    note:{ar:"16 كيلوواط ساعة 51.2 فولت (أرضي على عجلات أو جداري)، 8000 دورة عند 90% DoD و0.2C، شحن/تفريغ 150 أمبير (تفريغ أقصى 200)، شحن من 0 إلى 55°م وتفريغ من −20 إلى 60°م، IP65، حتى 16 على التوازي، ضمان 10 سنوات. يوجد إصدار بشاشة LCD",en:"16 kWh 51.2 V (floor on casters or wall), 8000 cycles at 90% DoD and 0.2C, 150 A charge/discharge (200 A max discharge), charge 0–55 °C / discharge −20–60 °C, IP65, up to 16 in parallel, 10-year warranty. Also available with an LCD"},
    specs:{chem:"LFP",volt:51.2,ah:314,kwh:16,dod:90,contChg:150,contDis:150,maxA:200,cycles:8000,testDoD:90,testC:0.2,ip:"IP65",kg:115,tmin:-20,tmax:60,comm:["CAN","RS485"],cooling:"natural",parallel:16}}
 );
+
+// Better Energy ELESHELL16K — official datasheet (bettenergy.com)
+CONFIG.library.push({cat:"battery",brand:"Better Energy",model:"ELESHELL16K",alias:"ELESHELL-16K",ds:"https://www.bettenergy.com/wp-content/uploads/2024/10/ELESHELL-16K.pdf",
+  note:{ar:"16.08 كيلوواط ساعة 51.2 فولت (314 أمبير ساعة)، أكثر من 8000 دورة عند 80% DoD، شحن/تفريغ مستمر 200 أمبير (10.24 كيلوواط)، تعمل من 0 إلى 50°م، IP54، جداري أو أرضي، حتى 16 على التوازي، ضمان 5/10 سنوات، الشهادات: IEC 62619 وUN38.3 وCE-EMC",en:"16.08 kWh 51.2 V (314 Ah), >8000 cycles at 80% DoD, 200 A continuous charge/discharge (10.24 kW), operates 0–50 °C, IP54, wall or floor, up to 16 in parallel, 5/10-year warranty, certs: IEC 62619, UN38.3, CE-EMC"},
+  specs:{chem:"LFP",volt:51.2,ah:314,kwh:16.08,contChg:200,contDis:200,maxA:200,cycles:8000,testDoD:80,ip:"IP54",kg:121,tmin:0,tmax:50,comm:["RS232","RS485","CAN"],parallel:16}});
 
 // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
 CONFIG.gaId = "G-76H3GGE9BH";
