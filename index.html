@@ -662,13 +662,13 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=125"></script>
+<script src="config.js?v=126"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
 let S={lang:localStorage.lang||'ar',view:'home',me:null,si:0,tags:[],gal:{},certImgs:{},calc:{},ready:false,prof:null,prods:[],users:[],cmp:[],f:{},pid:null,cat:'battery',role:'dealer'},unsub=[];
 const U={qVer:['مواصفات مؤكدة','Specs verified'],qUnv:['مواصفات غير مؤكدة','Specs not verified'],qlOpen:['فتح الصفحة الكاملة','Open full page'],
-duelT:['معركة البطاريات (Battery duel)','Battery duel'],duelH:['الحرارة','Heat'],duelL:['العمر','Life'],duelC:['الشهادات','Certs'],duelK:['السعة','Capacity'],duelP:['سعر kWh','Price/kWh'],duelTie:['تعادل','Tie'],claimedL:['غير مؤكدة','unverified'],duelShare:['شارك النتيجة','Share result'],
+duelT:['معركة البطاريات (Battery duel)','Battery duel'],duelH:['الحرارة','Heat'],duelL:['العمر (حتى 70%)','Life (to 70%)'],duelPw:['القدرة المستمرة','Continuous power'],duelCe:['الخلايا','Cells'],duelC:['الشهادات','Certs'],duelK:['السعة','Capacity'],duelP:['سعر kWh','Price/kWh'],duelTie:['تعادل','Tie'],claimedL:['غير مؤكدة','unverified'],duelShare:['شارك النتيجة','Share result'],
 duelNote:['الأرقام من مواصفات التاجر، وتحقق دائماً من ورقة البيانات (datasheet).','Numbers come from dealer-entered specs; always check the datasheet.'],duel3:['المعركة بين أول بطاريتين مختارتين','The duel uses the first two selected'],
 mtT:['عدّاد بيتك (House power meter)','House power meter'],mtS:['أضف أجهزة بيتك واحداً واحداً: اختر الحجم والنوع (انفرتر أو عادي) وساعات التشغيل، وشاهد المنظومة المناسبة تتكوّن مباشرة.','Add your home appliances one by one: choose size, type (inverter or normal) and hours, and watch the matching system build up.'],
 news:['الأخبار','News'],nT:['أخبار الطاقة الشمسية (solar news)','Solar news'],nS:['آخر المستجدات العالمية والإقليمية، ملخّصة ومترجمة لك','Latest global and regional updates, summarised for you'],nAll:['الكل','All'],nSrc:['المصدر','Source'],nShare:['شارك','Share'],nEmpty:['لا توجد أخبار منشورة بعد، ترقّبوا أول نشرة قريباً','No news yet — the first digest is coming soon'],nNote:['الأخبار ملخّصة ومترجمة من مصادر عالمية. اضغط على المصدر لقراءة الخبر الأصلي. (Translated summaries; tap the source for the original.)','Summaries translated from international sources; tap the source for the original article.'],nImp:['الصق نشرة الأسبوع هنا (JSON)','Paste this week\'s digest (JSON)'],nImpB:['استيراد كمسودات (import as drafts)','Import as drafts'],nPubAll:['نشر كل المسودات (publish all drafts)','Publish all drafts'],nMore:['كل الأخبار','All news'],
@@ -1028,12 +1028,13 @@ document.addEventListener('click',e=>{if(S.lp){S.lp=0;e.preventDefault();e.stopP
 addEventListener('keydown',e=>{if(e.key=='Escape')qlClose()});
 
 const suspect=p=>{if(p.noCmp)return true;try{const v={...p,tags:p.tags||[]};delete v.certs;const r=validate(pset(p),v,[]);return Object.entries(r.e).some(([k,x])=>!x.req&&k!='tags'&&k!='certs')}catch(e){return false}};
-const duelVals=p=>{if(suspect(p))return{heat:NaN,life:NaN,cert:NaN,claimed:0,kwh:NaN,ppk:NaN};const W=(C.awards&&C.awards.weights)||{},L=normCerts(p),cyc=+p.cycles>0?+p.cycles*((+p.testDoD||+p.dod||100)/100):NaN,ek=+p.usable||+p.kwh;
- return{heat:p.tmax===''||p.tmax==null||isNaN(+p.tmax)?NaN:+p.tmax,life:cyc,
+const duelVals=p=>{if(suspect(p))return{heat:NaN,life:NaN,pow:NaN,cell:NaN,cellT:'',cert:NaN,claimed:0,kwh:NaN,ppk:NaN};const W=(C.awards&&C.awards.weights)||{},L=normCerts(p),cyc=+p.cycles>0?+p.cycles*((+p.testDoD||+p.dod||100)/100)*30/(100-(+p.testEOL>0&&+p.testEOL<100?+p.testEOL:70)):NaN,ek=+p.usable||+p.kwh,
+  cA=+p.contDis||+p.maxA,cm=p.cellMaker||'',cell=!cm&&!p.cellModel?NaN:(cm&&cm!='gradeA'?2:1)+(p.cellModel?1:0)+(cm&&nrm(cm)==nrm(p.brand)?1:0);
+ return{heat:p.tmax===''||p.tmax==null||isNaN(+p.tmax)?NaN:+p.tmax,life:cyc,pow:cA>0?cA*(+p.volt||51.2)/1000:NaN,cell,cellT:[cm=='gradeA'?'Grade A':cm=='other'?'':cm,p.cellModel||''].filter(Boolean).join(' '),
   cert:L.reduce((s,c)=>s+(effOf(p,c)=='cert'?(W[ctag(c.k).label]||0):0),0),claimed:L.reduce((s,c)=>s+(effOf(p,c)!='cert'?(W[ctag(c.k).label]||0):0),0),
   kwh:+p.kwh||NaN,ppk:ek>0&&+p.price>0?+p.price/ek:NaN}};
 const duel=L=>{const A=L[0],B=L[1],a=duelVals(A),b=duelVals(B),ar=S.lang=='ar';
- const R=[['heat','🌡','duelH',1,v=>v+'°C'],['life','🔁','duelL',1,v=>fmt(Math.round(v))],['cert','📜','duelC',1,(v,d)=>v+(d.claimed?` <small>(+${d.claimed} ${t('claimedL')})</small>`:'')],['kwh','🔋','duelK',1,v=>v+' kWh'],['ppk','💰','duelP',0,v=>fmt(Math.round(v))]];
+ const R=[['heat','🌡','duelH',1,v=>v+'°C'],['life','🔁','duelL',1,v=>fmt(Math.round(v))],['pow','⚡','duelPw',1,v=>v.toFixed(1)+' kW'],['cell','🔬','duelCe',1,(v,d)=>esc(d.cellT||'?')],['cert','📜','duelC',1,(v,d)=>v+(d.claimed?` <small>(+${d.claimed} ${t('claimedL')})</small>`:'')],['kwh','🔋','duelK',1,v=>v+' kWh'],['ppk','💰','duelP',0,v=>fmt(Math.round(v))]];
  let wa_=0,wb_=0,n=0,share=[];
  const rows=R.map(([k,ico,lb,hi,f])=>{const x=a[k],y=b[k],ok=isFinite(x)&&isFinite(y);let w='';
   if(ok&&x!=y){w=(hi?x>y:x<y)?'a':'b';w=='a'?wa_++:wb_++}if(ok)n++;
@@ -1264,9 +1265,16 @@ const admTools=()=>{const co=S.users.filter(u=>u.approved).sort((a,b)=>(a.name||
  <div class=row2><div class=fld><label>${L2('الشركة','Company')} *</label><select id=piOwner><option value="">—</option>${co.map(u=>`<option value=${u.id}>${u.managed?'🧑‍💼 ':''}${esc(u.name||'')} · ${cityLbl(u)}</option>`).join('')}</select></div><div class=fld><label>${t('cat2')}</label><select id=piCat>${C.taxonomy.map(x=>`<option value=${x.k}>${x.icon} ${esc(x[S.lang])}</option>`).join('')}</select></div></div>
  <div class=fld><textarea id=piText rows=7 dir=auto placeholder="Deye SE-G5.1 - 1,400,000"></textarea></div><button data-a=piParse>👁 ${L2('معاينة','Preview')}</button><div id=piPrev></div></div></details>`};
 /* award tie-in: winners/runners-up computed exactly like the awards page */
+/* battery award scores shared by the awards page, badges and the duel */
+const awLife=r=>r.cyc*r.dod/100*30/(100-(r.eol||70));
+const awCell=r=>!r.cell?0:(r.cell.mk?2:r.cell.grade?1:0)+(r.cell.mod?1:0)+(r.cell.own?1:0);
+const awPow=r=>r.pw&&r.pw[0]?Math.round(r.pw[0]*51.2/100)/10:0;
+const cellTxt=r=>r.cell?`${r.cell.mk||'Grade A'}${r.cell.mod?' '+r.cell.mod:''}${r.cell.own?' · '+L2('تصنع خلاياها','makes its own cells'):''}`:L2('غير مذكور','not stated');
+const AWCATS=[{k:'heat',el:r=>r.sHeat=='sheet'&&r.ch&&r.dis,sc:r=>r.ch[1]+r.dis[1]},{k:'life',el:r=>r.sLife=='sheet'&&r.cyc&&r.dod,sc:awLife,tb:r=>r.crate||0},
+ {k:'cell',el:r=>r.sCell=='sheet'&&awCell(r)>0,sc:awCell,tb:()=>0},{k:'pow',el:r=>r.sPow=='sheet'&&awPow(r)>0,sc:awPow,tb:r=>r.pw[1]||0}];
 let AWH=null;
 function awardHits(){if(AWH)return AWH;const AW=C.awards;if(!AW)return AWH=[];const W=AW.weights,R=AW.rows,ipn=r=>+String(r.ip||'').replace(/\D/g,'')||0,cs=r=>(r.certs||[]).reduce((s,c)=>s+(W[c]||0),0);
- const cats=[{k:'heat',el:r=>r.sHeat=='sheet'&&r.ch&&r.dis,sc:r=>r.ch[1]+r.dis[1],tb:ipn},{k:'life',el:r=>r.sLife=='sheet'&&r.cyc&&r.dod,sc:r=>r.cyc*r.dod/100,tb:r=>r.crate||0},{k:'cert',el:r=>r.sCert=='sheet',sc:cs,tb:()=>0}],H=[];
+ const cats=AWCATS.map(c=>c.k=='heat'?{...c,tb:ipn}:c),H=[];
  cats.forEach(c=>{const el=R.filter(c.el).sort((a,b)=>c.sc(b)-c.sc(a)||c.tb(b)-c.tb(a)),g=[];el.forEach(r=>{const l=g[g.length-1];if(l&&c.sc(l[0])==c.sc(r)&&c.tb(l[0])==c.tb(r))l.push(r);else g.push([r])});
   (g[0]||[]).forEach(r=>H.push({k:c.k,pl:1,r}));(g[1]||[]).forEach(r=>H.push({k:c.k,pl:2,r}))});return AWH=H}
 const prodAwards=p=>pset(p)!='battery'?[]:awardHits().filter(h=>sameish(h.r.brand,p.brand)&&String(h.r.model).split(/[\/(]/).some(m=>sameish(m,p.model)));
@@ -1495,10 +1503,12 @@ const vAwards=()=>{const AW=C.awards,T=AW.text[S.lang],ar=S.lang=='ar',W=AW.weig
  const cats=[
   {k:'heat',ico:'🔥',src:r=>r.sHeat,el:r=>r.sHeat=='sheet'&&r.ch&&r.dis,sc:r=>r.ch[1]+r.dis[1],tb:ipn,max:130,
    big:r=>`${r.ch[1]} / ${r.dis[1]}`,det:r=>`${lt(r.ch[0],r.ch[1])} / ${lt(r.dis[0],r.dis[1])} °C · ${esc(r.ip)}`,val:r=>`${r.ch[1]} / ${r.dis[1]}`},
-  {k:'life',ico:'🔋',src:r=>r.sLife,el:r=>r.sLife=='sheet'&&r.cyc&&r.dod,sc:r=>r.cyc*r.dod/100,tb:r=>r.crate||0,max:12000,cnt:1,
-   big:r=>Math.round(r.cyc*r.dod/100),det:r=>`<span dir=ltr>${r.cyc}${r.cycGt?'+':''} × ${r.dod}%${r.crate?' · '+r.crate+'C':''}</span>`,val:r=>Math.round(r.cyc*r.dod/100)},
-  {k:'cert',ico:'📜',src:r=>r.sCert,el:r=>r.sCert=='sheet',sc:cs,tb:()=>0,max:8,cnt:1,
-   big:cs,det:r=>(r.certs||[]).filter(c=>W[c]).map(c=>`<em class="cc k">${esc(c)}</em>`).join(''),val:cs}];
+  {k:'life',ico:'🔋',src:r=>r.sLife,el:AWCATS[1].el,sc:awLife,tb:r=>r.crate||0,max:12000,cnt:1,
+   big:r=>Math.round(awLife(r)),det:r=>`<span dir=ltr>${r.cyc}${r.cycGt?'+':''} × ${r.dod}% · EOL ${r.eol?r.eol+'%':'70%?'}${r.crate?' · '+r.crate+'C':''}</span>`,val:r=>Math.round(awLife(r))},
+  {k:'cell',ico:'🔬',src:r=>r.cell?r.sCell:'none',el:AWCATS[2].el,sc:awCell,tb:()=>0,max:4,cnt:1,
+   big:awCell,det:r=>`<span>${esc(cellTxt(r))}</span>`,val:awCell},
+  {k:'pow',ico:'⚡',src:r=>r.pw?r.sPow:'none',el:AWCATS[3].el,sc:awPow,tb:r=>r.pw[1]||0,max:12,
+   big:r=>awPow(r).toFixed(1),det:r=>`<span dir=ltr>${r.pw[0]} A × 51.2 V${r.pw[1]?' · rated '+r.pw[1]+' A':''}</span>`,val:r=>`${awPow(r).toFixed(1)} <small>(${r.pw[1]||'?'} A)</small>`}];
  const rank=c=>{const el=R.filter(c.el).sort((a,b)=>c.sc(b)-c.sc(a)||c.tb(b)-c.tb(a)),g=[];
   el.forEach(r=>{const l=g[g.length-1];if(l&&c.sc(l[0])==c.sc(r)&&c.tb(l[0])==c.tb(r))l[l.length]=r;else g.push([r])});
   return{el,g,no:R.filter(r=>!c.el(r)),gi:r=>g.findIndex(x=>x.includes(r))}};
@@ -1519,7 +1529,8 @@ const vAwards=()=>{const AW=C.awards,T=AW.text[S.lang],ar=S.lang=='ar',W=AW.weig
  const certs=r=>(r.certs||[]).map(c=>`<em class="cc ${W[c]?'k':''}">${esc(c)}</em>`).join('')||'—';
  const tbl=R.map(r=>`<tr><td><b>${esc(r.brand)}</b><br><small>${esc(r.model)}</small></td>
   <td dir=ltr>${r.ch&&r.dis?`${r.ch[0]}…${r.ch[1]} / ${r.dis[0]}…${r.dis[1]}`:r.op?`${r.op[0]}…${r.op[1]} <small>(${T.single})</small>`:'—'} ${sc(r.sHeat)}</td>
-  <td dir=ltr>${r.cyc?`${r.cyc}${r.cycGt?'+':''}`:'—'}${r.dod?` / ${r.dod}%`:''}${r.crate?` / ${r.crate}C`:''} ${sc(r.sLife)}</td>
+  <td dir=ltr>${r.cyc?`${r.cyc}${r.cycGt?'+':''}`:'—'}${r.dod?` / ${r.dod}%`:''}${r.crate?` / ${r.crate}C`:''}${r.cyc?` / EOL ${r.eol?r.eol+'%':'?'}`:''} ${sc(r.sLife)}</td>
+  <td dir=ltr><b>${r.cyc&&r.dod?Math.round(awLife(r)):'—'}</b></td><td>${esc(cellTxt(r))} ${r.cell?sc(r.sCell):''}</td><td dir=ltr>${r.pw?`${r.pw[0]} A · ${awPow(r).toFixed(1)} kW`:'—'}</td>
   <td dir=ltr>${esc(r.ip||'—')}</td><td>${certs(r)} ${sc(r.sCert)}</td><td class=nt>${esc(r.note[S.lang])}</td></tr>`).join('');
  const spk=[[8,14,0],[88,20,.6],[20,70,1.2],[76,64,1.8],[50,8,.9],[94,78,.3]].map(a=>`<span class=spk style="left:${a[0]}%;top:${a[1]}%;animation-delay:${a[2]}s">✦</span>`).join('');
  return `<section class=awh>${spk}<div class=trophy>🏆</div><h1>${T.title}</h1><p>${T.sub}</p><small>${T.asOf}</small></section>
@@ -1537,7 +1548,7 @@ const V={invawards:vInv,awards:vAwards,guide:vGuide,mine:vMine,home:vHome,profil
 function render(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
  const NAVI={home:['🏠','nb'],products:['🛒','nb'],news:['📰','nb'],directory:['📇','nb'],compare:['⚖️','nb'],mine:['📦','ns'],add:['➕','na'],profile:['👤','ns'],admin:['🛠️','nx'],login:['🔑','nl']};
 const nav=(v,k)=>`<button class="hb ${(NAVI[v]||['','nb'])[1]} ${S.view==v?'act':''}" data-a=view data-v=${v}><i>${(NAVI[v]||[''])[0]}</i>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</button>`;
- $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v125</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>${xmasOn()&&!lsGet('xhide',0)?`<div class=xbar>🎄 ${L2('عيد ميلاد مجيد وسنة جديدة سعيدة','Merry Christmas & Happy New Year')} ⛄🎁<button data-a=xsnow title="${lsGet('xnosnow',0)?L2('تشغيل الثلج','Snow on'):L2('إيقاف الثلج','Snow off')}" aria-label="${lsGet('xnosnow',0)?L2('تشغيل الثلج','Snow on'):L2('إيقاف الثلج','Snow off')}">${lsGet('xnosnow',0)?'❄️':'🚫❄️'}</button><button data-a=xhide aria-label="${L2('إخفاء','Hide')}">✕</button></div>`:''}`;
+ $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v126</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>${xmasOn()&&!lsGet('xhide',0)?`<div class=xbar>🎄 ${L2('عيد ميلاد مجيد وسنة جديدة سعيدة','Merry Christmas & Happy New Year')} ⛄🎁<button data-a=xsnow title="${lsGet('xnosnow',0)?L2('تشغيل الثلج','Snow on'):L2('إيقاف الثلج','Snow off')}" aria-label="${lsGet('xnosnow',0)?L2('تشغيل الثلج','Snow on'):L2('إيقاف الثلج','Snow off')}">${lsGet('xnosnow',0)?'❄️':'🚫❄️'}</button><button data-a=xhide aria-label="${L2('إخفاء','Hide')}">✕</button></div>`:''}`;
  const app=$('#app');app.innerHTML=(fbErr?`<p style="padding:10px;background:#fff3cd;border-radius:10px;margin:0 0 10px">⚠ ${S.lang=='ar'?'لم يتم ربط Firebase بعد — عدّل إعدادات firebase في config.js':'Firebase is not connected — fill in the firebase settings in config.js'}<br><small dir=ltr>${esc(fbErr)}</small></p>`:'')+(S.ready||!['home','products','detail'].includes(S.view)?V[S.view]():skel());
  if(S.anim){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');S.anim=0}
  if(S.fill&&S.view=='add'){const fm=$('#pform');fillForm(fm,S.fill);S.fill=null;paint2(fm,validate(curSet(),collect(fm),peers(collect(fm))))}
