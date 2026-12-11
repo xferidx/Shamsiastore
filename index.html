@@ -59,6 +59,7 @@ header{box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .cpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.cpk{display:inline-flex!important;align-items:center;gap:4px;margin:0!important;padding:5px 9px;border:1px solid var(--bd);border-radius:99px;font-size:13px}.cpk:has(input:checked){border-color:var(--g);background:#e9f6f0;font-weight:700}.cpiq{flex-basis:100%;justify-content:center}
 .qsrc{background:#e9f6f0;border-radius:12px;padding:8px 10px;margin:4px 0 8px}.qsrc button{display:block;width:100%;text-align:start;margin-top:6px}.qsrc button.on{border-color:var(--g);background:#d7f5e4;font-weight:700}.qsrc small{opacity:.7}
 .tag.awd{background:#fff3cd;color:#7a5200;font-weight:700;cursor:pointer}.admt{margin:0 0 10px}.admt summary{cursor:pointer;font-weight:700;padding:8px 4px}.admt textarea{width:100%;box-sizing:border-box}
+.qtyw{margin:4px 0 6px}.qtyw label{display:block;font-size:13px;margin-bottom:3px}.qty{display:flex;align-items:stretch;gap:6px;max-width:220px}.qty button{flex:0 0 44px;height:44px;font-size:22px;font-weight:700;border-radius:10px;padding:0;line-height:1}.qty input{flex:1;min-width:0;text-align:center;font-size:18px;font-weight:700;height:44px;margin:0}.qty input::-webkit-inner-spin-button{display:none}
 .pit th,.pit td{font-size:12.5px}.pit tr.bad td{color:#b3261e}.mvb{margin-top:6px}.mvb .row2{align-items:center}
 .cst{margin:16px 0 6px;font-size:16px}.calc .row2{align-items:end}.calc .fld>label{line-height:1.35;margin-bottom:4px}.calc .fld select,.calc .fld input{height:44px}.calc .cst:first-child{margin-top:4px}
 .seg{display:flex;gap:6px;margin:6px 0 4px}.seg label{flex:1}.seg input{position:absolute;opacity:0}.seg span{display:block;text-align:center;padding:10px 6px;border-radius:12px;border:1.5px solid var(--bd);background:#fff;font-weight:700;cursor:pointer}.seg input:checked+span{border-color:var(--g);background:var(--g);color:#fff}.seg input:focus-visible+span{outline:3px solid #f5a623}
@@ -676,7 +677,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=128"></script>
+<script src="config.js?v=129"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -737,7 +738,7 @@ const catOf=k=>C.taxonomy.find(c=>c.k==k)||{ar:k,en:k,icon:'📦',groups:[]};
 const catName=k=>catOf(k)[S.lang]||k,tagName=k=>{const i=C.itemOf(k);return i?i[S.lang=='ar'?1:2]:k},tagShort=k=>tagName(k).replace(/\s*[(（].*$/,'');
 const tagCnt=k=>S.prods.filter(p=>(p.tags||[]).includes(k)).length;
 const loose=f=>{const d={};[...f.elements].forEach(el=>{if(!el.name||el.name=='tags'||['file','radio','button','submit'].includes(el.type))return;if(el.type=='checkbox'){d[el.name]=d[el.name]||[];if(el.checked)d[el.name].push(el.value)}else d[el.name]=el.value});if(f.querySelector('[name=certsel]'))d.__certs=readCerts(f);return d};
-const fillForm=(f,d)=>{if(!f)return;if(d.__certs)applyCerts(f,d.__certs);for(const k in d)f.querySelectorAll(`[name="${k}"]`).forEach(el=>{if(el.type=='checkbox')el.checked=d[k].includes(el.value);else if(el.type!='file')el.value=d[k]})};
+const fillForm=(f,d)=>{if(!f)return;if(d.__certs)applyCerts(f,d.__certs);for(const k in d)f.querySelectorAll(`[name="${k}"]`).forEach(el=>{if(el.type=='checkbox')el.checked=[].concat(d[k]??[]).includes(el.value);else if(el.type!='file')el.value=d[k]})};
 function renderMenu(){const m=$('#mm');if(!m)return;m.className='mm'+(S.menu?' open':'');
  m.innerHTML=`<div class=mmb data-a=menu></div><nav class=mmp><div class=mmh><b>${t('browse')}</b><button data-a=menu>✕</button></div><button data-a=view data-v=guide>📘 <span>${t('guide')}</span></button>${C.taxonomy.map(c=>`<details><summary><span>${c.icon}</span> ${esc(c[S.lang])} <i class=tag>${S.prods.filter(p=>p.cat==c.k).length}</i></summary><button data-a=tag data-c=${c.k}>${t('allIn')} ${esc(c[S.lang])}</button>${c.groups.map(g=>`<div class=gh>${esc(g[S.lang])}</div>${g.items.map(i=>`<button data-a=tag data-c=${c.k} data-t="${i[0]}"><span>${esc(i[S.lang=='ar'?1:2])}</span><i class=tag>${tagCnt(i[0])}</i></button>`).join('')}`).join('')}</details>`).join('')}</nav>`}
 const LOGO='logo.webp';
@@ -1043,8 +1044,8 @@ addEventListener('keydown',e=>{if(e.key=='Escape')qlClose()});
 
 const suspect=p=>{if(p.noCmp)return true;try{const v={...p,tags:p.tags||[]};delete v.certs;const r=validate(pset(p),v,[]);return Object.entries(r.e).some(([k,x])=>!x.req&&k!='tags'&&k!='certs')}catch(e){return false}};
 const duelVals=p=>{if(suspect(p))return{heat:NaN,life:NaN,pow:NaN,cell:NaN,cellT:'',cert:NaN,claimed:0,kwh:NaN,ppk:NaN};const W=(C.awards&&C.awards.weights)||{},L=normCerts(p),cyc=+p.cycles>0?+p.cycles*((+p.testDoD||+p.dod||100)/100)*30/(100-(+p.testEOL>0&&+p.testEOL<100?+p.testEOL:70)):NaN,ek=+p.usable||+p.kwh,
-  cA=+p.contDis||+p.maxA,cm=p.cellMaker||'',cell=!cm&&!p.cellModel?NaN:(cm&&cm!='gradeA'?2:1)+(p.cellModel?1:0)+(cm&&nrm(cm)==nrm(p.brand)?1:0);
- return{heat:p.tmax===''||p.tmax==null||isNaN(+p.tmax)?NaN:+p.tmax,life:cyc,pow:cA>0?cA*(+p.volt||51.2)/1000:NaN,cell,cellT:[cm=='gradeA'?'Grade A':cm=='other'?'':cm,p.cellModel||''].filter(Boolean).join(' '),
+  cA=+p.contDis||+p.maxA,cms=[].concat(p.cellMaker||[]).filter(Boolean),cmN=cms.filter(x=>x!='gradeA'&&x!='other'),cell=!cms.length&&!p.cellModel?NaN:(cmN.length||cms.includes('other')?2:1)+(p.cellModel?1:0)+(cmN.some(x=>nrm(x)==nrm(p.brand))?1:0);
+ return{heat:p.tmax===''||p.tmax==null||isNaN(+p.tmax)?NaN:+p.tmax,life:cyc,pow:cA>0?cA*(+p.volt||51.2)/1000:NaN,cell,cellT:[cmN.join(' / ')||(cms.includes('gradeA')?'Grade A':''),p.cellModel||''].filter(Boolean).join(' '),
   cert:L.reduce((s,c)=>s+(effOf(p,c)=='cert'?(W[ctag(c.k).label]||0):0),0),claimed:L.reduce((s,c)=>s+(effOf(p,c)!='cert'?(W[ctag(c.k).label]||0):0),0),
   kwh:+p.kwh||NaN,ppk:ek>0&&+p.price>0?+p.price/ek:NaN}};
 const duel=L=>{const A=L[0],B=L[1],a=duelVals(A),b=duelVals(B),ar=S.lang=='ar';
@@ -1148,6 +1149,11 @@ function meterApply(){if(!$('#calc'))return;S.mp.on=S.mp.items.length?1:0;calcRu
 function mpEdit(el,re){const it=S.mp.items.find(x=>x.id==el.dataset.id);if(!it)return;const f=el.dataset.mp;
  if(f.startsWith('o:'))it.o[f.slice(2)]=el.type=='checkbox'?(el.checked?1:0):el.value;else if(f.startsWith('on:')){it.on=it.on||{d:1,n:1};it.on[f.slice(3)]=el.checked?1:0}else it[f]=el.value===''?null:+el.value;
  mpSave();if(re)mpList();else{const c=$('#mc-'+it.id);if(c)c.innerHTML=mpInfo(it)}meterApply()}
+/* company stock quantity: save 0.7 s after the last tap; 0 -> "out of stock", back above 0 -> "in stock" */
+const QT={};function qtySave(id,i){const q=Math.max(0,Math.floor(+i.value||0));i.value=q;const p=S.prods.find(x=>x.id==id);if(p)p.qty=q;clearTimeout(QT[id]);
+ QT[id]=setTimeout(()=>{const u={qty:q,stockAt:firebase.firestore.FieldValue.serverTimestamp()},sel=document.querySelector(`[data-stk][data-id="${id}"]`),st=p?p.stock:sel&&sel.value;
+  if(q==0&&st!='out')u.stock='out';else if(q>0&&st=='out')u.stock='in';if(u.stock){if(p)p.stock=u.stock;if(sel)sel.value=u.stock}
+  db.doc('products/'+id).update(u).then(()=>toast(t('saved'))).catch(e=>toast(e.message))},700)}
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.mp)mpEdit(el,1);if(el.dataset&&el.dataset.inst!==undefined){const b=el.closest('.inst').querySelector('.instBox');b.hidden=!el.checked}});
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.mp&&el.type=='number')mpEdit(el,0)});
 function meterUpd(){const c=S.cr;if(!c||!$('#gfg'))return;const kw=c.peak||0,ar=S.lang=='ar';$('#gfg').setAttribute('stroke-dasharray',`${Math.min(100,kw/15*100).toFixed(1)} 100`);tween($('#gkw'),kw,1);$('#gam').textContent=`${Math.round(kw*1000/220)} A`;
@@ -1283,7 +1289,7 @@ const admTools=()=>{const co=S.users.filter(u=>u.approved).sort((a,b)=>(a.name||
 const awLife=r=>r.cyc*r.dod/100*30/(100-(r.eol||70));
 const awCell=r=>!r.cell?0:(r.cell.mk?2:r.cell.grade?1:0)+(r.cell.mod?1:0)+(r.cell.own?1:0);
 const awPow=r=>r.pw&&r.pw[0]?Math.round(r.pw[0]*51.2/100)/10:0;
-const cellTxt=r=>r.cell?`${r.cell.mk||'Grade A'}${r.cell.mod?' '+r.cell.mod:''}${r.cell.own?' · '+L2('تصنع خلاياها','makes its own cells'):''}`:L2('غير مذكور','not stated');
+const cellTxt=r=>r.cell?`${[].concat(r.cell.mk||'Grade A').join(' / ')}${r.cell.mod?' '+r.cell.mod:''}${r.cell.own?' · '+L2('تصنع خلاياها','makes its own cells'):''}`:L2('غير مذكور','not stated');
 const AWCATS=[{k:'heat',el:r=>r.sHeat=='sheet'&&r.ch&&r.dis,sc:r=>r.ch[1]+r.dis[1]},{k:'life',el:r=>r.sLife=='sheet'&&r.cyc&&r.dod,sc:awLife,tb:r=>r.crate||0},
  {k:'cell',el:r=>r.sCell=='sheet'&&awCell(r)>0,sc:awCell,tb:()=>0},{k:'pow',el:r=>r.sPow=='sheet'&&awPow(r)>0,sc:awPow,tb:r=>r.pw[1]||0}];
 let AWH=null;
@@ -1480,6 +1486,7 @@ const vMine=()=>{if(!S.me||!canSell())return `<p>${t('need')}</p>`;const l=S.pro
  return `<div id=mine><div class=bar><button class=pri data-a=view data-v=add>＋ ${t('add')}</button></div><div class=grid>${l.map(p=>`<div class=card><img src="${esc(p.thumb||'')}" alt="" data-a=open data-id=${p.id}><b>${esc(p.brand)} ${esc(p.model)}</b><div>${badges(p)}</div>
  <small class="${stale(p.priceAt||p.created)?'warn':''}">${t('priceUpd')}: ${ago(p.priceAt||p.created)}</small><small class=ps data-ps=${p.id}></small>${pendC(p)}
  <div class=row2><div class=fld style="margin:2px 0"><label>${t('price')} (IQD)</label><input type=number inputmode=numeric data-prc data-id=${p.id} value="${p.price}"></div><div class=fld style="margin:2px 0"><label>${t('stock')}</label><select data-stk data-id=${p.id}>${stockOpts(p.stock)}</select></div></div>
+ <div class=qtyw><label>${L2('الكمية في المخزن','Quantity in stock')}</label><div class=qty><button type=button data-a=qty data-d=-1 data-id=${p.id} aria-label="-1">−</button><input type=number inputmode=numeric min=0 step=1 data-qty data-id=${p.id} value="${p.qty??''}" placeholder="—"><button type=button data-a=qty data-d=1 data-id=${p.id} aria-label="+1">＋</button></div>${p.qty===0?`<small class=warn>${L2('نفدت الكمية — تحوّلت الحالة إلى «نافد» تلقائياً','Sold out — status set to "Out of stock" automatically')}</small>`:''}</div>
  <div class=bar style="margin:0">${p.quick?`<button class=pri data-a=edit data-id=${p.id}>📝 ${L2('أكمل المواصفات','Complete specs')}</button>`:`<button data-a=edit data-id=${p.id}>✎ ${t('edit')}</button>`}<button data-a=open data-id=${p.id}>👁</button><button data-a=delp data-id=${p.id}>🗑</button></div></div>`).join('')||`<p>${t('empty')}</p>`}</div></div>`};
 
 /* ===== Inverter awards (8 kW, 48 V) — scores computed from CONFIG.invAwards ===== */
@@ -1562,7 +1569,7 @@ const V={invawards:vInv,awards:vAwards,guide:vGuide,mine:vMine,home:vHome,profil
 function render(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
  const NAVI={home:['🏠','nb'],products:['🛒','nb'],news:['📰','nb'],directory:['📇','nb'],compare:['⚖️','nb'],mine:['📦','ns'],add:['➕','na'],profile:['👤','ns'],admin:['🛠️','nx'],login:['🔑','nl']};
 const nav=(v,k)=>`<button class="hb ${(NAVI[v]||['','nb'])[1]} ${S.view==v?'act':''}" data-a=view data-v=${v}><i>${(NAVI[v]||[''])[0]}</i>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</button>`;
- $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v128</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>${xmasOn()&&!lsGet('xhide',0)?`<div class=xbar>🎄 ${L2('عيد ميلاد مجيد وسنة جديدة سعيدة','Merry Christmas & Happy New Year')} ⛄🎁<button data-a=xsnow title="${lsGet('xnosnow',0)?L2('تشغيل الثلج','Snow on'):L2('إيقاف الثلج','Snow off')}" aria-label="${lsGet('xnosnow',0)?L2('تشغيل الثلج','Snow on'):L2('إيقاف الثلج','Snow off')}">${lsGet('xnosnow',0)?'❄️':'🚫❄️'}</button><button data-a=xhide aria-label="${L2('إخفاء','Hide')}">✕</button></div>`:''}`;
+ $('#hd').innerHTML=`<b class=brand><img src="${LOGO}" alt="">${t('ftT')} <small>v129</small></b><nav class=hn><button class="hb ng" data-a=menu><i>☰</i>${t('menu')}</button>${nav('home')}${nav('products')}${nav('news')}${nav('directory')}${nav('compare')}${canSell()?nav('mine')+nav('add'):''}${S.prof?nav('profile'):''}${isAdmin()?nav('admin'):''}${S.me?`<button class="hb no" data-a=logout><i>🚪</i>${t('logout')}</button>`:nav('login')}<button class="hb ng" data-a=lang><i>🌐</i>${S.lang=='ar'?'EN':'عربي'}</button><button class="hb ng" data-a=theme title="${isDark()?(S.lang=='ar'?'الوضع الفاتح':'Light mode'):(S.lang=='ar'?'الوضع الداكن':'Dark mode')}"><i>${isDark()?'☀️':'🌙'}</i>${isDark()?(S.lang=='ar'?'فاتح':'Light'):(S.lang=='ar'?'داكن':'Dark')}</button></nav>${xmasOn()&&!lsGet('xhide',0)?`<div class=xbar>🎄 ${L2('عيد ميلاد مجيد وسنة جديدة سعيدة','Merry Christmas & Happy New Year')} ⛄🎁<button data-a=xsnow title="${lsGet('xnosnow',0)?L2('تشغيل الثلج','Snow on'):L2('إيقاف الثلج','Snow off')}" aria-label="${lsGet('xnosnow',0)?L2('تشغيل الثلج','Snow on'):L2('إيقاف الثلج','Snow off')}">${lsGet('xnosnow',0)?'❄️':'🚫❄️'}</button><button data-a=xhide aria-label="${L2('إخفاء','Hide')}">✕</button></div>`:''}`;
  const app=$('#app');app.innerHTML=(fbErr?`<p style="padding:10px;background:#fff3cd;border-radius:10px;margin:0 0 10px">⚠ ${S.lang=='ar'?'لم يتم ربط Firebase بعد — عدّل إعدادات firebase في config.js':'Firebase is not connected — fill in the firebase settings in config.js'}<br><small dir=ltr>${esc(fbErr)}</small></p>`:'')+(S.ready||!['home','products','detail'].includes(S.view)?V[S.view]():skel());
  if(S.anim){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');S.anim=0}
  if(S.fill&&S.view=='add'){const fm=$('#pform');fillForm(fm,S.fill);S.fill=null;paint2(fm,validate(curSet(),collect(fm),peers(collect(fm))))}
@@ -1586,6 +1593,7 @@ document.addEventListener('change',e=>{const el=e.target;
  else if(el.name=='tags'&&el.closest('#pform')){const f=el.closest('#pform'),nt=[...f.querySelectorAll('[name=tags]:checked')].map(x=>x.value);
   if(C.setOf(S.cat,nt)!=curSet()){clrDefs(f);const d=loose(f);S.tags=nt;render();fillForm($('#pform'),d);applyDefs($('#pform'))}else{S.tags=nt;paint2(f,validate(curSet(),collect(f),peers(collect(f))))}fSug()}
  else if(el.dataset.f!==undefined&&el.dataset.f!=='q')setF(el);
+ else if(el.dataset.qty!==undefined){el.blur();qtySave(el.dataset.id,el)}
  else if(el.dataset.stk!==undefined){db.doc('products/'+el.dataset.id).update({stock:el.value,stockAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>toast(t('saved'))).catch(e=>toast(e.message))}
  else if(el.dataset.prc!==undefined){const x=+el.value;if(!(x>0)){toast(t('fix'));return}el.blur();db.doc('products/'+el.dataset.id).update({price:x,priceAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>toast(t('saved'))).catch(e=>toast(e.message))}
  else if(el.dataset.nf!==undefined&&isAdmin()){db.doc('news/'+el.dataset.id).update({[el.dataset.nf]:el.value}).then(()=>toast(t('saved'))).catch(e=>toast(e.message))}
@@ -1688,6 +1696,7 @@ const A={
   S.edit=p.id;S.fill=fill;S.keepEdit=1;go('add')},
  cancelEdit:()=>{const o=S.prods.find(x=>x.id==S.edit),bk=isAdmin()&&o&&o.ownerId!=S.me.uid?'admin':'mine';S.edit=null;S.tags=[];go(bk)},
  nocmp:d=>{const p=S.prods.find(x=>x.id==d.id);if(p)db.doc('products/'+d.id).update({noCmp:!p.noCmp}).catch(e=>toast(e.message))},
+ qty:d=>{const i=document.querySelector(`[data-qty][data-id="${d.id}"]`);if(!i)return;i.value=Math.max(0,(parseInt(i.value)||0)+(+d.d));qtySave(d.id,i)},
  delp:async d=>{if(!confirm(t('delConfirm')))return;try{await Promise.all([db.doc('products/'+d.id).delete(),db.doc('photos/'+d.id).delete()]);toast(t('saved'))}catch(e){toast(e.message)}},
  goCalc:()=>$('#calc')?.scrollIntoView({behavior:'smooth',block:'center'}),
  install:async()=>{if(standalone())toast(t('instDone'));else if(S.ip){const p=S.ip;S.ip=null;p.prompt();try{await p.userChoice}catch(e){}showInstall()}else toast(t(isIOS?'iosHint':'andHint'))},
