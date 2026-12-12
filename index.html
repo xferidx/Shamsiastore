@@ -748,7 +748,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=132"></script>
+<script src="config.js?v=133"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -847,7 +847,7 @@ const IC={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h
 const ico=(k,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
 const appBar=()=>{const tab=(v,k,ic)=>`<button class="tl ${S.view==v?'act':''}" data-a=view data-v=${v}>${ico(ic||v)}<span>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</span></button>`;
  return `<div class=ab><button class="ib abm" data-a=menu aria-label="${t('menu')}">${ico('more')}</button>
- <button class=brand data-a=view data-v=home><img src="${LOGO}" alt=""><span><b dir=ltr>Shamsia Store</b><small><bdi class=ver dir=ltr>v132</bdi> · ${t('ftT')}</small></span></button>
+ <button class=brand data-a=view data-v=home><img src="${LOGO}" alt=""><span><b dir=ltr>Shamsia Store</b><small><bdi class=ver dir=ltr>v133</bdi> · ${t('ftT')}</small></span></button>
  <nav class=hn>${tab('home')}${tab('products')}${tab('news')}${tab('directory')}${tab('compare')}${canSell()?tab('mine')+tab('add','add','plus'):''}${isAdmin()?tab('admin'):''}</nav>
  <div class=abi><button class="ib txt" data-a=lang aria-label="language">${S.lang=='ar'?'EN':'ع'}</button><button class=ib data-a=theme aria-label="${isDark()?L2('الوضع الفاتح','Light mode'):L2('الوضع الداكن','Dark mode')}">${ico(isDark()?'sun':'moon')}</button>
  ${S.me?`<button class="ib av ${['profile','mine'].includes(S.view)?'act':''}" data-a=view data-v=${S.prof?'profile':'mine'} aria-label="${t('profile')}">${ico('user')}</button>`:`<button class="ib av" data-a=view data-v=login aria-label="${t('login')}">${ico('login')}</button>`}</div></div>

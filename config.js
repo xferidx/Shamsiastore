@@ -654,6 +654,13 @@ CONFIG.library.push(...[[625,23.14,49.28,16.14],[630,23.32,49.48,16.20],[635,23.
         en:"Tiger Neo N-type TOPCon bifacial (2+2 mm glass-glass) · 132 cells · −0.29 %/°C · 2382×1134×30 mm · 1500 V · −40 to 70 °C · 12-year product, 30-year power warranty (≥87.4%) · 625–650 W models"},
   specs:{watt:w,cell:"topcon",voc,isc,eff,ip:"IP68",kg:32.4}})));
 
+// LONGi Hi-MO X10 LR8-66HVD 640–670 W — datasheet LR8-66HVD 640~670M (BGV03 20260127), via cdn.enfsolar.com
+CONFIG.library.push(...[[640,23.69,49.52,16.38],[645,23.88,49.62,16.46],[650,24.06,49.72,16.54],[655,24.25,49.82,16.62],[660,24.43,49.92,16.70],[665,24.62,50.02,16.78],[670,24.80,50.12,16.86]]
+ .map(([w,eff,voc,isc])=>({cat:"panel",brand:"Longi",model:`LR8-66HVD-${w}M`,alias:`Hi-MO X10 ${w}`,ds:"https://cdn.enfsolar.com/z/pp/2026/4/71uvt57p0ct63xch/lr8-66hvd-1.pdf",
+  note:{ar:"لوح N-type بتقنية HPBC 2.0 (خلايا خلفية التلامس BC) ثنائي الوجه (زجاج-زجاج 2+2 ملم، ثنائية الوجه 75±5%) · 132 خلية · معامل حرارة −0.26%/°م · 2382×1134×30 ملم · 1500 فولت · يعمل من −40 إلى 85°م · تحمّل أفضل للتظليل الجزئي · ضمان المنتج 15 سنة والقدرة 30 سنة (88.85%) · الموديلات من 640 إلى 670 واط",
+        en:"N-type HPBC 2.0 back-contact (BC) bifacial (2+2 mm glass-glass, 75±5% bifaciality) · 132 cells · −0.26 %/°C · 2382×1134×30 mm · 1500 V · −40 to 85 °C · better partial-shading tolerance · 15-year product, 30-year power warranty (88.85%) · 640–670 W models"},
+  specs:{watt:w,cell:"bc",voc,isc,eff,ip:"IP68",kg:32.5}})));
+
 // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
 CONFIG.gaId = "G-76H3GGE9BH";
 CONFIG.riyada = { ar:"المصدر: متجر طاقة الريادة (riyadaenergy.iq) نقلاً عن ورقة بيانات الشركة", en:"Source: Riyada Energy (riyadaenergy.iq), citing the manufacturer's datasheet" };
