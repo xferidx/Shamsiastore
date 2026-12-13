@@ -779,6 +779,123 @@ button.mqi{cursor:pointer}.mqi small{font-size:10.5px;padding:1px 7px;border-rad
 .hwi b{font-size:17px}.hwi small{opacity:.78;line-height:1.6}
 :root[data-theme=dark] .hwi{background:#19221f;border-color:#36453e}:root[data-theme=dark] .hwi i{background:linear-gradient(135deg,#123a2d,#3a2f10)}
 .rv.on .hwi{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both}.rv.on .hwi:nth-child(2){animation-delay:.12s}.rv.on .hwi:nth-child(3){animation-delay:.24s}
+
+/* v137 slider showcase */
+.sl.sx{background:linear-gradient(160deg,#062a21,#0b4a3a 55%,#0d4f5e)!important;border:1px solid rgba(126,240,193,.22)!important;color:#fff;box-shadow:0 16px 40px rgba(5,42,33,.35)}
+.sx .sli{display:flex;flex-direction:column;gap:0;padding:0 0 34px;align-items:stretch}
+.sxi{position:relative;height:250px;overflow:hidden;border-radius:18px 18px 0 0}
+.sxbg{position:absolute;inset:-20px;width:calc(100% + 40px)!important;height:calc(100% + 40px)!important;object-fit:cover!important;filter:blur(22px) saturate(1.3) brightness(.7);opacity:.85;border-radius:0!important;background:none!important}
+.sx .sli img.sxf{position:relative;display:block;height:100%;width:100%;object-fit:contain;background:none;border-radius:0;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.sxi::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,#08392d)}
+.sxn{position:absolute;top:12px;inset-inline-start:12px;z-index:2;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:800;background:linear-gradient(135deg,#3fe29d,#1fa273);color:#04251b;box-shadow:0 0 0 0 rgba(63,226,157,.7);animation:ping 2s infinite}
+.sxs{position:absolute;top:12px;inset-inline-end:12px;z-index:2;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:800;background:#e5484d;color:#fff}
+.sxd{position:relative;padding:4px 16px 0;margin-top:-26px;z-index:2}
+.sxk{display:inline-block;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;font-size:12.5px;background:linear-gradient(90deg,#ffd76a,#7ef0c1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sxd h3{margin:0 0 8px;font-size:clamp(18px,4.6vw,22px);line-height:1.35;color:#fff;direction:ltr;text-align:end;overflow-wrap:anywhere}
+[dir=ltr] .sxd h3{text-align:start}
+.sxc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.sxc span{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.sxr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sxp{font-size:20px;font-weight:900;color:#ffd76a}.sxp .oldp{color:#c9d6d1;font-size:14px;font-weight:600}.sxp .newp{color:#ffd76a}
+.sxg{padding:7px 14px;border-radius:12px;font-size:13px;font-weight:800;background:linear-gradient(135deg,#f6c354,#e89a1f);color:#3a2600;position:relative;overflow:hidden}
+.sxg::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.sxo{display:block;margin-top:8px;opacity:.85;color:#d6ebe3}.sx .socl{margin-top:6px}
+.sx .sli .sxd>*{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.sx .sli.act .sxd>*{opacity:1;transform:none}
+.sx .sli.act .sxd>:nth-child(2){transition-delay:.08s}.sx .sli.act .sxd>:nth-child(3){transition-delay:.16s}.sx .sli.act .sxd>:nth-child(4){transition-delay:.24s}.sx .sli.act .sxd>:nth-child(5){transition-delay:.32s}.sx .sli.act .sxd>:nth-child(6){transition-delay:.4s}
+.sx .sli.act img.sxf{animation:sxz 7s ease-out both}@keyframes sxz{from{transform:scale(.92) translateY(8px)}to{transform:scale(1.04)}}
+.sx .sb{top:105px;background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;backdrop-filter:blur(6px)}
+.sx .dots{bottom:12px}.sx .dots i{background:rgba(255,255,255,.25)}.sx .dots i.on{background:#ffd76a}
+.sxbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08)}.sxbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3fe29d,#ffd76a)}
+.sx.run .sxbar i{animation:sxb var(--sxd,5s) linear}@keyframes sxb{to{width:100%}}
+:root[data-theme=dark] .sl.sx{background:linear-gradient(160deg,#062a21,#0b4a3a 55%,#0d4f5e)!important}
+@media(min-width:700px){.sx .sli{flex-direction:row;padding-bottom:30px}.sxi{flex:0 0 46%;height:300px;border-radius:18px 0 0 18px}.sxi::after{display:none}.sxd{margin:0;padding:22px 20px;align-self:center;flex:1}.sx .sb{top:calc(50% - 18px)}}
+/* v137 stepper */
+.stp{position:relative;display:flex;justify-content:space-between;margin:16px 6px 6px}
+.stl{position:absolute;top:28px;left:14%;right:14%;height:4px;border-radius:4px;background:var(--bd)}[dir=rtl] .stl{direction:rtl}
+.stl #stf{position:absolute;inset-inline-start:0;top:0;bottom:0;width:0;border-radius:4px;background:linear-gradient(90deg,#1fa273,#f2b84b);transition:width .6s ease}
+.sn{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none!important;border:0!important;padding:0;color:inherit;font:inherit;cursor:pointer;box-shadow:none!important}
+.sn i{font-style:normal;font-size:24px;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:var(--sf,#fff);border:2px solid var(--bd);transition:all .35s;filter:grayscale(.6);opacity:.75}
+.sn em{position:absolute;top:-4px;margin-inline-start:44px;font-style:normal;font-size:11px;font-weight:800;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#8a9791;color:#fff;transition:background .3s}
+.sn b{font-size:14px;opacity:.7}
+.sn.on i{transform:scale(1.12);filter:none;opacity:1;border-color:#1fa273;box-shadow:0 0 0 6px rgba(31,162,115,.15),0 8px 20px rgba(31,162,115,.3);background:linear-gradient(135deg,#e6f6ef,#fff4dc)}
+.sn.on em{background:linear-gradient(135deg,#0b6b4f,#2f78a8)}.sn.on b{opacity:1;color:var(--g)}
+:root[data-theme=dark] .sn i{background:#19221f;border-color:#36453e}:root[data-theme=dark] .sn.on i{background:linear-gradient(135deg,#123a2d,#3a2f10);border-color:#3fd19a}:root[data-theme=dark] .sn.on b{color:#7ef0c1}:root[data-theme=dark] .stl{background:#36453e}
+.sbox{margin-top:12px;padding:14px;border-radius:18px;background:var(--sf,#fff);border:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;gap:10px}
+.sbox p{margin:0;min-height:3.4em;line-height:1.7;font-size:15px}
+:root[data-theme=dark] .sbox{background:#19221f;border-color:#36453e}
+.caret2{display:none;width:2px;height:1em;margin-inline-start:2px;vertical-align:-.12em;background:#1fa273;animation:blink 1s steps(2) infinite}.typ .caret2{display:inline-block}
+/* v137 pitch benefits compact */
+.ben.bx{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.ben.bx>div{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:16px}
+.ben.bx .bi{font-style:normal;flex:0 0 42px;height:42px;display:grid;place-items:center;font-size:20px;margin:0;border-radius:13px;background:linear-gradient(135deg,#e6f6ef,#fff4dc)}
+:root[data-theme=dark] .ben.bx .bi{background:linear-gradient(135deg,#123a2d,#3a2f10)}
+.ben.bx p{margin:0;min-width:0}.ben.bx small span{font-size:inherit;display:inline;margin:0}.ben.bx b{font-size:14.5px;margin:0 0 1px}.ben.bx small{display:block;font-size:12.5px;line-height:1.55}
+.tw.go .twr{visibility:hidden}.tw.go .twd::after{content:"";display:inline-block;width:2px;height:1em;vertical-align:-.12em;background:#1fa273;margin-inline-start:1px}
+/* v137 calculator matches */
+.v7h{margin:-2px 0 6px;font-size:12.5px;opacity:.75}
+.v7{position:relative;display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:8px;border-radius:16px;background:var(--sf,#fff);border:1px solid var(--bd);animation:v7in .5s ease both;animation-delay:var(--d)}
+@keyframes v7in{from{opacity:0;transform:translateY(10px)}}
+.v7.top{border-color:#f2b84b;box-shadow:0 0 0 3px rgba(242,184,75,.15);margin-top:14px}
+.v7t{position:absolute;top:-11px;inset-inline-start:12px;padding:2px 10px;border-radius:99px;font-size:11.5px;font-weight:800;background:linear-gradient(135deg,#f6c354,#e89a1f);color:#3a2600}
+.v7 img{flex:0 0 58px;width:58px;height:58px;border-radius:12px;object-fit:contain;background:#e8eeec;cursor:pointer}
+.v7b{flex:1;min-width:0}.v7b b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;cursor:pointer;direction:ltr;text-align:end}
+[dir=ltr] .v7b b{text-align:start}
+.v7c{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}.v7c span{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:#e8f3ef;color:var(--g)}.v7c .q{background:#fff4dc;color:#8a5a00}.v7c .sl2{background:#fde4e4;color:#b42318}
+.v7b small{display:block;font-size:11.5px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v7p{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:end;max-width:46%}
+.v7m{font-weight:900;font-size:14px;color:var(--g);white-space:nowrap}.v7m .oldp{display:block;font-size:11px}.v7p>small{font-size:11px;opacity:.8;white-space:nowrap}
+.v7a{display:flex;gap:5px;margin-top:2px}
+.v7v{padding:6px 9px!important;border-radius:10px!important;font-size:12px!important;background:transparent!important;border:1px solid var(--bd)!important;color:inherit!important}
+.v7w{padding:6px 11px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;color:#fff;background:linear-gradient(135deg,#25d366,#128c7e);white-space:nowrap;box-shadow:0 4px 12px rgba(37,211,102,.3)}
+:root[data-theme=dark] .v7{background:#19221f;border-color:#36453e}:root[data-theme=dark] .v7.top{border-color:#f2b84b}:root[data-theme=dark] .v7 img{background:#25322d}:root[data-theme=dark] .v7m{color:#7ef0c1}
+:root[data-theme=dark] .v7c span{background:#1d372d;color:#adebd8}:root[data-theme=dark] .v7c .q{background:#3c3117;color:#ebd5ad}:root[data-theme=dark] .v7c .sl2{background:#4a1e1e;color:#ffb4b4}
+@media(max-width:380px){.v7v{display:none}}
+
+/* v137 admin tabs */
+.admw{margin-top:4px}
+.atb{position:sticky;top:calc(var(--hdh,70px) - 14px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:0 -2px 12px;scrollbar-width:none;background:var(--bg)}
+.atb::-webkit-scrollbar{display:none}
+
+.atb button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:8px 13px!important;border-radius:99px!important;font-size:13.5px;font-weight:700;background:var(--sf,#fff)!important;border:1px solid var(--bd)!important;color:inherit!important;white-space:nowrap;box-shadow:none!important}
+.atb button.on{background:linear-gradient(135deg,#0b6b4f,#1fa273)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 16px rgba(11,107,79,.3)!important}
+.atb em{font-style:normal;font-size:11px;min-width:20px;padding:1px 6px;border-radius:99px;background:#0b6b4f;color:#fff}.atb em.w{background:#e5484d}.atb .on em{background:rgba(255,255,255,.25)}
+:root[data-theme=dark] .atb button{background:#19221f!important;border-color:#36453e!important}:root[data-theme=dark] .atb button.on{background:linear-gradient(135deg,#0b6b4f,#1fa273)!important}
+.ahero{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;border-radius:20px;margin-bottom:12px;color:#fff;background:linear-gradient(160deg,#052a21,#0a4c39 55%,#0d5a6a);position:relative;overflow:hidden}
+.ahero::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,84,.35),transparent 65%);top:-110px;inset-inline-end:-60px}
+.ahero>div{position:relative}.ahero small{opacity:.75;display:block}.ahero b{display:block;font-size:20px}.ahero span{font-size:13.5px;color:#9ff5d2}
+.ahk{text-align:center;padding:8px 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}.ahk b{font-size:24px;color:#ffd76a}
+.atds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.atd{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:12px!important;border-radius:16px!important;background:var(--sf,#fff)!important;border:1px solid var(--bd)!important;color:inherit!important;text-align:start;font:inherit;box-shadow:none!important}
+.atd span{font-size:20px}.atd b{font-size:24px;line-height:1.1}.atd small{font-size:12.5px;opacity:.8}
+.atd.w{background:#fff4dc!important;border-color:#f2b84b!important;color:#6b4500!important}
+:root[data-theme=dark] .atd{background:#19221f!important;border-color:#36453e!important}:root[data-theme=dark] .atd.w{background:#3c3117!important;border-color:#f2b84b!important;color:#ebd5ad!important}
+.aqa{margin-top:14px}.aqa>b{display:block;margin-bottom:6px}.aqa>div{display:flex;flex-wrap:wrap;gap:6px}
+.apf{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.apf button{padding:6px 12px!important;border-radius:99px!important;font-size:13px}.apf button.on{background:var(--g)!important;color:#fff!important;border-color:var(--g)!important}.apf em{font-style:normal;opacity:.75;font-size:12px}
+.aqs{margin-bottom:10px}.aqs input{width:100%;padding:10px 14px;border-radius:14px;font-size:15px}
+.amore{display:block;margin:12px auto 0}
+.atp .adms{scroll-margin-top:80px}
+
+.apc{padding:10px 12px!important;display:flex;flex-direction:column;gap:8px}.apc.sus{border-color:#f2b84b!important}
+.apr{display:flex;gap:10px;align-items:center}.apr img{flex:0 0 48px;width:48px;height:48px;border-radius:10px;object-fit:contain;background:#e8eeec;cursor:pointer}
+:root[data-theme=dark] .apr img{background:#25322d}
+.apn{min-width:0;flex:1}.apn b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:start}.apn small{display:block;font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.apn .warn{opacity:1}
+.apb{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.apb a{font-size:12.5px}.aps{flex:1}
+.apt{padding:5px 10px!important;border-radius:99px!important;font-size:12.5px!important;background:transparent!important;border:1px dashed var(--bd)!important;color:inherit!important;opacity:.85}
+.apt.on{background:#e3f5ec!important;border:1px solid #1fa273!important;color:#0b6b4f!important;opacity:1}
+:root[data-theme=dark] .apt.on{background:#173a2c!important;color:#7ef0c1!important;border-color:#3fd19a!important}
+.api{width:34px;height:34px;padding:0!important;border-radius:10px!important;font-size:15px!important;display:grid;place-items:center}.api.on{background:#fde4e4!important;border-color:#e5484d!important}.api.del{color:#b42318!important}
+.apcs{display:flex;flex-wrap:wrap;gap:5px}.apx{padding:3px 9px!important;border-radius:99px!important;font-size:12px!important}
+
+.aav{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px;color:#fff;background:linear-gradient(135deg,#0b6b4f,#2f78a8)}
+.apr img+.apn,.aav+.apn{min-width:0}.aau{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1fa273;color:#fff;font-size:11px;vertical-align:1px}
+.amv{display:contents}.amv summary{list-style:none;cursor:pointer;border:1px solid var(--bd)}.amv summary::-webkit-details-marker{display:none}.amv[open]>div{order:9;flex-basis:100%;margin-top:6px}
+
+.nlist{grid-template-columns:1fr!important;gap:6px!important}
+details.nadm{padding:0!important}details.nadm>summary{list-style:none;display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer}details.nadm>summary::-webkit-details-marker{display:none}
+details.nadm>summary::after{content:"✎";margin-inline-start:auto;opacity:.6}details.nadm[open]>summary::after{content:"▴"}
+details.nadm>:not(summary){margin-inline:12px}details.nadm[open]{padding-bottom:12px!important}details.nadm.dr{border-color:#f2b84b!important}
+.nsb{min-width:0;flex:1}.nsb b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nsb small{display:block;font-size:12px;opacity:.7}
+details.nimp>summary{cursor:pointer;font-weight:700}details.nimp[open]>summary{margin-bottom:8px}
 </style></head><body>
 <div class=bgb aria-hidden=true><i></i><i></i><i></i></div><header id="hd"></header><main id="app"></main><footer id="ft"></footer><div id="mm" class="mm"></div><div id="tip" hidden></div><div id="lb" hidden data-a="lbx"></div>
 <script>
@@ -803,7 +920,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=136"></script>
+<script src="config.js?v=137"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -902,7 +1019,7 @@ const IC={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h
 const ico=(k,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
 const appBar=()=>{const tab=(v,k,ic)=>`<button class="tl ${S.view==v?'act':''}" data-a=view data-v=${v}>${ico(ic||v)}<span>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</span></button>`;
  return `<div class=ab><button class="ib abm" data-a=menu aria-label="${t('menu')}">${ico('more')}</button>
- <button class=brand data-a=view data-v=home><img src="${LOGO}" alt=""><span><b dir=ltr>Shamsia Store</b><small><bdi class=ver dir=ltr>v136</bdi> · ${t('ftT')}</small></span></button>
+ <button class=brand data-a=view data-v=home><img src="${LOGO}" alt=""><span><b dir=ltr>Shamsia Store</b><small><bdi class=ver dir=ltr>v137</bdi> · ${t('ftT')}</small></span></button>
  <nav class=hn>${tab('home')}${tab('products')}${tab('news')}${tab('directory')}${tab('compare')}${canSell()?tab('mine')+tab('add','add','plus'):''}${isAdmin()?tab('admin'):''}</nav>
  <div class=abi><button class="ib txt" data-a=lang aria-label="language">${S.lang=='ar'?'EN':'ع'}</button><button class=ib data-a=theme aria-label="${isDark()?L2('الوضع الفاتح','Light mode'):L2('الوضع الداكن','Dark mode')}">${ico(isDark()?'sun':'moon')}</button>
  ${S.me?`<button class="ib av ${['profile','mine'].includes(S.view)?'act':''}" data-a=view data-v=${S.prof?'profile':'mine'} aria-label="${t('profile')}">${ico('user')}</button>`:`<button class="ib av" data-a=view data-v=login aria-label="${t('login')}">${ico('login')}</button>`}</div></div>
@@ -1032,23 +1149,24 @@ const ago=ts=>{const s=ts&&ts.seconds?Date.now()/1000-ts.seconds:0,m=s/60,h=m/60
  if(d<30)return ar?`قبل ${Math.floor(d)} يوم`:`${Math.floor(d)} d ago`;const mo=Math.floor(d/30);return ar?`قبل ${mo} شهر`:`${mo} mo ago`};
 const stale=ts=>!!(ts&&ts.seconds&&Date.now()/1000-ts.seconds>30*86400);
 const stockOpts=v=>C.tail.find(f=>f.k=='stock').opts.map(o=>`<option value="${o[0]}" ${v==o[0]?'selected':''}>${esc(ol(o))}</option>`).join('');
-function waLink(p,c){const ar=S.lang=='ar',o=p?own(p):{};
- const m=ar?`السلام عليكم، حسبت منظومتي في سوق الطاقة الشمسية في العراق:\n• أمبير النهار ${c.dA} / الليل ${c.nA}\n• جدول الكهرباء: ${c.off} ساعات قطع / ${c.on} ساعات كهرباء بالتناوب\n• أقل نسبة للبطارية (${c.cap} kWh): ليلاً ${Math.round(c.minN)}% / نهاراً ${Math.round(c.minD)}%\n• المطلوب: ${c.panels} لوح (${c.kwp.toFixed(1)} kWp)، انفرتر ${c.inv} كيلوواط، بطاريات ${c.bat.toFixed(1)} kWh (${c.bv}V)${p?`\nأريد سعر: ${p.brand} ${p.model}`:''}`
-  :`Hello, I sized my system on Iraq Solar Market:\n• Day amps ${c.dA} / night ${c.nA}\n• Grid schedule: ${c.off}h off / ${c.on}h on, alternating\n• Lowest battery level (${c.cap} kWh): night ${Math.round(c.minN)}% / day ${Math.round(c.minD)}%\n• Needed: ${c.panels} panels (${c.kwp.toFixed(1)} kWp), ${c.inv} kW inverter, ${c.bat.toFixed(1)} kWh batteries (${c.bv}V)${p?`\nI want the price of: ${p.brand} ${p.model}`:''}`;
+function waLink(p,c,q){const ar=S.lang=='ar',o=p?own(p):{};q=q||1;
+ const m=ar?`السلام عليكم، حسبت منظومتي في سوق الطاقة الشمسية في العراق:\n• أمبير النهار ${c.dA} / الليل ${c.nA}\n• جدول الكهرباء: ${c.off} ساعات قطع / ${c.on} ساعات كهرباء بالتناوب\n• أقل نسبة للبطارية (${c.cap} kWh): ليلاً ${Math.round(c.minN)}% / نهاراً ${Math.round(c.minD)}%\n• المطلوب: ${c.panels} لوح (${c.kwp.toFixed(1)} kWp)، انفرتر ${c.inv} كيلوواط، بطاريات ${c.bat.toFixed(1)} kWh (${c.bv}V)${p?`\nمهتم بشراء: ${p.brand} ${p.model}${q>1?` (العدد ${q})`:''}\nالسعر المعروض في الموقع: ${fmt(p.price)} IQD${q>1?` × ${q} = ${fmt(p.price*q)} IQD`:''}\nهل هو متوفر؟`:''}`
+  :`Hello, I sized my system on Iraq Solar Market:\n• Day amps ${c.dA} / night ${c.nA}\n• Grid schedule: ${c.off}h off / ${c.on}h on, alternating\n• Lowest battery level (${c.cap} kWh): night ${Math.round(c.minN)}% / day ${Math.round(c.minD)}%\n• Needed: ${c.panels} panels (${c.kwp.toFixed(1)} kWp), ${c.inv} kW inverter, ${c.bat.toFixed(1)} kWh batteries (${c.bv}V)${p?`\nI'm interested in buying: ${p.brand} ${p.model}${q>1?` (qty ${q})`:''}\nPrice shown on the site: ${fmt(p.price)} IQD${q>1?` × ${q} = ${fmt(p.price*q)} IQD`:''}\nIs it available?`:''}`;
  return `https://wa.me/${p?String(o.whatsapp||o.phone||'').replace(/\D/g,'').replace(/^0/,'964'):''}?text=${encodeURIComponent(m)}`}
 function matches(c,city){
  if(!(c.panels>0||c.bat>0))return '';
  const ps=S.prods.filter(p=>!['out','soon'].includes(p.stock)&&p.price>0&&(!city||inCity(own(p),city)));
- const row=(p,qty,extra)=>{const o=own(p),tot=qty>1?` × ${qty} = ${fmt(p.price*qty)} IQD`:'';
-  return `<div class=mrow><img src="${esc(p.thumb||'')}" alt="" data-a=open data-id=${p.id}><div><b data-a=open data-id=${p.id}>${esc(p.brand)} ${esc(p.model)}</b><small>${esc(extra||'')}</small><div>${money(p)}${tot}</div><small>${esc(o.name||'')} · ${cityLbl(o)}</small></div><a class="btn wa" data-trk=wa data-pid=${p.id} data-oid=${p.ownerId} target=_blank rel=noopener href="${waLink(p,c)}">${t('askPrice')}</a></div>`};
+ const row=(p,qty,extra,i,best)=>{const o=own(p);
+  return `<div class="v7${i?'':' top'}" style="--d:${i*90}ms">${i?'':`<span class=v7t>${best}</span>`}<img src="${esc(p.thumb||'')}" alt="" loading=lazy data-a=open data-id=${p.id}><div class=v7b><b data-a=open data-id=${p.id}>${esc(p.brand)} ${esc(p.model)}</b><div class=v7c>${extra?`<span dir=ltr>${esc(extra)}</span>`:''}${qty>1?`<span class=q dir=ltr>× ${qty}</span>`:''}${p.onSale?`<span class=sl2>🏷️ ${L2('عرض','Offer')}</span>`:''}</div><small>🏪 ${esc(o.name||'')} · ${cityLbl(o)}</small></div>
+  <div class=v7p><div class=v7m>${money(p)}</div>${qty>1?`<small>${L2('المجموع','Total')} <b>${fmt(p.price*qty)}</b></small>`:''}<div class=v7a><button class=v7v data-a=open data-id=${p.id} aria-label="${L2('التفاصيل','Details')}">${L2('التفاصيل','Details')}</button><a class=v7w data-trk=wa data-pid=${p.id} data-oid=${p.ownerId} target=_blank rel=noopener href="${waLink(p,c,qty)}">💬 ${L2('اطلبه','Order')}</a></div></div></div>`};
  const kits=ps.filter(p=>pset(p)=='kit'&&p.invKw>=c.load*.8&&p.invKw<=Math.max(c.inv,c.load)*1.5).sort((a,b)=>Math.abs(a.invKw-c.inv)-Math.abs(b.invKw-c.inv)||a.price-b.price).slice(0,3);
  const invs=ps.filter(p=>pset(p)=='inverter'&&p.kw>=c.inv*.9&&p.kw<=c.inv*1.6).sort((a,b)=>a.price-b.price).slice(0,3);
  const volOk=p=>c.bv==24?(p.volt>=22&&p.volt<=30):(p.volt>=44&&p.volt<=58);
  const bats=c.bat>0?ps.filter(p=>pset(p)=='battery'&&p.kwh>0&&volOk(p)).map(p=>({p,q:Math.ceil(c.bat/p.kwh-1e-9)})).filter(x=>x.q<=40).sort((a,b)=>a.p.price*a.q-b.p.price*b.q).slice(0,3):[];
  const pans=c.panels>0?ps.filter(p=>pset(p)=='panel'&&p.watt>0).map(p=>({p,q:Math.ceil(c.pvW/p.watt)})).sort((a,b)=>a.p.price*a.q-b.p.price*b.q).slice(0,3):[];
- const sec=(k,r)=>r.length?`<h4>${t(k)}</h4>${r.join('')}`:'';
- const h=sec('mKits',kits.map(p=>row(p,1,`${p.kitKw} kW${p.kitA?` · ${p.kitA} A`:''}`)))+sec('mInv',invs.map(p=>row(p,1,`${p.kw} kW`)))+sec('mBat',bats.map(({p,q})=>row(p,q,`${p.kwh} kWh · ${p.volt}V`)))+sec('mPan',pans.map(({p,q})=>row(p,q,`${p.watt} W`)));
- return `<div class=match><h3>${t('matchT')}</h3>${h||`<p class=note>${t('noMatch')}</p>`}</div>`}
+ const sec=(k,r)=>r.length?`<h4>${t(k)}</h4>${r.join('')}`:'',BF=L2('🎯 الأنسب لك','🎯 Best fit'),BV=L2('💰 الأوفر','💰 Best value');
+ const h=sec('mKits',kits.map((p,i)=>row(p,1,`${p.kitKw} kW${p.kitA?` · ${p.kitA} A`:''}`,i,BF)))+sec('mInv',invs.map((p,i)=>row(p,1,`${p.kw} kW`,i,BV)))+sec('mBat',bats.map(({p,q},i)=>row(p,q,`${p.kwh} kWh · ${p.volt}V`,i,BV)))+sec('mPan',pans.map(({p,q},i)=>row(p,q,`${p.watt} W`,i,BV)));
+ return `<div class=match><h3>🛒 ${t('matchT')}</h3><p class=v7h>${L2('الأسعار من التجار مباشرة. اضغط «اطلبه» لترسل نتيجتك وطلبك للتاجر عبر واتساب.','Prices come straight from the dealers. Tap “Order” to send your result and request to the dealer on WhatsApp.')}</p>${h||`<p class=note>${t('noMatch')}</p>`}</div>`}
 const $$=s=>document.querySelectorAll(s);
 const okHost=u=>{try{const h=new URL(u).hostname,tld=h.split('.').pop();return h.includes('.')&&/^[a-z]{2,}$/i.test(tld)&&!/^(pdf|docx?|xlsx?|jpe?g|png)$/i.test(tld)}catch(_){return false}};
 const dsUrl=u=>{let s=String(u||'');try{s=decodeURIComponent(s)}catch(_){}const m=[...s.matchAll(/https?:\/\/[^\s"'<>]+/gi)].map(x=>x[0]).filter(okHost);return m.length?m[m.length-1]:''};
@@ -1146,9 +1264,9 @@ function calcRun(){const f=$('#calc');if(!f)return;const E=f.elements,K=['dayA',
  $('#oE').textContent=`${L2('الحمل وقت القطع','Load during outage')}: ${L2('نهاراً','day')} ${pd.toFixed(1)} kW · ${L2('ليلاً','night')} ${pn.toFixed(1)} kW`;
  S.cr={peak:load,mp:!!mp,dA,nA,dH:off,nH:off,off,on,panels,kwp:panels*pw/1000,inv,bat,mods,bp,bv,pvW,load:need,cap,minN:r.night.min,minD:r.day.min,emptyN:r.night.empty!=null};
  $('#oM').innerHTML=matches(S.cr,S.calc.city||'');$('#oSend').href=waLink(null,S.cr);meterUpd()}
-function slide(i){const tr=$('#tr');if(!tr)return;const n=tr.children.length;S.si=(i+n)%n;tr.style.transform=`translateX(${(S.lang=='ar'?1:-1)*S.si*100}%)`;[...tr.children].forEach((c,j)=>c.classList.toggle('act',j==S.si));$$('.dots i').forEach((d,j)=>d.classList.toggle('on',j==S.si))}
+function slide(i){const tr=$('#tr');if(!tr)return;const n=tr.children.length;S.si=(i+n)%n;tr.style.transform=`translateX(${(S.lang=='ar'?1:-1)*S.si*100}%)`;[...tr.children].forEach((c,j)=>c.classList.toggle('act',j==S.si));$$('.dots i').forEach((d,j)=>d.classList.toggle('on',j==S.si));const sl=$('#sl');if(sl&&!reduced()){sl.classList.remove('run');void sl.offsetWidth;sl.classList.add('run')}}
 function initSlider(){clearInterval(S.tm);const tr=$('#tr');if(!tr)return;slide(S.si);
- if(tr.children.length>1&&!reduced())S.tm=setInterval(()=>{if(!$('#sl:hover'))slide(S.si+1)},3800)}
+ if(tr.children.length>1&&!reduced())S.tm=setInterval(()=>{if(!$('#sl:hover'))slide(S.si+1)},5000)}
 /* Photos: shrunk in the browser to small JPEGs and stored inside Firestore (no Cloudinary / Storage needed) */
 function shrink(file,max=900,kb=70){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);
  im.onload=()=>{URL.revokeObjectURL(u);let sc=Math.min(1,max/Math.max(im.width,im.height)),q=.72,d;const c=document.createElement('canvas'),x=c.getContext('2d');
@@ -1578,26 +1696,45 @@ const vAdm=()=>{if(!isAdmin())return'';const ar=S.lang=='ar';
  const rank=p=>(suspect(p)&&!p.noCmp?0:!p.verified||!p.dsOk?1:2);
  const prods=S.prods.slice().sort((x,y)=>rank(x)-rank(y));
  const nCert=(S.adminCerts||[]).length,nSus=S.prods.filter(p=>suspect(p)&&!p.noCmp).length,nDraft=(S.news||[]).filter(n=>n.status!='live').length;
- const ucard=u=>`<div class="card${u.approved?'':' pend'}"><b>${esc(u.name)}</b><small>${t(u.role)} · ${cityLbl(u)} · <a href="tel:${esc(u.phone||'')}">${esc(u.phone||'')}</a></small>${u.created?`<small>🕒 ${ago(u.created)}</small>`:''}${u.managed?`<div class=mvb><small>🧑‍💼 ${L2('أضافتها الإدارة','Added by admin')} · ${S.prods.filter(p=>p.ownerId==u.id).length} ${t('sProds')}</small><div class=row2><select id=mv-${u.id}><option value="">${L2('انقلها إلى حساب التاجر…','Move to the dealer account…')}</option>${S.users.filter(x=>!x.managed&&x.id!=u.id).map(x=>`<option value=${x.id}>${esc(x.name||'')}</option>`).join('')}</select><button data-a=mcMove data-id=${u.id}>➡️ ${L2('نقل','Move')}</button></div></div>`:''}<div class=bar>${u.approved?'':`<button class=pri data-a=ap data-id=${u.id}>${t('approve')}</button>`}<button data-a=au data-id=${u.id}>${u.authorized?'✓ ':''}${t('auth')}</button><button class=dng data-a=rej data-id=${u.id}>🗑 ${t('delCo')}</button></div></div>`;
- const pcard=p=>`<div class=card><b>${esc(p.brand)} ${esc(p.model)}</b><small>${esc(own(p).name||'')}</small>${(p.certOk||[]).map(k=>`<button data-a=revoke data-id=${p.id} data-k=${k}>✕ ${esc((ctag(k)||{}).label||k)}</button>`).join('')}${normCerts(p).filter(c=>c.st=='certified'&&!(p.certOk||[]).includes(c.k)).map(c=>`<button class=pri data-a=certok data-id=${p.id} data-k=${c.k}>✓ ${L2('تأكيد','Confirm')} ${esc((ctag(c.k)||{}).label||c.k)}</button>`).join('')}${dsLink(p,x=>x)}<div class=bar><button data-a=vf data-id=${p.id}>${p.verified?'✓ ':''}${t('verified')}</button><button data-a=dso data-id=${p.id}>${p.dsOk?'✓ ':''}${t('dv')}</button><button data-a=edit data-id=${p.id}>✎ ${t('edit')}</button><button data-a=nocmp data-id=${p.id}>${p.noCmp?'✓ ':''}🚫 ${S.lang=='ar'?'إخفاء من المقارنة':'Hide from compare'}</button><button data-a=del data-id=${p.id}>✕</button></div>${suspect(p)&&!p.noCmp?`<small class=warn>⚠ ${S.lang=='ar'?'قيم مشكوك فيها (suspect values)':'Suspect values'}</small>`:''}</div>`;
- const chip=(id,ic,lab,n,warn)=>`<a class="admc${warn&&n?' w':''}" href="#adm-${id}" data-a=admgo data-s=${id}><span>${ic}</span><b>${n}</b><small>${lab}</small></a>`;
- return `<div class=admh>${chip('vis','📊',ar?'زيارات اليوم':'Visits today',((S.vis||[]).find(x=>x.day==bgDay())||{}).s||0,0)}${chip('pend','🏢',ar?'شركات بانتظار الموافقة':'Companies to approve',pend.length,1)}${chip('certs','📜',ar?'شهادات للمراجعة':'Certificates to review',nCert,1)}${chip('prods','⚠️',ar?'منتجات مشكوك فيها':'Suspect products',nSus,1)}${chip('news','📰',ar?'أخبار غير منشورة':'Unpublished news',nDraft,0)}</div>`
- +admSec('vis','📊',L2('الزوار وأداء الموقع','Visitors and site performance'),'',`<div id=visd>${visHtml()}</div>`)
- +admSec('pend','🏢',ar?'شركات بانتظار الموافقة':'Companies awaiting approval',pend.length,pend.length?`<div class=grid>${pend.map(ucard).join('')}</div>`:`<p class=note>✅ ${ar?'لا توجد شركات بانتظار الموافقة':'No companies waiting'}</p>`,1)
- +admSec('certs','📜',t('certsT'),nCert,`<div id=ac>${certListHtml()}</div>`,1)
- +admSec('onb','🧑‍💼',L2('إضافة الشركات والمنتجات بالنيابة','Onboard companies and products'),'',admTools())
- +admSec('rev','💬',L2('آخر تعليقات الزبائن','Latest customer reviews'),(S.adminRev||[]).length,`<div id=admrv>${admRevHtml()}</div>`)
- +admSec('cos','🏪',ar?'الشركات المعتمدة (الأحدث أولاً)':'Approved companies (newest first)',appr.length,`<div class=grid>${appr.map(ucard).join('')}</div>`)
- +admSec('prods','📦',ar?'المنتجات (المشكوك فيها وغير المؤكدة أولاً)':'Products (suspect and unverified first)',prods.length,`<div class=grid>${prods.map(pcard).join('')}</div>`)
- +admSec('news','📰',t('nT'),(S.news||[]).length,newsAdm())
- +admSec('tools','🔧',ar?'أدوات':'Tools','',`<div class=bar><button data-a=tgtest>🔔 ${ar?'اختبار تنبيه تيليجرام':'Test Telegram alert'}</button></div>`)};
+ const ucard=u=>{const np=S.prods.filter(p=>p.ownerId==u.id).length,av=(u.photos||[])[0];return `<div class="card apc${u.approved?'':' pend'}"><div class=apr>${av?`<img src="${esc(av)}" alt="" loading=lazy>`:`<i class=aav>${esc((u.name||'?').trim().slice(0,1))}</i>`}<div class=apn><b>${esc(u.name)}${u.authorized?' <span class=aau>✓</span>':''}</b><small>${t(u.role)} · ${cityLbl(u)} · 📦 ${np}${u.created?` · 🕒 ${ago(u.created)}`:''}</small><small><a href="tel:${esc(u.phone||'')}" dir=ltr>${esc(u.phone||'')}</a>${u.managed?` · 🧑‍💼 ${L2('أضافتها الإدارة','Added by admin')}`:''}</small></div></div>
+  <div class=apb>${u.approved?'':`<button class=pri data-a=ap data-id=${u.id}>✓ ${t('approve')}</button>`}<button class="apt${u.authorized?' on':''}" data-a=au data-id=${u.id}>${u.authorized?'✓':'○'} ${t('auth')}</button><span class=aps></span>${u.managed?`<details class=amv><summary class=api title="${L2('نقل','Move')}">➡️</summary><div class=row2><select id=mv-${u.id}><option value="">${L2('انقلها إلى حساب التاجر…','Move to the dealer account…')}</option>${S.users.filter(x=>!x.managed&&x.id!=u.id).map(x=>`<option value=${x.id}>${esc(x.name||'')}</option>`).join('')}</select><button data-a=mcMove data-id=${u.id}>➡️ ${L2('نقل','Move')}</button></div></details>`:''}<button class="api del" data-a=rej data-id=${u.id} title="${t('delCo')}">🗑</button></div></div>`};
+ const pcard=p=>{const sus=suspect(p)&&!p.noCmp,ce=(p.certOk||[]).map(k=>`<button class=apx data-a=revoke data-id=${p.id} data-k=${k} title="${L2('إلغاء','Revoke')}">✓ ${esc((ctag(k)||{}).label||k)} ✕</button>`).join('')+normCerts(p).filter(c=>c.st=='certified'&&!(p.certOk||[]).includes(c.k)).map(c=>`<button class="apx pri" data-a=certok data-id=${p.id} data-k=${c.k}>✓ ${L2('تأكيد','Confirm')} ${esc((ctag(c.k)||{}).label||c.k)}</button>`).join('');
+  return `<div class="card apc${sus?' sus':''}"><div class=apr><img src="${esc(p.thumb||'')}" alt="" loading=lazy data-a=open data-id=${p.id}><div class=apn><b dir=ltr data-a=open data-id=${p.id}>${esc(p.brand)} ${esc(p.model)}</b><small>🏪 ${esc(own(p).name||'')}${p.price?` · ${fmt(p.price)} IQD`:''}</small>${sus?`<small class=warn>⚠ ${L2('قيم مشكوك فيها','Suspect values')}</small>`:''}</div></div>
+  <div class=apb><button class="apt${p.verified?' on':''}" data-a=vf data-id=${p.id}>${p.verified?'✓':'○'} ${L2('المواصفات','Specs')}</button><button class="apt${p.dsOk?' on':''}" data-a=dso data-id=${p.id}>${p.dsOk?'✓':'○'} ${L2('الداتاشيت','Datasheet')}</button>${dsLink(p,x=>x)}<span class=aps></span><button class=api data-a=edit data-id=${p.id} title="${t('edit')}">✎</button><button class="api${p.noCmp?' on':''}" data-a=nocmp data-id=${p.id} title="${L2('إخفاء من المقارنة','Hide from compare')}">🚫</button><button class="api del" data-a=del data-id=${p.id} title="${L2('حذف','Delete')}">🗑</button></div>${ce?`<div class=apcs>${ce}</div>`:''}</div>`};
+ const unv=S.prods.filter(p=>!p.verified||!p.dsOk).length,nRev=(S.adminRev||[]).length,vToday=((S.vis||[]).find(x=>x.day==bgDay())||{}).s||0;
+ const TABS=[['home','🏠',L2('الرئيسية','Overview'),0,0],['pend','✅',L2('الموافقات','Approvals'),pend.length+nCert,1],['prods','📦',L2('المنتجات','Products'),nSus,1],['cos','🏪',L2('الشركات','Companies'),appr.length,0],['onb','➕',L2('إضافة بالنيابة','Onboard'),0,0],['news','📰',L2('الأخبار','News'),nDraft,1],['rev','💬',L2('التعليقات','Reviews'),0,0],['vis','📊',L2('الزوار','Visitors'),0,0],['tools','🔧',L2('أدوات','Tools'),0,0]];
+ let tab=S.admTab||(()=>{try{return localStorage.getItem('admTab')}catch(e){}})()||'home';if(!TABS.some(x=>x[0]==tab))tab='home';
+ const bar=`<nav class=atb>${TABS.map(([k,ic,l,n,w])=>`<button class="${k==tab?'on':''}" data-a=admtab data-s=${k}><span>${ic}</span>${l}${n?`<em class="${w?'w':''}">${n}</em>`:''}</button>`).join('')}</nav>`;
+ const srch=(ph,n)=>`<div class=aqs><input type=search placeholder="🔍 ${ph}" oninput="admQ(this)" data-n=${n}></div>`;
+ const lim=S.admN||20,more=(tot)=>tot>lim?`<button class=amore data-a=admmore>${L2('عرض المزيد','Show more')} (${tot-lim})</button>`:'';
+ const tagQ=(h,q)=>h.replace(/^<div class="?card/,m=>`<div data-q="${esc(String(q).toLowerCase())}" class=${m.slice(11)}`);
+ const hello=`<div class=ahero><div><small>${L2('لوحة الإدارة','Admin panel')}</small><b>${L2('أهلاً بك 👋','Welcome back 👋')}</b><span>${pend.length+nCert+nSus+nDraft?L2(`لديك ${pend.length+nCert+nSus+nDraft} مهام تنتظرك`,`You have ${pend.length+nCert+nSus+nDraft} things waiting`):L2('كل شيء تمام ✅ لا توجد مهام','All clear ✅ nothing waiting')}</span></div><div class=ahk><b>${vToday}</b><small>${L2('زيارة اليوم','visits today')}</small></div></div>`;
+ const todo=(k,ic,lab,n,warn,f)=>`<button class="atd${warn&&n?' w':''}" data-a=admtab data-s=${k} ${f?`data-f=${f}`:''}><span>${ic}</span><b>${n}</b><small>${lab}</small></button>`;
+ const pf=S.admPf||'all',PF=[['all',L2('الكل','All'),prods.length],['sus','⚠️ '+L2('مشكوك','Suspect'),nSus],['unv',L2('غير مؤكد','Unverified'),unv],['ok','✓ '+L2('مؤكد','Verified'),prods.length-unv]];
+ const pl=prods.filter(p=>pf=='all'||(pf=='sus'?suspect(p)&&!p.noCmp:pf=='unv'?!p.verified||!p.dsOk:p.verified&&p.dsOk));
+ const body={
+  home:hello+`<div class=atds>${todo('pend','🏢',L2('شركات بانتظار الموافقة','Companies to approve'),pend.length,1)}${todo('pend','📜',L2('شهادات للمراجعة','Certificates to review'),nCert,1)}${todo('prods','⚠️',L2('منتجات مشكوك فيها','Suspect products'),nSus,1,'sus')}${todo('prods','🔎',L2('منتجات غير مؤكدة','Unverified products'),unv,0,'unv')}${todo('news','📰',L2('أخبار غير منشورة','Unpublished news'),nDraft,0)}${todo('rev','💬',L2('تعليقات','Reviews'),nRev,0)}</div>
+   <div class=aqa><b>${L2('اختصارات سريعة','Quick actions')}</b><div><button data-a=admtab data-s=onb>➕ ${L2('أضف شركة أو منتج','Add company or product')}</button><button data-a=admtab data-s=news>📰 ${L2('أضف خبراً','Add news')}</button><button data-a=admtab data-s=vis>📊 ${L2('الزوار','Visitors')}</button><button data-a=view data-v=add>📦 ${L2('منتج جديد','New product')}</button></div></div>`,
+  pend:admSec('pend','🏢',ar?'شركات بانتظار الموافقة':'Companies awaiting approval',pend.length,pend.length?`<div class=grid>${pend.map(ucard).join('')}</div>`:`<p class=note>✅ ${ar?'لا توجد شركات بانتظار الموافقة':'No companies waiting'}</p>`,1)+admSec('certs','📜',t('certsT'),nCert,`<div id=ac>${certListHtml()}</div>`,1),
+  prods:`<div class=apf>${PF.map(([k,l,n])=>`<button class="${k==pf?'on':''}" data-a=admpf data-s=${k}>${l} <em>${n}</em></button>`).join('')}</div>`+srch(L2('ابحث بالماركة أو الموديل أو الشركة','Search brand, model or company'),lim)+`<div class=grid>${pl.map((p,i)=>tagQ(pcard(p),`${p.brand} ${p.model} ${own(p).name||''}`).replace(/^<div /,`<div ${i>=lim?'hidden ':''}`)).join('')}</div>${more(pl.length)}`,
+  cos:srch(L2('ابحث باسم الشركة أو المدينة أو الهاتف','Search name, city or phone'),lim)+`<div class=grid>${appr.map((u,i)=>tagQ(ucard(u),`${u.name||''} ${cityLbl(u)} ${u.phone||''}`).replace(/^<div /,`<div ${i>=lim?'hidden ':''}`)).join('')}</div>${more(appr.length)}`,
+  onb:admTools(),
+  news:newsAdm(),
+  rev:`<div id=admrv>${admRevHtml()}</div>`,
+  vis:`<div id=visd>${visHtml()}</div>`,
+  tools:`<div class=bar><button data-a=tgtest>🔔 ${ar?'اختبار تنبيه تيليجرام':'Test Telegram alert'}</button></div>`};
+ return `<div class=admw>${bar}<div class=atp>${body[tab]}</div></div>`};
+function nTog(e){S.nOpen=S.nOpen||{};if(e.open)S.nOpen[e.dataset.nid]=1;else delete S.nOpen[e.dataset.nid]}
+function admQ(inp){const q=inp.value.trim().toLowerCase(),n=+inp.dataset.n||20,w=inp.closest('.atp');let k=0;w.querySelectorAll('.grid>[data-q]').forEach(c=>{const ok=q?c.dataset.q.includes(q):k<n;if(!q)k++;c.hidden=!ok});const m=w.querySelector('.amore');if(m)m.hidden=!!q}
 const revOf=pid=>(S.allRev||[]).filter(r=>r.pid==pid);
 const socLine=pid=>{const L=revOf(pid),a=revAvg(L),h=hearted(pid);return `<button class="hrt sm ${h?'on':''}" data-a=heart data-id=${pid}>${h?'❤️':'🤍'} <b data-hc=${pid}>${heartN(pid)}</b></button>${a?`<span class=soc1>${starsTxt(a.avg,'stars sm')} <b>${a.avg.toFixed(1)}</b></span>`:''}${L.length?`<span class=soc1>💬 ${L.length}</span>`:''}`};
 const homeRev=()=>{const L=(S.allRev||[]).filter(r=>(r.text||'').length>1&&S.prods.some(p=>p.id==r.pid)).slice(0,3);if(!L.length)return '<div id=hrv></div>';
  return `<section id=hrv class="hrv rv on"><h2>💬 ${L2('آخر آراء الزبائن','Latest customer reviews')}</h2>${L.map(r=>{const p=S.prods.find(x=>x.id==r.pid);return `<div class=hrvi data-a=open data-id=${p.id}><img src="${esc(p.thumb||'')}" alt=""><div><b>${esc(r.name||'زبون')}</b>${r.stars?starsTxt(r.stars,'stars sm'):''}<small>${r.created?ago(r.created):''}</small><p>${esc(r.text.length>140?r.text.slice(0,140)+'…':r.text)}</p><small class=hrvp>${esc(p.brand)} ${esc(p.model)}</small></div></div>`}).join('')}</section>`};
+const specOf=p=>{const k=pset(p);return k=='battery'&&p.kwh?`🔋 ${p.kwh} kWh${p.volt?` · ${p.volt}V`:''}`:k=='inverter'&&p.kw?`⚡ ${p.kw} kW`:k=='panel'&&p.watt?`☀️ ${p.watt} W`:k=='kit'&&p.kitKw?`🧰 ${p.kitKw} kW`:''};
 const slider=()=>{const l=S.prods.slice(0,8);if(!l.length)return'';
- return `<section class=slw><span class=pill>🆕 ${L2('جديد السوق','Just in')}</span><h2>${t('latest')}</h2><div class=sl id=sl><div class=tr id=tr>${l.map(p=>`<div class=sli data-a=open data-id=${p.id}><img src="${esc(p.thumb||'')}" alt=""><div><span class="tag ok">${t('newT')}</span><h3>${esc(p.brand)} ${esc(p.model)}</h3><p>${money(p)}</p><small>${esc(own(p).name||'')} · ${cityLbl(own(p))}</small><div class=socl data-soc=${p.id}>${socLine(p.id)}</div></div></div>`).join('')}</div>
- <button class="sb l" data-a=sl data-d=-1 aria-label="prev">❮</button><button class="sb r" data-a=sl data-d=1 aria-label="next">❯</button><div class=dots>${l.map((_,i)=>`<i data-a=sl data-i=${i}></i>`).join('')}</div></div></section>`};
+ return `<section class=slw><span class=pill>🆕 ${L2('جديد السوق','Just in')}</span><h2>${t('latest')}</h2><div class="sl sx" id=sl><div class=tr id=tr>${l.map((p,i)=>{const o=own(p),sp=specOf(p);return `<div class=sli data-a=open data-id=${p.id}><div class=sxi><img class=sxbg src="${esc(p.thumb||'')}" alt="" aria-hidden=true><img class=sxf src="${esc(p.thumb||'')}" alt="" ${i?'loading=lazy':''}><span class=sxn>${t('newT')}</span>${p.onSale?`<span class=sxs>🏷️ -${salePct(p)}%</span>`:''}</div>
+ <div class=sxd><small class=sxk>${esc(p.brand)}</small><h3>${esc(p.model)}</h3><div class=sxc>${sp?`<span dir=ltr>${sp}</span>`:''}<span>📍 ${cityLbl(o)}</span></div><div class=sxr><div class=sxp>${money(p)}</div><span class=sxg>${L2('التفاصيل','Details')} ←</span></div><small class=sxo>🏪 ${esc(o.name||'')}</small><div class=socl data-soc=${p.id}>${socLine(p.id)}</div></div></div>`}).join('')}</div>
+ <button class="sb l" data-a=sl data-d=-1 aria-label="prev">❮</button><button class="sb r" data-a=sl data-d=1 aria-label="next">❯</button><div class=dots>${l.map((_,i)=>`<i data-a=sl data-i=${i}></i>`).join('')}</div><div class=sxbar><i></i></div></div></section>`};
 const TYPW=()=>S.lang=='ar'?['بالأمبير ⚡','وقارن البطاريات 🔋','وتواصل مع أقرب تاجر 📍','بأفضل الأسعار والعروض 💰']:['sized in amps ⚡','batteries compared 🔋','dealers near you 📍','best prices & offers 💰'];
 let typT=0;function typer(){if(typT||reduced())return;let w=0,i=0,del=0,hold=0;typT=setInterval(()=>{const e=document.getElementById('typed');if(!e)return;const W=TYPW(),cur=W[w%W.length];if(hold){hold--;return}
  if(!del){i++;if(i>=[...cur].length){del=1;hold=28}}else{i--;if(i<=0){del=0;w++;hold=4}}e.textContent=[...(W[w%W.length])].slice(0,Math.max(i,0)).join('')||'​'},70)}
@@ -1606,10 +1743,23 @@ const marq=()=>{const m={};S.prods.forEach(p=>{const b=(p.brand||'').trim();if(!
  if(l.length<10)l=l.concat(C.brands.filter(b=>!have.has(b.toLowerCase())).slice(0,14-l.length).map(b=>[b,0]));if(!l.length)return'';
  const it=l.map(([b,n])=>n?`<button class=mqi data-a=mqb data-b="${esc(b)}">${esc(b)}<small>${n}</small></button>`:`<span class=mqi>${esc(b)}</span>`).join('');
  return `<section class=mq aria-label="${L2('الماركات','Brands')}"><div class=mqt>${it}${(l.length<20?it:'').replace(/<button /g,'<button tabindex=-1 ')}${(it+(l.length<20?it:'')).replace(/<button /g,'<button tabindex=-1 ')}</div></section>`};
-const howTo=()=>`<section class="how rv"><span class=pill>🧭 ${L2('كيف يعمل شمسية؟','How Shamsia works')}</span><h2 class=h2c>${L2('ثلاث خطوات','Three steps')} <span class=gt2>${L2('لمنظومتك','to your system')}</span></h2><div class=hw>${[['🧮',L2('احسب','Calculate'),L2('أدخل الأمبير وساعات القطع، ونقترح لك الألواح والانفرتر والبطارية.','Enter your amps and outage hours; we suggest panels, inverter and battery.'),'goCalc',''],['⚖️',L2('قارن','Compare'),L2('قارن المواصفات الحقيقية والضمان والأسعار بين الماركات.','Compare real specs, warranty and prices across brands.'),'view','products'],['💬',L2('تواصل','Connect'),L2('كلّم التاجر أو الفني في محافظتك مباشرة عبر واتساب.','Message the dealer or installer in your province on WhatsApp.'),'view','directory']].map(([e,h,d,a,v],i)=>`<button class=hwi data-a=${a} ${v?`data-v=${v}`:''}><i>${e}</i><em>${i+1}</em><b>${h}</b><small>${d}</small></button>`).join('')}</div></section>`;
+const HOW=()=>[['🧮',L2('احسب','Calculate'),L2('أدخل الأمبير وساعات القطع، ونقترح لك الألواح والانفرتر والبطارية المناسبة لبيتك.','Enter your amps and outage hours, and we suggest the right panels, inverter and battery for your home.'),'data-a=goCalc',L2('ابدأ الحساب','Start calculating')],['⚖️',L2('قارن','Compare'),L2('قارن المواصفات الحقيقية والضمان والأسعار بين الماركات قبل أن تشتري.','Compare real specs, warranty and prices across brands before you buy.'),'data-a=view data-v=products',L2('تصفّح المنتجات','Browse products')],['💬',L2('تواصل','Connect'),L2('كلّم التاجر أو الفني في محافظتك مباشرة عبر واتساب، بدون وسيط.','Message the dealer or installer in your province directly on WhatsApp, no middleman.'),'data-a=view data-v=directory',L2('دليل التجار','Dealer directory')]];
+const howTo=()=>{const H=HOW();return `<section class="how rv"><span class=pill>🧭 ${L2('كيف يعمل شمسية؟','How Shamsia works')}</span><h2 class=h2c>${L2('ثلاث خطوات','Three steps')} <span class=gt2>${L2('لمنظومتك','to your system')}</span></h2>
+ <div class=stp><i class=stl><i id=stf></i></i>${H.map(([e,h],i)=>`<button class="sn${i?'':' on'}" data-a=hstep data-i=${i}><i>${e}</i><em>${i+1}</em><b>${h}</b></button>`).join('')}</div>
+ <div class=sbox><p><span id=hsd>${H[0][2]}</span><span class=caret2></span></p><button class="pri shn" id=hsb ${H[0][3]}>${H[0][4]} ←</button></div></section>`};
+let howT=0,howI=0,howTy=0;
+function howSet(i,user){const H=HOW(),e=$('#hsd'),b=$('#hsb');if(!e||!b)return;howI=(i+H.length)%H.length;$$('.sn').forEach((n,j)=>n.classList.toggle('on',j==howI));const f=$('#stf');if(f)f.style.width=(howI/(H.length-1)*100)+'%';
+ const h=H[howI],a=document.createElement('div');a.innerHTML=`<button ${h[3]}></button>`;['data-a','data-v'].forEach(k=>{const v=a.firstChild.getAttribute(k);v==null?b.removeAttribute(k):b.setAttribute(k,v)});b.innerHTML=h[4]+' ←';
+ if(user&&howT){clearInterval(howT);howT=-1}typeIn(e,h[2])}
+function typeIn(e,txt){clearInterval(howTy);if(reduced()){e.textContent=txt;return}const c=[...txt];let k=0;e.textContent='';e.parentNode.classList.add('typ');howTy=setInterval(()=>{k+=2;e.textContent=c.slice(0,k).join('');if(k>=c.length){clearInterval(howTy);e.parentNode.classList.remove('typ')}},28)}
+function howStart(){const e=$('#hsd');if(!e)return;howI=0;if(howT>0)clearInterval(howT);if(howT==-1)howT=0;
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();typeIn(e,HOW()[0][2]);if(!reduced())howT=setInterval(()=>{if(!document.getElementById('hsd')){clearInterval(howT);howT=0;return}howSet(howI+1)},6500)}},{threshold:.4});io.observe(e)}}
+function twGo(){if(reduced()||!('IntersectionObserver' in window))return;$$('.twg').forEach(g=>{const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const L=[...g.querySelectorAll('[data-tw]')];let n=0;
+ const next=()=>{const e=L[n++];if(!e)return;const d=e.querySelector('.twd'),r=e.querySelector('.twr'),c=[...(d.textContent+r.textContent)];let k=0;e.classList.add('go');const iv=setInterval(()=>{k+=2;d.textContent=c.slice(0,k).join('');r.textContent=c.slice(k).join('');if(k>=c.length){clearInterval(iv);e.classList.remove('go');next()}},22)};next()},{threshold:.3});io.observe(g)})}
+const tw=x=>`<span class=tw data-tw><span class=twd></span><span class=twr>${x}</span></span>`;
 const pitchCta=()=>S.me?(canSell()?`<button class=cta data-a=view data-v=add>${t('addP')}</button>`:`<button class=cta data-a=view data-v=profile>${t('profile')}</button>`):`<button class=cta data-a=view data-v=register>${t('joinNow')}</button><button data-a=view data-v=login>${t('haveAcc')}</button>`;
-const pitch=()=>`<section class="pitch rv"><span class=pill>🤝 ${L2('للتجار والشركات','For dealers & companies')}</span><h2>${t('pitchT')}</h2><p>${t('pitchS')}</p>
- <div class=ben>${[['📞','b1'],['✅','b2'],['⚖️','b3'],['🔗','b4']].map(([e,k])=>`<div><span>${e}</span><b>${t(k+'t')}</b><small>${t(k+'d')}</small></div>`).join('')}</div>
+const pitch=()=>`<section class="pitch rv twg"><span class=pill>🤝 ${L2('للتجار والشركات','For dealers & companies')}</span><h2>${t('pitchT')}</h2><p>${t('pitchS')}</p>
+ <div class="ben bx">${[['📞','b1'],['✅','b2'],['⚖️','b3'],['🔗','b4']].map(([e,k])=>`<div><i class=bi>${e}</i><p><b>${t(k+'t')}</b><small>${tw(t(k+'d'))}</small></p></div>`).join('')}</div>
  <ol class=steps><li>${t('st1')}</li><li>${t('st2')}</li><li>${t('st3')}</li></ol><div class=bar style="justify-content:center;margin:0">${pitchCta()}</div></section>`;
 const stats=()=>{const ok=S.users.filter(u=>u.approved),c=[[ok.filter(u=>u.role!='installer').length,'sDealers','🏪'],[ok.filter(u=>u.role=='installer').length,'sInst','🔧'],[S.prods.length,'sProds','📦'],[new Set(ok.flatMap(u=>coCities(u)).filter(c=>c!='IQ')).size,'sCities','📍']].filter(x=>x[0]>0);
  return c.length?`<section class="stats rv">${c.map(([n,k,e])=>`<div><span>${e}</span><b data-cnt=${n}>0</b><small>${t(k)}</small></div>`).join('')}</section>`:''};
@@ -1636,8 +1786,8 @@ const vNews=()=>{const all=nLive(),l=S.nc?all.filter(n=>n.cat==S.nc):all;
 const newsTeaser=()=>{const l=nLive().slice(0,3);if(!l.length)return'';
  return `<section class="nt rv"><h2>📰 ${t('nT')}</h2><div class=ntl>${l.map(n=>`<a class=nti href="#news"><small>${(NCAT[n.cat]||NCAT.world)[0]} ${esc(nDate(n))}</small><b>${esc(nl(n,'title'))}</b></a>`).join('')}</div><div class=bar style="justify-content:center"><button class=pri data-a=view data-v=news>${t('nMore')} ←</button></div></section>`};
 const newsAdm=()=>{const ar=S.lang=='ar',L=(S.news||[]).slice().sort((a,b)=>(b.created?.seconds||9e9)-(a.created?.seconds||9e9));
- const row=n=>`<div class="card nadm"><small>${n.status=='live'?'🟢 '+(ar?'منشور (live)':'Live'):'🟡 '+(ar?'مسودة (draft)':'Draft')} · ${esc(n.date||'')} · ${esc(n.source||'')} · ${(NCAT[n.cat]||NCAT.world)[0]}</small><input data-nf=title_ar data-id=${n.id} value="${esc(n.title_ar)}"><textarea data-nf=summary_ar data-id=${n.id} rows=4>${esc(n.summary_ar)}</textarea><a href="${esc(n.url||'#')}" target=_blank rel=noopener>${esc(n.url||'')}</a><div class=bar>${n.status=='live'?`<button data-a=newsub data-id=${n.id}>⏸ ${ar?'إخفاء (unpublish)':'Unpublish'}</button>`:`<button class=pri data-a=newspub data-id=${n.id}>✅ ${ar?'نشر (publish)':'Publish'}</button>`}<button class=dng data-a=newsdel data-id=${n.id}>🗑</button></div></div>`;
- return `<div id=newsAdm class=form><label>${t('nImp')}</label><textarea id=nimp rows=5 dir=ltr placeholder='[{"cat":"iraq","date":"2026-11-23","source":"Reuters","url":"https://...","title_ar":"...","summary_ar":"..."}]'></textarea><div class=bar><button class=pri data-a=newsimp>⬇ ${t('nImpB')}</button><button data-a=newspubAll>✅ ${t('nPubAll')}</button></div></div><div class=grid>${L.map(row).join('')}</div>`};
+ const row=n=>`<details class="card nadm${n.status=='live'?'':' dr'}" data-nid=${n.id} ontoggle="nTog(this)" ${(S.nOpen||{})[n.id]?'open':''}><summary><span class=nst>${n.status=='live'?'🟢':'🟡'}</span><span class=nsb><b>${esc(n.title_ar||'')}</b><small>${esc(n.date||'')} · ${esc(n.source||'')} · ${(NCAT[n.cat]||NCAT.world)[0]}</small></span></summary><small>${n.status=='live'?'🟢 '+(ar?'منشور (live)':'Live'):'🟡 '+(ar?'مسودة (draft)':'Draft')}</small><input data-nf=title_ar data-id=${n.id} value="${esc(n.title_ar)}"><textarea data-nf=summary_ar data-id=${n.id} rows=4>${esc(n.summary_ar)}</textarea><a href="${esc(n.url||'#')}" target=_blank rel=noopener>${esc(n.url||'')}</a><div class=bar>${n.status=='live'?`<button data-a=newsub data-id=${n.id}>⏸ ${ar?'إخفاء (unpublish)':'Unpublish'}</button>`:`<button class=pri data-a=newspub data-id=${n.id}>✅ ${ar?'نشر (publish)':'Publish'}</button>`}<button class=dng data-a=newsdel data-id=${n.id}>🗑</button></div></details>`;
+ return `<details id=newsAdm class="form nimp"><summary>⬇ ${t('nImp')}</summary><textarea id=nimp rows=5 dir=ltr placeholder='[{"cat":"iraq","date":"2026-11-23","source":"Reuters","url":"https://...","title_ar":"...","summary_ar":"..."}]'></textarea><div class=bar><button class=pri data-a=newsimp>⬇ ${t('nImpB')}</button><button data-a=newspubAll>✅ ${t('nPubAll')}</button></div></details><div class="grid nlist">${L.map(row).join('')}</div>`};
 const vHome=()=>{const c=S.calc,inp=(k,d)=>`<div class=fld><label>${t(k)}</label><input name=${k} type=number min=0 step=any inputmode=decimal value="${c[k]??d}"></div>`;
  const ok=S.users.filter(u=>u.approved),nCo=ok.length,nCity=new Set(ok.flatMap(u=>coCities(u)).filter(c=>c!='IQ')).size;
  const chip=(e,b,s2,a)=>`<${a?'button':'span'} class=fch ${a||''}><i>${e}</i><span><b>${b}</b><small>${s2}</small></span></${a?'button':'span'}>`;
@@ -1770,7 +1920,7 @@ function render(){salesTick();document.documentElement.lang=S.lang;document.docu
  if(S.view=='detail'){const dp=S.prods.find(x=>x.id==S.pid);if(dp)trk('views',dp.id,dp.ownerId)}
  if(['profile','mine'].includes(S.view)){loadStats();fillPS()}
  if(S.view=='admin'){loadAdminCerts();loadVisits()}
- stagger(app);initSlider();reveal();typer();fabObs();showInstall();if(!S.menu)renderMenu();$('#ft').innerHTML=`<img class=flogo src="logo-full.webp" alt="${t('ftT')}" width=180 height=204 loading=lazy><div><b>${t('ftT')}</b></div><div>${t('ftS')}</div><div><button data-a=view data-v=guide>📘 ${t('guide')}</button> <button data-a=view data-v=awards>🏆 ${t('awBtn')}</button> <a href="${SPON_URL}" target=_blank rel="noopener sponsored" style="color:inherit">🏠 ${t('sponT')}</a></div>`;if(S.view=='home')calcRun()}
+ stagger(app);initSlider();reveal();typer();howStart();twGo();{const h=$('#hd');if(h)document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px')}fabObs();showInstall();if(!S.menu)renderMenu();$('#ft').innerHTML=`<img class=flogo src="logo-full.webp" alt="${t('ftT')}" width=180 height=204 loading=lazy><div><b>${t('ftT')}</b></div><div>${t('ftS')}</div><div><button data-a=view data-v=guide>📘 ${t('guide')}</button> <button data-a=view data-v=awards>🏆 ${t('awBtn')}</button> <a href="${SPON_URL}" target=_blank rel="noopener sponsored" style="color:inherit">🏠 ${t('sponT')}</a></div>`;if(S.view=='home')calcRun()}
 
 /* ---------- live validation ---------- */
 const collect=form=>{const v={};for(const f of C.fieldsAll(curSet()))v[f.k]=f.type=='certs'?readCerts(form):f.type=='multi'?[...form.querySelectorAll(`[name=${f.k}]:checked`)].map(x=>x.value):form.elements[f.k].value.trim();v.tags=[...form.querySelectorAll('[name=tags]:checked')].map(x=>x.value);return v};
@@ -1868,10 +2018,11 @@ const A={
  rvdel:async d=>{if(!confirm(S.lang=='ar'?'حذف هذا التعليق؟':'Delete this review?'))return;try{await db.doc('reviews/'+d.id).delete();if(isAdmin())for(const c of ((S.rev||{})[d.p]||[]).filter(r=>r.parent==d.id))await db.doc('reviews/'+c.id).delete().catch(()=>{});toast('🗑');if(S.rev&&S.rev[d.p])S.rev[d.p]=S.rev[d.p].filter(r=>r.id!=d.id&&r.parent!=d.id);const e=$('#rvbox'),p=S.prods.find(x=>x.id==d.p);if(e&&p)e.outerHTML=revBox(p)}catch(e){toast(e.message)}},
  visd:d=>{S.visD=+d.n;const e=$('#visd');if(e)e.innerHTML=visHtml()},
  visr:()=>{S.visAt=0;S.vis=null;const e=$('#visd');if(e)e.innerHTML=visHtml();loadVisits()},
+ admtab:d=>{S.admTab=d.s;S.admN=20;if(d.f)S.admPf=d.f;try{localStorage.setItem('admTab',d.s)}catch(e){}render();const w=$('.admw'),h=$('#hd');if(w){const o=(h?h.offsetHeight:70)-10,tp=w.getBoundingClientRect().top;if(tp<o)scrollTo(0,tp+scrollY-o)}},admpf:d=>{S.admPf=d.s;S.admN=20;render()},admmore:()=>{S.admN=(S.admN||20)+20;const y=scrollY;render();scrollTo(0,y)},
  admgo:d=>{const e=document.getElementById('adm-'+d.s);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},
  theme:()=>{const d=isDark()?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.theme=d}catch(e){}setTcm();render();renderMenu()},
  open:d=>go('p-'+d.id),
- find:d=>{S.f={cat:d.c};go('products')},mqb:d=>{S.f={brand:d.b};go('products')},
+ find:d=>{S.f={cat:d.c};go('products')},mqb:d=>{S.f={brand:d.b};go('products')},hstep:d=>howSet(+d.i,1),
  sl:d=>{slide(d.i!==undefined?+d.i:S.si+ +d.d);initSlider()},
  saveP:async(d,el)=>{const f=$('#pf').elements,g=k=>f[k].value.trim();if(!instCheck(f)){toast(t('fix'));return}el.disabled=true;
   try{const cs=readCities($('#pf'),'cities');if(!cs.length){toast(S.lang=='ar'?'اختر محافظة واحدة على الأقل':'Pick at least one province');el.disabled=false;return}const data={cities:cs,city:cs[0],name:g('name'),phone:g('phone'),whatsapp:g('whatsapp'),address:g('address'),mapsUrl:safe(g('mapsUrl')),brands:g('brands').split(/[,،]/).map(s=>s.trim()).filter(Boolean),links:Object.fromEntries(SOC.map(([k])=>[k,safe(g(k))]).filter(x=>x[1])),inst:instRead($('#pf').elements)};
