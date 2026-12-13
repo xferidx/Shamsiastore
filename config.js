@@ -16,7 +16,7 @@ const CONFIG = {
   // Note: this file is public, so anyone could use the token to message YOU. If that happens, revoke it in @BotFather.
   telegram: { token: "9213157732:AAEzgjDhgBaHaOU-E029fC1DOY7tBnwxkks", chatId: "129051601" },
   cities: [["Baghdad","بغداد"],["Basra","البصرة"],["Mosul","الموصل"],["Erbil","أربيل"],["Sulaymaniyah","السليمانية"],["Duhok","دهوك"],["Kirkuk","كركوك"],["Najaf","النجف"],["Karbala","كربلاء"],["Nasiriyah","الناصرية"],["Amarah","العمارة"],["Diwaniyah","الديوانية"],["Hillah","الحلة"],["Kut","الكوت"],["Ramadi","الرمادي"],["Fallujah","الفلوجة"],["Tikrit","تكريت"],["Baqubah","بعقوبة"],["Samawah","السماوة"]],
-  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen","Sako","AlpSolarr","Sofar","Better Energy"],
+  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen","Sako","AlpSolarr","Sofar","Better Energy","AIKO"],
   limits: {
     cyclesMax: { LFP:15000, NMC:6000, LEAD:3000 },
     kwhTol: 0.05,                   // kWh vs V x Ah / 1000
@@ -666,6 +666,13 @@ CONFIG.library.push(...[[640,23.69,49.52,16.38],[645,23.88,49.62,16.46],[650,24.
  .map(([w,eff,voc,isc])=>({cat:"panel",brand:"Longi",model:`LR8-66HVDF-${w}M`,alias:`Hi-MO X10 Guardian ${w}`,ds:"https://solaris.green/images/uploaded/Longi%20Bifacial%20LR8-66HVDF-655M%C2%A0HiMo%20X10%20Guardian.pdf",
   note:{ar:"Hi-MO X10 Guardian: نفس لوح LR8-66HVD مع إطار مضاد للغبار ببراءة اختراع يقلل تراكم الغبار على اللوح · N-type بتقنية HPBC 2.0 (خلايا خلفية التلامس BC) ثنائي الوجه (زجاج-زجاج 2+2 ملم، ثنائية الوجه 75±5%) · 132 خلية · معامل حرارة −0.26%/°م · 2382×1134×30 ملم · 1500 فولت · يعمل من −40 إلى 85°م · ضمان المنتج 15 سنة والقدرة 30 سنة (88.85%) · الموديلات من 640 إلى 665 واط",
         en:"Hi-MO X10 Guardian: the LR8-66HVD with a patented anti-dust frame that reduces dust build-up · N-type HPBC 2.0 back-contact (BC) bifacial (2+2 mm glass-glass, 75±5% bifaciality) · 132 cells · −0.26 %/°C · 2382×1134×30 mm · 1500 V · −40 to 85 °C · 15-year product, 30-year power warranty (88.85%) · 640–665 W models"},
+  specs:{watt:w,cell:"bc",voc,isc,eff,ip:"IP68",kg:33.5}})));
+
+// AIKO Stellar 1N+66 Dual-Glass 635–665 W (AIKO-Axxx-GRH66Dw) — datasheet DSDr 2410 V1.2 (via vicoexport.com); range, warranty and -0.26 %/°C confirmed on aikosolar.com
+CONFIG.library.push(...[[635,23.5,49.00,16.41],[640,23.7,49.10,16.48],[645,23.9,49.20,16.55],[650,24.1,49.30,16.62],[655,24.2,49.40,16.69],[660,24.4,49.50,16.76],[665,24.6,49.60,16.83]]
+ .map(([w,eff,voc,isc])=>({cat:"panel",brand:"AIKO",model:`AIKO-A${w}-GRH66Dw`,alias:`Stellar 1N+66 ${w}`,ds:"https://www.vicoexport.com/wp-content/uploads/2025/12/Stellar-1NPlus66_AIKO-A-GRH66Dw-635-665W_2382x1134x30mm_DSDr_2410_V1.2_Vico_Expor_Solar_Energy.pdf",
+  note:{ar:"Stellar 1N+66 لوح N-type بخلايا ABC (كل التلامسات في الخلف BC) ثنائي الوجه (زجاج-زجاج 2+2 ملم، ثنائية الوجه 70±5%) · 132 خلية · معامل حرارة −0.26%/°م · 2382×1134×30 ملم · 1500 فولت · يعمل من −40 إلى 85°م · مقاومة الحريق Class A · ضمان المنتج 15 سنة والقدرة 30 سنة (88.85%) · الموديلات من 635 إلى 665 واط",
+        en:"Stellar 1N+66 N-type ABC all-back-contact (BC) bifacial (2+2 mm glass-glass, 70±5% bifaciality) · 132 cells · −0.26 %/°C · 2382×1134×30 mm · 1500 V · −40 to 85 °C · fire class A · 15-year product, 30-year power warranty (88.85%) · 635–665 W models"},
   specs:{watt:w,cell:"bc",voc,isc,eff,ip:"IP68",kg:33.5}})));
 
 // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
