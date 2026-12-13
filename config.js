@@ -661,6 +661,13 @@ CONFIG.library.push(...[[640,23.69,49.52,16.38],[645,23.88,49.62,16.46],[650,24.
         en:"N-type HPBC 2.0 back-contact (BC) bifacial (2+2 mm glass-glass, 75±5% bifaciality) · 132 cells · −0.26 %/°C · 2382×1134×30 mm · 1500 V · −40 to 85 °C · better partial-shading tolerance · 15-year product, 30-year power warranty (88.85%) · 640–670 W models"},
   specs:{watt:w,cell:"bc",voc,isc,eff,ip:"IP68",kg:32.5}})));
 
+// LONGi Hi-MO X10 Guardian LR8-66HVDF 640–665 W (anti-dust frame) — datasheet LR8-66HVDF 640~665M (BGV01 20250821), via solaris.green
+CONFIG.library.push(...[[640,23.69,49.52,16.38],[645,23.88,49.62,16.46],[650,24.06,49.72,16.54],[655,24.25,49.82,16.62],[660,24.43,49.92,16.70],[665,24.62,50.02,16.78]]
+ .map(([w,eff,voc,isc])=>({cat:"panel",brand:"Longi",model:`LR8-66HVDF-${w}M`,alias:`Hi-MO X10 Guardian ${w}`,ds:"https://solaris.green/images/uploaded/Longi%20Bifacial%20LR8-66HVDF-655M%C2%A0HiMo%20X10%20Guardian.pdf",
+  note:{ar:"Hi-MO X10 Guardian: نفس لوح LR8-66HVD مع إطار مضاد للغبار ببراءة اختراع يقلل تراكم الغبار على اللوح · N-type بتقنية HPBC 2.0 (خلايا خلفية التلامس BC) ثنائي الوجه (زجاج-زجاج 2+2 ملم، ثنائية الوجه 75±5%) · 132 خلية · معامل حرارة −0.26%/°م · 2382×1134×30 ملم · 1500 فولت · يعمل من −40 إلى 85°م · ضمان المنتج 15 سنة والقدرة 30 سنة (88.85%) · الموديلات من 640 إلى 665 واط",
+        en:"Hi-MO X10 Guardian: the LR8-66HVD with a patented anti-dust frame that reduces dust build-up · N-type HPBC 2.0 back-contact (BC) bifacial (2+2 mm glass-glass, 75±5% bifaciality) · 132 cells · −0.26 %/°C · 2382×1134×30 mm · 1500 V · −40 to 85 °C · 15-year product, 30-year power warranty (88.85%) · 640–665 W models"},
+  specs:{watt:w,cell:"bc",voc,isc,eff,ip:"IP68",kg:33.5}})));
+
 // Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to turn Google Analytics off.
 CONFIG.gaId = "G-76H3GGE9BH";
 CONFIG.riyada = { ar:"المصدر: متجر طاقة الريادة (riyadaenergy.iq) نقلاً عن ورقة بيانات الشركة", en:"Source: Riyada Energy (riyadaenergy.iq), citing the manufacturer's datasheet" };
