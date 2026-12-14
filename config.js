@@ -302,7 +302,11 @@ CONFIG.library = [
   ...[["SPM 8000TL-HU",8,165],["SPM 10000TL-HU",10,200]].map(([m,kw,a]) => ({
     cat:"inverter", brand:"Growatt", model:m, ds:"https://www.pretapower.com/wp-content/uploads/2025/09/Datasheet-of-SPM-8000-10000TL-HU-Growatt-Hybrid-Solar-Inverter.pdf",
     note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · 150% لمدة 5 ثوانٍ · تحويل أقل من 10 ملي ثانية · −25…60°م ويخفّض فوق 45°م · حتى 6 أجهزة على التوازي · IP65 · ضمان 10 سنوات`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 150% for 5 s · < 10 ms switch-over · −25…60 °C, derating above 45 °C · up to 6 in parallel · IP65 · 10-year warranty` },
-    specs:{ itype:"hybrid", phase:"1", kw, mppt:3, pvVmax:600, battV:48, eff:97.5, comm:["CAN","RS485","WiFi"], ip:"IP65", kg:48.84 } }))
+    specs:{ itype:"hybrid", phase:"1", kw, mppt:3, pvVmax:600, battV:48, eff:97.5, comm:["CAN","RS485","WiFi"], ip:"IP65", kg:48.84 } })),
+  // Growatt SPF 6000 ES Plus: single-phase 48 V off-grid (official Growatt datasheet, au.growatt.com)
+  { cat:"inverter", brand:"Growatt", model:"SPF 6000 ES Plus", ds:"https://au.growatt.com/upload/file/SPF_6000_ES_Plus.pdf",
+    note:{ ar:"منفصل عن الشبكة (off-grid) أحادي الطور 48 فولت · ليثيوم أو رصاص · قدرة لحظية 12000 فولت أمبير · ألواح حتى 8000 واط (MPPT 120–450 فولت) · شحن شمسي 100 أمبير وشحن من الكهرباء 80 أمبير · تحويل 10 ملي ثانية (20 كحد أقصى) · حتى 6 أجهزة على التوازي · فلتر غبار · 0…55°م · IP20", en:"Single-phase 48 V off-grid · lithium or lead-acid · 12000 VA surge · up to 8000 W of PV (MPPT 120–450 V) · 100 A solar and 80 A AC charging · 10 ms switch-over (20 ms max) · up to 6 in parallel · dust filter · 0…55 °C · IP20" },
+    specs:{ itype:"offgrid", phase:"1", kw:6, mppt:2, pvVmax:500, battV:48, batA:100, eff:93, ip:"IP20", kg:13.5 } }
 ];
 CONFIG.itemOf = k => { for (const c of CONFIG.taxonomy) for (const g of c.groups) for (const i of g.items) if (i[0] === k) return i; return null; };
 CONFIG.setOf = (cat, tags) => { const s = new Set((tags || []).map(k => (CONFIG.itemOf(k) || [])[3] || cat)); return (!s.size || s.has(cat)) ? cat : [...s][0]; };
