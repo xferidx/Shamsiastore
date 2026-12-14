@@ -957,7 +957,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=140"></script>
+<script src="config.js?v=141"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -1062,7 +1062,7 @@ const IC={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h
 const ico=(k,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
 const appBar=()=>{const tab=(v,k,ic)=>`<button class="tl ${S.view==v?'act':''}" data-a=view data-v=${v}>${ico(ic||v)}<span>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</span></button>`;
  return `<div class=ab><button class="ib abm" data-a=menu aria-label="${t('menu')}">${ico('more')}</button>
- <button class=brand data-a=view data-v=home><img src="${LOGO}" alt=""><span><b dir=ltr>Shamsia Store</b><small><bdi class=ver dir=ltr>v140</bdi> · ${t('ftT')}</small></span></button>
+ <button class=brand data-a=view data-v=home><img src="${LOGO}" alt=""><span><b dir=ltr>Shamsia Store</b><small><bdi class=ver dir=ltr>v141</bdi> · ${t('ftT')}</small></span></button>
  <nav class=hn>${tab('home')}<button class="tl ${S.view=='calculator'?'act':''}" data-a=view data-v=calculator>${ico('calc')}<span>${L2('الحاسبة','Calculator')}</span></button>${tab('products')}${tab('news')}${tab('directory')}${tab('compare')}${canSell()?tab('mine')+tab('add','add','plus'):''}${isAdmin()?tab('admin'):''}</nav>
  <div class=abi><button class="ib txt" data-a=lang aria-label="language">${S.lang=='ar'?'EN':'ع'}</button><button class=ib data-a=theme aria-label="${isDark()?L2('الوضع الفاتح','Light mode'):L2('الوضع الداكن','Dark mode')}">${ico(isDark()?'sun':'moon')}</button>
  ${S.me?`<button class="ib av ${['profile','mine'].includes(S.view)?'act':''}" data-a=view data-v=${S.prof?'profile':'mine'} aria-label="${t('profile')}">${ico('user')}</button>`:`<button class="ib av" data-a=view data-v=login aria-label="${t('login')}">${ico('login')}</button>`}</div></div>
@@ -2007,8 +2007,8 @@ const A={
  lbu:d=>{const p=S.prods.find(x=>x.id==d.g),l=S.gal[d.g]||(p&&p.thumb?[p.thumb]:[]);if(!l.length)return;S.lbL=l;S.lbI=+d.i||0;showLb()},
  ncat:d=>{S.nc=d.c||'';render()},
  newsimp:async()=>{if(!isAdmin())return;let raw=($('#nimp')?.value||'').trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim(),arr;try{arr=JSON.parse(raw);if(!Array.isArray(arr))arr=arr.items||arr.news||[]}catch(e){toast(S.lang=='ar'?'الصيغة غير صحيحة (JSON)':'Invalid JSON');return}
-  const have=new Set((S.news||[]).map(n=>n.url));let ok=0;for(const x of arr){const u=String(x.url||'').trim();if(!x.title_ar||!/^https?:\/\//i.test(u)||have.has(u))continue;have.add(u);const d={cat:NCAT[x.cat]?x.cat:'world',date:String(x.date||new Date().toISOString().slice(0,10)).slice(0,10),source:String(x.source||'').slice(0,60),url:u,title_ar:String(x.title_ar).slice(0,200),summary_ar:String(x.summary_ar||'').slice(0,700),status:'draft',created:firebase.firestore.FieldValue.serverTimestamp()};if(x.title_en)d.title_en=String(x.title_en).slice(0,200);if(/^https:\/\//i.test(String(x.img||'')))d.img=String(x.img).slice(0,500);if(x.summary_en)d.summary_en=String(x.summary_en).slice(0,700);try{await db.collection('news').add(d);ok++}catch(e){toast(e.message);return}}
-  if($('#nimp'))$('#nimp').value='';toast((S.lang=='ar'?'تم استيراد ':'Imported ')+ok)},
+  const have=new Set((S.news||[]).map(n=>n.url));let ok=0,up=0;for(const x of arr){const u=String(x.url||'').trim();const ex=(S.news||[]).find(n=>n.url==u),im=String(x.img||'').trim();if(ex&&/^https:\/\//i.test(im)&&ex.img!=im){try{await db.collection('news').doc(ex.id).update({img:im.slice(0,500)});ex.img=im;up++}catch(e){toast(e.message);return}continue}if(!x.title_ar||!/^https?:\/\//i.test(u)||have.has(u))continue;have.add(u);const d={cat:NCAT[x.cat]?x.cat:'world',date:String(x.date||new Date().toISOString().slice(0,10)).slice(0,10),source:String(x.source||'').slice(0,60),url:u,title_ar:String(x.title_ar).slice(0,200),summary_ar:String(x.summary_ar||'').slice(0,700),status:'draft',created:firebase.firestore.FieldValue.serverTimestamp()};if(x.title_en)d.title_en=String(x.title_en).slice(0,200);if(/^https:\/\//i.test(String(x.img||'')))d.img=String(x.img).slice(0,500);if(x.summary_en)d.summary_en=String(x.summary_en).slice(0,700);try{await db.collection('news').add(d);ok++}catch(e){toast(e.message);return}}
+  if($('#nimp'))$('#nimp').value='';toast((S.lang=='ar'?'تم استيراد ':'Imported ')+ok+(up?(S.lang=='ar'?' · تحديث صور ':' · photos updated ')+up:''));if(up)render()},
  newspub:d=>{db.doc('news/'+d.id).update({status:'live',pubAt:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>toast(t('saved'))).catch(e=>toast(e.message))},
  newsub:d=>{db.doc('news/'+d.id).update({status:'draft'}).catch(e=>toast(e.message))},
  newsdel:d=>{if(confirm(S.lang=='ar'?'حذف الخبر؟':'Delete this item?'))db.doc('news/'+d.id).delete().catch(e=>toast(e.message))},
