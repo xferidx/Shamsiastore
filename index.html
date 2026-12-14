@@ -957,7 +957,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=142"></script>
+<script src="config.js?v=143"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -1062,7 +1062,7 @@ const IC={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h
 const ico=(k,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
 const appBar=()=>{const tab=(v,k,ic)=>`<button class="tl ${S.view==v?'act':''}" data-a=view data-v=${v}>${ico(ic||v)}<span>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</span></button>`;
  return `<div class=ab><button class="ib abm" data-a=menu aria-label="${t('menu')}">${ico('more')}</button>
- <button class=brand data-a=view data-v=home><img src="${LOGO}" alt=""><span><b dir=ltr>Shamsia Store</b><small><bdi class=ver dir=ltr>v142</bdi> · ${t('ftT')}</small></span></button>
+ <button class=brand data-a=view data-v=home><img src="${LOGO}" alt=""><span><b dir=ltr>Shamsia Store</b><small><bdi class=ver dir=ltr>v143</bdi> · ${t('ftT')}</small></span></button>
  <nav class=hn>${tab('home')}<button class="tl ${S.view=='calculator'?'act':''}" data-a=view data-v=calculator>${ico('calc')}<span>${L2('الحاسبة','Calculator')}</span></button>${tab('products')}${tab('news')}${tab('directory')}${tab('compare')}${canSell()?tab('mine')+tab('add','add','plus'):''}${isAdmin()?tab('admin'):''}</nav>
  <div class=abi><button class="ib txt" data-a=lang aria-label="language">${S.lang=='ar'?'EN':'ع'}</button><button class=ib data-a=theme aria-label="${isDark()?L2('الوضع الفاتح','Light mode'):L2('الوضع الداكن','Dark mode')}">${ico(isDark()?'sun':'moon')}</button>
  ${S.me?`<button class="ib av ${['profile','mine'].includes(S.view)?'act':''}" data-a=view data-v=${S.prof?'profile':'mine'} aria-label="${t('profile')}">${ico('user')}</button>`:`<button class="ib av" data-a=view data-v=login aria-label="${t('login')}">${ico('login')}</button>`}</div></div>
@@ -2130,7 +2130,7 @@ const A={
   if(bad.length){const fe=k=>k=='city'?$('#rf .cpick'):f[k];bad.forEach(k=>{const el=fe(k);if(!el)return;el.classList.add('bad');el.closest('.fld').insertAdjacentHTML('beforeend',`<div class="err ferr">${M[k]}</div>`)});const first=fe(bad[0]);first.scrollIntoView({block:'center',behavior:'smooth'});try{first.focus({preventScroll:true})}catch(_){}return toast(t('fix'))}
   if(!instCheck(f)){return toast(t('fix'))}
   const b=(d&&d.a=='greg')?$('#rf .gbtn'):$('#rf .pri');b.disabled=true;S.regBusy=1;
-  try{let cr;if(cmp)cr={user:S.me};else if(viaG){cr=await gSign();if(!cr){S.regBusy=0;b.disabled=false;return}const ex=(await db.doc('users/'+cr.user.uid).get()).data();if(ex){S.prof=ex;S.regBusy=0;b.disabled=false;toast(L2('عندك حساب مسجّل بهذا الـ Google — تم تسجيل دخولك','You already have an account with this Google login — you are now signed in'));return go('products')}}else cr=await auth.createUserWithEmailAndPassword(g('email'),g('pass'));const ph=await Promise.all([...(f.photos?.files||[])].slice(0,4).map(x=>shrink(x,480,25)));
+  try{let cr;if(cmp)cr={user:S.me};else if(viaG){cr=await gSign();if(!cr){S.regBusy=0;b.disabled=false;return}const ex=(await db.doc('users/'+cr.user.uid).get()).data();if(ex){S.prof=ex;S.regBusy=0;b.disabled=false;toast(L2('عندك حساب مسجّل بهذا الـ Google — تم تسجيل دخولك','You already have an account with this Google login — you are now signed in'));return go('products')}}else cr=await auth.createUserWithEmailAndPassword(g('email'),g('pass'));const ph=await Promise.all([...(f.photos?.files||[])].slice(0,4).map(x=>shrink(x,480,25))),TS=firebase.firestore.FieldValue.serverTimestamp();
    await db.doc('users/'+cr.user.uid).set({role:g('role'),name:g('name'),...(()=>{const cs=readCities($('#rf'),'cities');return{cities:cs,city:cs[0]||''}})(),address:g('address'),mapsUrl:safe(g('mapsUrl')),phone:g('phone'),whatsapp:g('whatsapp')||g('phone'),brands:g('brands').split(/[,،]/).map(s=>s.trim()).filter(Boolean),wholesale:!!f.wholesale?.checked,inst:instRead(f),supplier:g('supplier'),photos:ph,links:Object.fromEntries(SOC.map(([k])=>[k,safe(g(k))]).filter(x=>x[1])),approved:false,authorized:false,created:TS});
    S.prof=(await db.doc('users/'+cr.user.uid).get()).data();notifyTG({...S.prof,email:cr.user.email||g('email')});S.regBusy=0;toast(t('pend'));go('products')}catch(e){S.regBusy=0;b.disabled=false;const m={'auth/email-already-in-use':[ 'email',ar?'هذا البريد مسجّل مسبقاً — جرّب تسجيل الدخول':'This email is already registered — try logging in'],'auth/invalid-email':['email',M.email],'auth/weak-password':['pass',M.pass]}[e.code];if(m&&f[m[0]]){f[m[0]].classList.add('bad');f[m[0]].closest('.fld').insertAdjacentHTML('beforeend',`<div class="err ferr">${m[1]}</div>`);f[m[0]].scrollIntoView({block:'center',behavior:'smooth'});toast(m[1])}else toast(e.message)}},
  save:async(d,el)=>{const form=$('#pform');form.dataset.sub=1;autoKwh(form);const v=collect(form),r=validate(curSet(),v,peers(v));paint2(form,r);
@@ -2154,7 +2154,7 @@ const A={
    await upCerts(ref.id);
    if(ph.length)await db.doc('photos/'+ref.id).set({ownerId:oid,list:ph});
    S.tags=[];go(oid==S.me.uid?'products':'p-'+ref.id)}catch(e){toast(e.message);el.disabled=false}},
- ap:d=>db.doc('users/'+d.id).update({approved:true,approvedAt:TS}),
+ ap:d=>db.doc('users/'+d.id).update({approved:true,approvedAt:firebase.firestore.FieldValue.serverTimestamp()}),
  au:d=>db.doc('users/'+d.id).update({authorized:!S.users.find(u=>u.id==d.id).authorized}),
  rej:async d=>{const ar=S.lang=='ar',u=S.users.find(x=>x.id==d.id)||{},ps=S.prods.filter(p=>p.ownerId==d.id);
   if(!confirm(ar?`حذف الشركة «${u.name||''}» مع ${ps.length} منتج؟ لا يمكن التراجع.`:`Delete "${u.name||''}" and ${ps.length} product(s)? This cannot be undone.`))return;
