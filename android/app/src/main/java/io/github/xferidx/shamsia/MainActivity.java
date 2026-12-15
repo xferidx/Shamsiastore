@@ -46,6 +46,19 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
+import android.os.CancellationSignal;
+import androidx.credentials.Credential;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialException;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+import org.json.JSONObject;
+
 /**
  * Shamsia Store 2.0: a native app shell around the Shamsia Store web app.
  *
@@ -458,6 +471,50 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String version() { return BuildConfig.VERSION_NAME; }
+
+        /** True when this build can sign in with Google natively (a web client ID is set). */
+        @JavascriptInterface
+        public boolean hasGoogle() { return BuildConfig.GOOGLE_WEB_CLIENT_ID.length() > 0; }
+
+        /** Shows Android's Google account picker; the result goes to window.__gTok(idToken, error). */
+        @JavascriptInterface
+        public void googleSignIn() {
+            ui.post(new Runnable() { @Override public void run() { startGoogle(); } });
+        }
+    }
+
+    // ---------- native Google sign-in ----------
+    // Google blocks its web sign-in inside WebViews, so the app asks Android for a Google ID token
+    // (Credential Manager) and the page signs in to Firebase with it (signInWithCredential).
+
+    void startGoogle() {
+        try {
+            GetSignInWithGoogleOption opt = new GetSignInWithGoogleOption.Builder(BuildConfig.GOOGLE_WEB_CLIENT_ID).build();
+            GetCredentialRequest req = new GetCredentialRequest.Builder().addCredentialOption(opt).build();
+            CredentialManager.create(this).getCredentialAsync(this, req, new CancellationSignal(),
+                new java.util.concurrent.Executor() { @Override public void execute(Runnable r) { ui.post(r); } },
+                new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+                    @Override public void onResult(GetCredentialResponse res) {
+                        Credential c = res.getCredential();
+                        if (c instanceof CustomCredential && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(c.getType())) {
+                            try {
+                                sendGoogle(GoogleIdTokenCredential.createFrom(c.getData()).getIdToken(), null);
+                            } catch (Exception e) { sendGoogle(null, "parse: " + e.getMessage()); }
+                        } else sendGoogle(null, "unexpected credential");
+                    }
+                    @Override public void onError(GetCredentialException e) {
+                        sendGoogle(null, e instanceof GetCredentialCancellationException ? "cancel" : e.getType() + ": " + e.getMessage());
+                    }
+                });
+        } catch (Exception e) {
+            sendGoogle(null, e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    void sendGoogle(String token, String err) {
+        String js = "window.__gTok&&window.__gTok(" + (token == null ? "null" : JSONObject.quote(token)) + ","
+                + (err == null ? "null" : JSONObject.quote(err)) + ")";
+        web.evaluateJavascript(js, null);
     }
 
     /**
