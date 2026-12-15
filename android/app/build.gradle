@@ -18,8 +18,8 @@ android {
     applicationId 'io.github.xferidx.shamsia'
     minSdk 21
     targetSdk 35
-    versionCode 3
-    versionName '2.1'
+    versionCode 4
+    versionName '2.2'
     // Web client ID of the Firebase project's Google sign-in (not a secret). Set in android/gradle.properties.
     buildConfigField 'String', 'GOOGLE_WEB_CLIENT_ID', '"' + (project.findProperty('googleWebClientId') ?: '') + '"'
   }

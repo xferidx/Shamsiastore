@@ -503,7 +503,7 @@ public class MainActivity extends Activity {
                         } else sendGoogle(null, "unexpected credential");
                     }
                     @Override public void onError(GetCredentialException e) {
-                        sendGoogle(null, e instanceof GetCredentialCancellationException ? "cancel" : e.getType() + ": " + e.getMessage());
+                        sendGoogle(null, (e instanceof GetCredentialCancellationException ? "cancel " : "") + e.getType() + ": " + e.getMessage());
                     }
                 });
         } catch (Exception e) {
