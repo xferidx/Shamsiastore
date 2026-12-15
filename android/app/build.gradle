@@ -1,5 +1,16 @@
 plugins { id 'com.android.application' }
 def ks = new Properties(); def kf = rootProject.file('keystore.properties'); if (kf.exists()) ks.load(new FileInputStream(kf))
+
+// The website files ship inside the APK so the app opens offline. They are copied from the
+// repository root at build time, so every build carries the current site.
+def siteOut = layout.buildDirectory.dir('generated/siteAssets').get().asFile
+def copySite = tasks.register('copySite', Copy) {
+  from(rootProject.file('..')) {
+    include 'index.html', 'config.js', 'manifest.json', 'privacy.html', '*.png', '*.webp'
+  }
+  into new File(siteOut, 'site')
+}
+
 android {
   namespace 'io.github.xferidx.shamsia'
   compileSdk 35
@@ -7,11 +18,13 @@ android {
     applicationId 'io.github.xferidx.shamsia'
     minSdk 21
     targetSdk 35
-    versionCode 1
-    versionName '1.0'
+    versionCode 2
+    versionName '2.0'
   }
+  buildFeatures { buildConfig true }
+  sourceSets { main { assets.srcDir siteOut } }
   signingConfigs { release { if (kf.exists()) { storeFile rootProject.file(ks['storeFile']); storePassword ks['storePassword']; keyAlias ks['keyAlias']; keyPassword ks['keyPassword'] } } }
   buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
-  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17; encoding 'UTF-8' }
 }
-dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }
+tasks.named('preBuild') { dependsOn copySite }

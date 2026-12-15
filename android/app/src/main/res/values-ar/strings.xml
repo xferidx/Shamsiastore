@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">شمسيا ستور</string>
+  <string name="offline_banner">ماكو إنترنت: تشوف النسخة المحفوظة. الحاسبة والمقارنة تشتغل.</string>
+  <string name="back_online">رجع الإنترنت</string>
+  <string name="google_in_browser">الدخول بـ Google يفتح بالمتصفح</string>
+  <string name="no_app">ماكو تطبيق بالموبايل يفتح هذا الرابط</string>
+  <string name="share_title">مشاركة</string>
+  <string name="sc_calc">الحاسبة</string>
+  <string name="sc_compare">المقارنة</string>
+  <string name="sc_awards">الجوائز</string>
+</resources>

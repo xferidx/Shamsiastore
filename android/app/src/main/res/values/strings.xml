@@ -2,4 +2,12 @@
 <resources>
   <string name="app_name">Shamsia Store</string>
   <string name="asset_statements" translatable="false">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://xferidx.github.io\" } }]</string>
+  <string name="offline_banner">No internet: showing the saved copy. The calculator and comparison still work.</string>
+  <string name="back_online">Back online</string>
+  <string name="google_in_browser">Google sign-in opens in your browser</string>
+  <string name="no_app">No app on this phone can open this link</string>
+  <string name="share_title">Share</string>
+  <string name="sc_calc">Calculator</string>
+  <string name="sc_compare">Compare</string>
+  <string name="sc_awards">Awards</string>
 </resources>

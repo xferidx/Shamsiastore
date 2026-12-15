@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="calculator" android:enabled="true" android:icon="@mipmap/ic_launcher"
+      android:shortcutShortLabel="@string/sc_calc" android:shortcutLongLabel="@string/sc_calc">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.xferidx.shamsia"
+        android:targetClass="io.github.xferidx.shamsia.MainActivity" android:data="https://xferidx.github.io/Shamsiastore/#calculator" />
+  </shortcut>
+  <shortcut android:shortcutId="compare" android:enabled="true" android:icon="@mipmap/ic_launcher"
+      android:shortcutShortLabel="@string/sc_compare" android:shortcutLongLabel="@string/sc_compare">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.xferidx.shamsia"
+        android:targetClass="io.github.xferidx.shamsia.MainActivity" android:data="https://xferidx.github.io/Shamsiastore/#compare" />
+  </shortcut>
+  <shortcut android:shortcutId="awards" android:enabled="true" android:icon="@mipmap/ic_launcher"
+      android:shortcutShortLabel="@string/sc_awards" android:shortcutLongLabel="@string/sc_awards">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.xferidx.shamsia"
+        android:targetClass="io.github.xferidx.shamsia.MainActivity" android:data="https://xferidx.github.io/Shamsiastore/#awards" />
+  </shortcut>
+</shortcuts>
