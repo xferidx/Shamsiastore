@@ -503,7 +503,9 @@ public class MainActivity extends Activity {
                         } else sendGoogle(null, "unexpected credential");
                     }
                     @Override public void onError(GetCredentialException e) {
-                        sendGoogle(null, (e instanceof GetCredentialCancellationException ? "cancel " : "") + e.getType() + ": " + e.getMessage());
+                        String m = e.getMessage() == null ? "" : e.getMessage();
+                        // A plain "user cancelled" stays quiet; anything else (like "[16] Account reauth failed") is shown.
+                        sendGoogle(null, e instanceof GetCredentialCancellationException && !m.contains("[") ? "cancel" : e.getType() + ": " + m);
                     }
                 });
         } catch (Exception e) {

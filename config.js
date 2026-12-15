@@ -1097,3 +1097,28 @@ rules_version='2'; service cloud.firestore { match /databases/{d}/documents {
  const k=m=>A[m]??A[m.replace(/^(HZ|GW)/,'')]??A[m.replace(/G[12]-LE$/,'')];
  CONFIG.library.forEach(e=>{if(e.cat=="inverter"&&e.specs&&e.specs.batA==null){const v=k(e.model);if(v)e.specs.batA=v}});
 })();
+
+/* ===== WHAT'S NEW — one entry per update, newest FIRST =====
+   Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
+   and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
+CONFIG.whatsNew = [
+ {ver:"1.01", apk:"2", date:"2026-12-15",
+  ar:{title:"تحديث جديد: إصلاح الدخول + تطبيق أندرويد الإصدار 2 + علامة GoodWe",
+   items:[
+    "🙏 نعتذر عن الإزعاج: خلال الأيام الماضية لم يكن تسجيل الدخول بحساب Google يعمل من داخل التطبيق. تم إصلاح المشكلة بالكامل في هذا التحديث.",
+    "📱 <b>مهم:</b> حدّث تطبيق أندرويد إلى <b>الإصدار 2</b> حتى لو كان مثبتاً عندك. نزّل الملف الجديد وثبّته فوق القديم مباشرة، بدون حذف التطبيق.",
+    "✨ الجديد في التطبيق: الدخول بـ Google بضغطة من داخل التطبيق، يفتح حتى بدون إنترنت ويعرض آخر ما شاهدته، زر مشاركة المنتجات، واختصارات للحاسبة والمقارنة والجوائز عند الضغط المطوّل على أيقونة التطبيق.",
+    "🔋 أضفنا علامة <b>GoodWe</b> إلى قاعدة البيانات: بطارية Lynx A G4 بسعة 16 كيلوواط ساعة (ودخلت جوائز بطاريات 16 كيلوواط)، وانفرترات ES G2 و ET LV، وتحديث مواصفات ES Uniq.",
+    "⚡ أضفنا انفرتر Growatt SPF 6000 ES Plus إلى مكتبة المواصفات.",
+    "🏢 أصلحنا مشكلة كانت تمنع الشركات الجديدة من إنشاء حساب.",
+    "🆕 هذه صفحة «ما الجديد»: مع كل تحديث قادم سنكتب هنا ملخصاً لما تغيّر في الموقع."]},
+  en:{title:"New update: sign-in fix + Android app version 2 + GoodWe brand",
+   items:[
+    "🙏 Sorry for the trouble: over the past days, Google sign-in did not work inside the app. It is fully fixed in this update.",
+    "📱 <b>Important:</b> update the Android app to <b>version 2</b> even if you already have it. Download the new file and install it over the old one, without uninstalling.",
+    "✨ New in the app: one-tap Google sign-in inside the app, opens without internet showing what you last viewed, a share button on products, and shortcuts to the Calculator, Compare and Awards when you long-press the app icon.",
+    "🔋 <b>GoodWe</b> brand added to the database: the Lynx A G4 16 kWh battery (now in the 16 kWh battery awards), ES G2 and ET LV inverters, and updated ES Uniq specs.",
+    "⚡ Growatt SPF 6000 ES Plus inverter added to the datasheet library.",
+    "🏢 Fixed a problem that stopped new companies from creating an account.",
+    "🆕 This is the What's New page: with every future update we'll write a summary of what changed here."]}}
+];
