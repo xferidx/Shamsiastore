@@ -242,8 +242,18 @@ CONFIG.library = [
   // GoodWe ES Uniq GWxxxx-ES-C10: single-phase 48 V hybrid (official goodwe.com datasheet; same table as Horizon ES Uniq)
   ...[["GW3000-ES-C10",3,70,1,14.5],["GW3600-ES-C10",3.6,90,2,15.5],["GW5000-ES-C10",5,120,2,15.5],["GW6000-ES-C10",6,140,2,15.5],["GW8000-ES-C10",8,160,2,27],["GW10K-ES-C10",10,200,2,29],["GW12K-ES-C10",12,240,2,29]].map(([m,kw,a,mppt,kg]) => ({
     cat:"inverter", brand:"GoodWe", model:m, ds:"https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_ES-Uniq_Datasheet-EN.pdf",
-    note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 4 ملي ثانية · −35…60°م · IP66 · حتى 6 أجهزة على التوازي`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 2× rated power for 10 s · < 4 ms switch-over · −35…60 °C · IP66 · up to 6 in parallel` },
-    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:600, battV:48, eff:97.6, comm:["CAN","RS485","WiFi","Bluetooth"], ip:"IP66", kg } })),
+    note:{ ar:`هجين أحادي الطور 48 فولت · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 4 ملي ثانية · −35…60°م · IP66 · يدعم التوازي في وضع الشبكة المنفصلة`, en:`Single-phase 48 V hybrid · ${a} A charge/discharge · 2× rated power for 10 s · < 4 ms switch-over · −35…60 °C · IP66 · supports off-grid parallel` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:600, battV:48, batA:a, eff:97.6, comm:["CAN","RS485","WiFi","Bluetooth"], ip:"IP66", kg } })),
+  // GoodWe ES G2 GWxxxx-ES-20: single-phase 48 V hybrid 3–6 kW (official goodwe.com datasheet V2.1, 20260430). 230 V models only.
+  ...[["GW3000-ES-20",3,60,1,19.6,"6000"],["GW3600-ES-20",3.6,75,2,20.8,"7360"],["GW5000-ES-20",5,120,2,21.5,"10000"],["GW6000-ES-20",6,120,2,21.5,"10000"]].map(([m,kw,a,mppt,kg,pk]) => ({
+    cat:"inverter", brand:"GoodWe", model:m, ds:"https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_ES%20G2_Datasheet-EN.pdf",
+    note:{ ar:`هجين أحادي الطور 48 فولت · ليثيوم أو رصاص · شحن/تفريغ ${a} أمبير · ذروة ${pk} فولت أمبير لمدة 10 ثوانٍ بدون شبكة · تحويل أقل من 10 ملي ثانية · قدرة كاملة عند 40°م · −25…60°م · تبريد طبيعي بدون مراوح · IP65 · يدعم التوازي`, en:`Single-phase 48 V hybrid · lithium or lead-acid · ${a} A charge/discharge · ${pk} VA peak for 10 s off-grid · < 10 ms switch-over · full power at 40 °C · −25…60 °C · fanless natural cooling · IP65 · supports parallel` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:600, battV:48, batA:a, eff:97.6, comm:["CAN","RS485","WiFi"], ip:"IP65", kg } })),
+  // GoodWe ET LV GWxxK-ET-L-G10: three-phase 48 V hybrid 5–20 kW (official goodwe.com datasheet V2.1, 20261103). 400/380 V models only.
+  ...[["GW5K-ET-L-G10",5,125,2,42.2,""],["GW6K-ET-L-G10",6,135,2,42.2,""],["GW8K-ET-L-G10",8,175,2,42.2,""],["GW10K-ET-L-G10",10,220,3,45.3,""],["GW12K-ET-L-G10",12,250,3,45.3,""],["GW15K-ET-L-G10",15,330,4,49.7,"165+165"],["GW20K-ET-L-G10",20,416,4,51.2,"208+208"]].map(([m,kw,a,mppt,kg,two]) => ({
+    cat:"inverter", brand:"GoodWe", model:m, ds:"https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_ET-LV_Datasheet-EN.pdf",
+    note:{ ar:`هجين ثلاثي الطور 48 فولت · ليثيوم LFP أو رصاص · شحن/تفريغ ${two?`${a} أمبير (مدخلا بطارية ${two})`:`${a} أمبير`} · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 4 ملي ثانية · ألواح حتى 1000 فولت و200% من القدرة · حمل غير متوازن حتى 150% · شحن البطارية من المولدة · −35…60°م · IP66 ومقاومة تآكل C4`, en:`Three-phase 48 V hybrid · LFP or lead-acid · ${two?`${a} A charge/discharge (two battery inputs ${two})`:`${a} A charge/discharge`} · 2× rated power for 10 s · < 4 ms switch-over · PV up to 1000 V and 200% oversizing · unbalanced output up to 150% · generator charging · −35…60 °C · IP66, C4 anti-corrosion` },
+    specs:{ itype:"hybrid", phase:"3", kw, mppt, pvVmax:1000, battV:48, batA:a, eff:kw==15?97.9:97.8, comm:["CAN","RS485","WiFi","Bluetooth"], ip:"IP66", kg } })),
   // Sungrow MG5/6/8/10RL: single-phase 48 V hybrid (official Sungrow datasheet V3, SEA/MEA)
   ...[["MG5RL",5,120,2,18],["MG6RL",6,135,2,18],["MG8RL",8,190,3,26],["MG10RL",10,220,3,26]].map(([m,kw,a,mppt,kg]) => ({
     cat:"inverter", brand:"Sungrow", model:m, ds:"https://ghaddar.com/wp-content/uploads/2026/10/DS_20250721_MG5RL_MG6RL_MG8RL_MG10RL_Datasheet_V3_ENSEAMEA1.pdf",
@@ -345,7 +355,7 @@ CONFIG.examples = [
    src codes: "sheet" = official datasheet, "reseller" = a seller's page, "ai" = AI-generated summary, null = not listed.
    Only fields with src "sheet" can win an award. Update a row here and the page re-ranks itself. */
 CONFIG.awards = {
-  year: 2026, asOf: "2026-11",
+  year: 2026, asOf: "2026-12",
   weights: { "IEC 62619":2, "IEC 63056":2, "UL 1973":2, "UL 9540":1, "UL 9540-DC":1 },
   rows: [
    { id:"hithium", cell:{mk:"Hithium",own:1,grade:1}, pw:[200,100], sCell:"sheet", sPow:"sheet", brand:"Hithium", model:"HeroEE 16", ch:[0,40], dis:[-20,40], cyc:11000, dod:100, crate:0.5, eol:70, ip:"IP30",
@@ -369,6 +379,9 @@ CONFIG.awards = {
    { id:"sungrow", cell:null, pw:[200,157], sCell:"sheet", sPow:"sheet", brand:"Sungrow", model:"MBL160", ch:[0,55], dis:[-20,55], cyc:8000, dod:90, crate:0.5, eol:null, ip:"IP20",
      certs:["CE","IEC 62619","IEC 62477","UN38.3","MSDS","RoHS"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"ورقة بيانات Sungrow الرسمية (الإصدار 4). اختبار الدورات: عمق تفريغ 90% وتيار 0.5C عند 25°م. للتركيب الداخلي فقط.", en:"Official Sungrow datasheet (version 4). Cycle test: 90% depth of discharge, 0.5C at 25°C. Indoor only." } },
+   { id:"goodwe", cell:null, pw:[200,null], sCell:"sheet", sPow:"sheet", brand:"GoodWe", model:"Lynx A G4 16kWh", ch:[0,55], dis:[-20,55], cyc:10000, dod:null, crate:null, eol:null, ip:"IP65",
+     certs:["IEC 62619","IEC 63056","IEC 60730","CE","UN38.3","MSDS"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
+     note:{ ar:"ورقة بيانات GoodWe الرسمية (الإصدار 2.1، مايو 2026)، الموديل GW16.1-BAT-LV-G10. السعة 16.1 kWh والمفيدة 14.9 kWh، بخلايا 314Ah. الورقة وموقع GoodWe يذكران 10000 دورة دون عمق التفريغ أو التيار أو نهاية العمر، لذلك لا تدخل منافسة أطول عمر. تفريغ مستمر 200A وشحن 157A. IP65 ومقاومة تآكل C5M، وإطفاء الحريق بالإيروسول اختياري.", en:"Official GoodWe datasheet (V2.1, May 2026), model GW16.1-BAT-LV-G10. 16.1 kWh nominal, 14.9 kWh usable, 314 Ah cells. The sheet and GoodWe's website give 10,000 cycles without depth of discharge, C-rate or end of life, so it cannot compete for longest life. 200 A continuous discharge, 157 A charge. IP65 with C5M corrosion resistance; aerosol fire suppression is optional." } },
    { id:"chisage", cell:null, pw:[150,150], sCell:"sheet", sPow:"sheet", brand:"Chisage", model:"MOON16-G", ch:[0,60], dis:[-20,60], cyc:8000, dod:90, crate:0.5, eol:70, ip:"IP20",
      certs:["IEC 62619","CE-EMC","RoHS","UN38.3"], sHeat:"ai", sLife:"ai", sCert:"ai",
      note:{ ar:"كل الأرقام من ملخص ذكاء اصطناعي، ومصدر آخر يذكر 6000 دورة.", en:"All values come from an AI summary; another source lists 6000 cycles." } },
@@ -444,6 +457,11 @@ CONFIG.library.push(...[["MBL050",100,5.12,6000,50,100,110,150,47.5],["MBL120",2
   cat:"battery", brand:"Sungrow", model:m, ds:"https://info-support.sungrowpower.com/datasheet-materials/128a9894-8cf7-47be-b436-60af212d61ba.pdf",
   note:{ ar:`ليثيوم LFP · ${kwh} كيلوواط ساعة · ${cyc} دورة عند عمق تفريغ 90% وتيار 0.5C · شحن 0…55°م وتفريغ −20…55°م · IP20 للداخل · حتى 20 وحدة على التوازي · CE وIEC 62619 وIEC 62477 وUN 38.3 · تعمل مع انفرترات سنغرو MG RL`, en:`LFP · ${kwh} kWh · ${cyc} cycles at 90% DoD, 0.5C · charge 0…55 °C, discharge −20…55 °C · IP20 indoor · up to 20 in parallel · CE, IEC 62619, IEC 62477, UN 38.3 · works with Sungrow MG RL inverters` },
   specs:{ chem:"LFP", volt:51.2, ah, kwh, dod:90, contChg:nom, contDis:nom, maxA:max, peakA:pd, peakSec:3, cycles:cyc, testDoD:90, testC:0.5, ip:"IP20", kg, tmin:-20, tmax:55, comm:["CAN","RS485"], cooling:"natural", parallel:20, inverters:"Sungrow MG5RL, MG6RL, MG8RL, MG10RL, MG12RL" } })));
+// GoodWe Lynx A G4 16 kWh (GW16.1-BAT-LV-G10): LFP 51.2 V floor/wall battery (official goodwe.com datasheet V2.1, 20260522)
+CONFIG.library.push({
+  cat:"battery", brand:"GoodWe", model:"Lynx A G4 16kWh", ds:"https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_Lynx-A-G4-16kWh_Datasheet-EN.pdf",
+  note:{ ar:"ليثيوم LFP بخلايا 314 أمبير-ساعة · 16.1 كيلوواط ساعة (14.9 مفيدة) · شحن 157 وتفريغ 200 أمبير · قدرة 10 كيلوواط وذروة 16 كيلوواط لمدة 15 ثانية · 10000 دورة (الورقة لا تذكر شروط الاختبار) · شحن 0…55°م وتفريغ −20…55°م · IP65 ومقاومة تآكل C5M · حتى 30 وحدة على التوازي · إطفاء إيروسول اختياري · IEC 62619 وIEC 63056 وIEC 60730 وCE وUN 38.3 · الموديل GW16.1-BAT-LV-G10", en:"LFP with 314 Ah cells · 16.1 kWh (14.9 usable) · 157 A charge, 200 A discharge · 10 kW output, 16 kW peak for 15 s · 10,000 cycles (test conditions not stated) · charge 0…55 °C, discharge −20…55 °C · IP65, C5M corrosion resistance · up to 30 in parallel · optional aerosol fire suppression · IEC 62619, IEC 63056, IEC 60730, CE, UN 38.3 · model GW16.1-BAT-LV-G10" },
+  specs:{ chem:"LFP", volt:51.2, ah:314, kwh:16.1, usable:14.9, contChg:157, contDis:200, maxA:200, cycles:10000, ip:"IP65", kg:122, tmin:-20, tmax:55, comm:["CAN"], fire:"optional", parallel:30 } });
 // Dyness batteries and inverters (official Dyness Africa catalogue, file version 20250826). Plain PowerBrick left out on purpose:
 // it is being replaced by PowerBrick Plus (IP65), whose own datasheet is still to come.
 CONFIG.dynessDs = "https://www.dyness.com/Public/Uploads/uploadfile/files/20251022/DynessEnergyStorageSystemSolutionsENAF20250826Preview.pdf";
