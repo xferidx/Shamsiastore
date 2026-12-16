@@ -158,6 +158,7 @@ CONFIG.invAwards = {
    { brand:"Solis", model:"S6-EH1P8K-L-PLUS", tmax:60, heat:"45", ovl:[2,10], eff:96.2, sw:4, bat:190, ip:"IP66", war:10, par:6, src:{ ar:"الضمان 10 سنوات وحتى 6 أجهزة على التوازي من الموزّع الرسمي لـ Solis، وتخفيض القدرة فوق 45°م من ملخص بحث (غير مذكورة في ورقة البيانات)", en:"10-year warranty and up to 6 in parallel from the official Solis distributor; derating above 45 °C from a search summary (not in the datasheet)" }, certs:"IEC 62109-1/-2, IEC 62116, IEC 61727" },
    { brand:"Chisage", model:"Jup-8G1-LE", tmax:60, heat:"45", ovl:[2,10], eff:97.9, sw:5, bat:190, ip:"IP65", war:5, par:20, src:{ ar:"زمن التحويل 5 ملي ثانية والضمان 5 سنوات (10 مع بطارية تشيساج) من الشركة (غير مذكورة في ورقة البيانات)", en:"5 ms switch-over and 5-year warranty (10 with a Chisage battery) from the company (not in the datasheet)" }, certs:"IEC 62109-1/-2" },
    { brand:"Growatt", model:"SPM 8000TL-HU", tmax:60, heat:"45", ovl:[1.5,5], eff:97.5, sw:10, bat:165, ip:"IP65", war:10, par:6, certs:"CE, G99" },
+   { brand:"Livoltek", model:"HP1-8KS2M", tmax:60, heat:"45", ovl:[2,10], eff:97.6, sw:10, bat:190, ip:"IP66", war:null, par:null, src:{ ar:"ورقة بيانات Livoltek الرسمية (الإصدار 202608V1). الضمان وعدد الأجهزة على التوازي غير مذكورين في الورقة", en:"Official Livoltek datasheet (edition 202608V1). Warranty and number of units in parallel are not stated in the sheet" }, certs:"EN 62109-1/-2, IEC 61727, IEC 62116, EN 50549-1/-10, IEC 61683, IEC 63027" },
    { brand:"iTel", model:"IPV-8K48U", tmax:55, heat:"45", ovl:[2,5], eff:93, sw:10, bat:160, ip:"IP54", war:3, par:9, certs:"IEC 62109-1/-2, IEC 61683" },
    { brand:"SRNE", model:"ASF4880S180-H", tmax:55, heat:"45", ovl:[2,10], eff:92, sw:10, bat:180, ip:"IP20", war:2, par:6, src:{ ar:"ضعف القدرة لمدة 10 ثوانٍ (و20 ثانية عند 110–125% و300 ثانية عند 102–110%) وحتى 6 أجهزة على التوازي من الشركة", en:"2× power for 10 s (20 s at 110–125%, 300 s at 102–110%) and up to 6 in parallel from the company" }, certs:"IEC 62109-1/-2, UL 1741", offgrid:true },
    { brand:"Felicity", model:"IVGM8KLP1G1", tmax:60, heat:"45", ovl:null, eff:97.6, sw:10, bat:190, ip:"IP65", war:10, par:6, src:{ ar:"زمن التحويل أقل من 10 ملي ثانية من دليل المستخدم الرسمي، وقدرة التحمّل الزائد (الذروة) غير مذكورة في ورقة البيانات ولا الدليل", en:"<10 ms switch-over from the official user manual; overload (peak) rating not stated in the datasheet or manual" }, certs:"IEC 62109-1/-2, IEC 62040-1, VDE-AR-N 4105, G99, NRS 097-2-1, CEI 0-21" },
@@ -397,6 +398,9 @@ CONFIG.awards = {
    { id:"goodwe", cell:null, pw:[200,null], sCell:"sheet", sPow:"sheet", brand:"GoodWe", model:"Lynx A G4 16kWh", ch:[0,55], dis:[-20,55], cyc:10000, dod:null, crate:null, eol:null, ip:"IP65",
      certs:["IEC 62619","IEC 63056","IEC 60730","CE","UN38.3","MSDS"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"ورقة بيانات GoodWe الرسمية (الإصدار 2.1، مايو 2026)، الموديل GW16.1-BAT-LV-G10. السعة 16.1 kWh والمفيدة 14.9 kWh، بخلايا 314Ah. الورقة وموقع GoodWe يذكران 10000 دورة دون عمق التفريغ أو التيار أو نهاية العمر، لذلك لا تدخل منافسة أطول عمر. تفريغ مستمر 200A وشحن 157A. IP65 ومقاومة تآكل C5M، وإطفاء الحريق بالإيروسول اختياري.", en:"Official GoodWe datasheet (V2.1, May 2026), model GW16.1-BAT-LV-G10. 16.1 kWh nominal, 14.9 kWh usable, 314 Ah cells. The sheet and GoodWe's website give 10,000 cycles without depth of discharge, C-rate or end of life, so it cannot compete for longest life. 200 A continuous discharge, 157 A charge. IP65 with C5M corrosion resistance; aerosol fire suppression is optional." } },
+   { id:"livoltek", cell:null, pw:[200,157], sCell:"sheet", sPow:"sheet", brand:"Livoltek", model:"HomCellar-16kWh-E2", ch:[0,55], dis:[-20,55], cyc:8000, dod:90, crate:0.5, eol:70, ip:"IP65",
+     certs:[], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
+     note:{ ar:"ورقة بيانات Livoltek الرسمية (الإصدار 202611V5). اختبار الدورات: عمق تفريغ 90% وتيار 0.5C عند 25°م ونهاية عمر 70%. شحن وتفريغ مستمر 157 أمبير وأقصى تفريغ 200 أمبير. IP65 داخل وخارج، والتسخين الذاتي وإطفاء الإيروسول اختياريان. الورقة لا تذكر أي شهادات سلامة.", en:"Official Livoltek datasheet (edition 202611V5). Cycle test: 90% depth of discharge, 0.5C at 25 °C, 70% end of life. 157 A continuous charge/discharge, 200 A max discharge. IP65 indoor/outdoor; self-heating and aerosol suppression are optional. The sheet lists no safety certificates." } },
    { id:"chisage", cell:null, pw:[150,150], sCell:"sheet", sPow:"sheet", brand:"Chisage", model:"MOON16-G", ch:[0,60], dis:[-20,60], cyc:8000, dod:90, crate:0.5, eol:70, ip:"IP20",
      certs:["IEC 62619","CE-EMC","RoHS","UN38.3"], sHeat:"ai", sLife:"ai", sCert:"ai",
      note:{ ar:"كل الأرقام من ملخص ذكاء اصطناعي، ومصدر آخر يذكر 6000 دورة.", en:"All values come from an AI summary; another source lists 6000 cycles." } },
@@ -1139,6 +1143,15 @@ rules_version='2'; service cloud.firestore { match /databases/{d}/documents {
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
+ {ver:"1.04", apk:"2", date:"2026-12-16",
+  ar:{title:"Livoltek في جوائز 2026",
+   items:[
+    "🏆 دخلت بطارية <b>Livoltek HomCellar-16kWh-E2</b> جوائز بطاريات 16 كيلوواط ساعة، ودخل انفرتر <b>Livoltek HP1-8KS2M</b> جوائز الانفرترات 8 كيلوواط.",
+    "📄 كل الأرقام من ورقات بيانات Livoltek الرسمية. ورقة البطارية لا تذكر شهادات سلامة، وورقة الانفرتر لا تذكر الضمان ولا عدد الأجهزة على التوازي."]},
+  en:{title:"Livoltek joins the 2026 Awards",
+   items:[
+    "🏆 The <b>Livoltek HomCellar-16kWh-E2</b> battery joins the 16 kWh battery awards, and the <b>Livoltek HP1-8KS2M</b> joins the 8 kW inverter awards.",
+    "📄 All figures come from Livoltek's official datasheets. The battery sheet lists no safety certificates, and the inverter sheet doesn't state the warranty or the number of units in parallel."]}},
  {ver:"1.03", apk:"2", date:"2026-12-16",
   ar:{title:"علامة Livoltek في قاعدة البيانات",
    items:[
