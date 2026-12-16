@@ -1143,25 +1143,18 @@ rules_version='2'; service cloud.firestore { match /databases/{d}/documents {
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
- {ver:"1.04", apk:"2", date:"2026-12-16",
-  ar:{title:"Livoltek في جوائز 2026",
-   items:[
-    "🏆 دخلت بطارية <b>Livoltek HomCellar-16kWh-E2</b> جوائز بطاريات 16 كيلوواط ساعة، ودخل انفرتر <b>Livoltek HP1-8KS2M</b> جوائز الانفرترات 8 كيلوواط.",
-    "📄 كل الأرقام من ورقات بيانات Livoltek الرسمية. ورقة البطارية لا تذكر شهادات سلامة، وورقة الانفرتر لا تذكر الضمان ولا عدد الأجهزة على التوازي."]},
-  en:{title:"Livoltek joins the 2026 Awards",
-   items:[
-    "🏆 The <b>Livoltek HomCellar-16kWh-E2</b> battery joins the 16 kWh battery awards, and the <b>Livoltek HP1-8KS2M</b> joins the 8 kW inverter awards.",
-    "📄 All figures come from Livoltek's official datasheets. The battery sheet lists no safety certificates, and the inverter sheet doesn't state the warranty or the number of units in parallel."]}},
  {ver:"1.03", apk:"2", date:"2026-12-16",
-  ar:{title:"علامة Livoltek في قاعدة البيانات",
+  ar:{title:"علامة Livoltek في قاعدة البيانات وفي جوائز 2026",
    items:[
     "🔋 أضفنا علامة <b>Livoltek</b> بمواصفاتها من ورقات البيانات الرسمية: بطاريات HomCellar بسعة 15 و16 كيلوواط ساعة (B2 بشاشة، E1، و E2 المقاومة للماء IP65)، وبطاريات BLF بسعة 5 و7.7 كيلوواط ساعة.",
     "⚡ انفرترات Livoltek الهجينة 48 فولت HP1 من 1.5 إلى 12 كيلوواط، وانفرترات off-grid من نوع GF1 بقدرات 3.5 و4.5 و6.2 كيلوواط.",
+    "🏆 دخلت بطارية <b>Livoltek HomCellar-16kWh-E2</b> جوائز بطاريات 16 كيلوواط ساعة، ودخل انفرتر <b>Livoltek HP1-8KS2M</b> جوائز الانفرترات 8 كيلوواط. ورقة البطارية لا تذكر شهادات سلامة، وورقة الانفرتر لا تذكر الضمان ولا عدد الأجهزة على التوازي.",
     "✍️ التجار يقدرون الآن يكتبون الموديل وتمتلئ المواصفات تلقائياً."]},
-  en:{title:"Livoltek brand added to the database",
+  en:{title:"Livoltek added to the database and the 2026 Awards",
    items:[
     "🔋 <b>Livoltek</b> added with specs from its official datasheets: HomCellar 15 and 16 kWh batteries (B2 with screen, E1, and the IP65 E2), and BLF 5 and 7.7 kWh batteries.",
     "⚡ Livoltek HP1 48 V hybrid inverters from 1.5 to 12 kW, and GF1 off-grid inverters at 3.5, 4.5 and 6.2 kW.",
+    "🏆 The <b>Livoltek HomCellar-16kWh-E2</b> battery joins the 16 kWh battery awards, and the <b>Livoltek HP1-8KS2M</b> joins the 8 kW inverter awards. The battery sheet lists no safety certificates, and the inverter sheet doesn't state the warranty or the number of units in parallel.",
     "✍️ Dealers can now type the model and the specs fill in automatically."]}},
  {ver:"1.02", apk:"2", date:"2026-12-16",
   ar:{title:"تصميم جديد لقسم الشركات والتجار",
