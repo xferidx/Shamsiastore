@@ -1102,6 +1102,17 @@ rules_version='2'; service cloud.firestore { match /databases/{d}/documents {
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
+ {ver:"1.02", apk:"2", date:"2026-12-16",
+  ar:{title:"تصميم جديد لقسم الشركات والتجار",
+   items:[
+    "🌅 صورة جديدة لقسم «للتجار والشركات» في الصفحة الرئيسية وفي صفحة تسجيل الشركات.",
+    "🤝 دعوة أوضح للتجار والفنيين للانضمام — التسجيل مجاني.",
+    "📲 أرسلنا التطبيق للمراجعة في متجري APKPure و Uptodown، وسنخبركم عند نشره."]},
+  en:{title:"New look for the dealers & companies section",
+   items:[
+    "🌅 A new photo for the “For dealers & companies” section on the home page and on the company sign-up page.",
+    "🤝 A clearer invitation for dealers and installers to join — it’s free.",
+    "📲 The app was sent for review on the APKPure and Uptodown stores; we’ll let you know when it’s published."]}},
  {ver:"1.01", apk:"2", date:"2026-12-15",
   ar:{title:"تحديث جديد: إصلاح الدخول + تطبيق أندرويد الإصدار 2 + علامة GoodWe",
    items:[
