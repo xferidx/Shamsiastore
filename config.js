@@ -1292,6 +1292,11 @@ rules_version='2'; service cloud.firestore { match /databases/{d}/documents {
  CONFIG.library.forEach(e=>{if(e.cat=="inverter"&&e.specs&&e.specs.batA==null){const v=k(e.model);if(v)e.specs.batA=v}});
 })();
 
+/* Official brand logos (folder blogo/). The home page "brands in our database" section counts CONFIG.library live,
+   so new models and brands show up there by themselves. A brand with no logo here shows its name instead.
+   Add a logo: put the file in blogo/ and add "Brand":"file" below. Brands in brandLogoDark have white logos and get a dark tile. */
+CONFIG.brandLogos = {"AIKO":"aiko.svg", "AlpSolarr":"alpsolarr.webp", "BasenGreen":"basengreen.webp", "Better Energy":"better-energy.webp", "Chisage":"chisage.webp", "Deye":"deye.svg", "Dyness":"dyness.svg", "EVE":"eve.webp", "Felicity":"felicity.webp", "GoodWe":"goodwe.svg", "Growatt":"growatt.webp", "Hithium":"hithium.svg", "Horizon":"horizon.svg", "Jinko":"jinko.webp", "LVTOPSUN":"lvtopsun.webp", "Livoltek":"livoltek.webp", "Longi":"longi.svg", "Must":"must.webp", "Philadelphia Solar":"philadelphia-solar.webp", "Pylontech":"pylontech.svg", "SRNE":"srne.webp", "Sako":"sako.webp", "Sofar":"sofar.svg", "Solax":"solax.webp", "Solis":"solis.webp", "Sungrow":"sungrow.svg", "iTel":"itel.svg"};
+CONFIG.brandLogoDark = ["Philadelphia Solar"];
 /* ===== WHAT'S NEW — one entry per update, newest FIRST =====
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
@@ -1303,14 +1308,18 @@ CONFIG.whatsNew = [
     "📦 أضفنا كل منتجات Livoltek المتوفرة: <b>162 موديل</b> من ورقات البيانات الرسمية — 79 انفرتر (ربط شبكة وهجين وoff-grid من 2.5 إلى 125 كيلوواط) و59 بطارية (من 5 كيلوواط ساعة للمنازل حتى 261 كيلوواط ساعة للمصانع).",
     "🚗 قسم جديد: <b>شواحن السيارات الكهربائية</b> — 24 شاحن، منها شواحن منزلية تشحن السيارة من فائض الألواح الشمسية، وشواحن DC سريعة حتى 240 كيلوواط. التجار يقدرون الآن يعرضون شواحن السيارات بمواصفاتها.",
     "🏆 جوائز الانفرترات: احتسبنا ضمان الخمس سنوات لانفرتر <b>Livoltek HP1-8KS2M</b>، فارتفع تقييمه من 78.2 إلى 82.2 نقطة.",
-    "🛠️ إضافة منتج: عند اختيار موديلك من القائمة تمتلئ خانتا الماركة والموديل تلقائياً وتُطوى القائمة، بدل أن تبقى القائمة الطويلة مفتوحة."]},
+    "🛠️ إضافة منتج: عند اختيار موديلك من القائمة تمتلئ خانتا الماركة والموديل تلقائياً وتُطوى القائمة، بدل أن تبقى القائمة الطويلة مفتوحة.",
+    "🏷️ جديد في آخر الصفحة الرئيسية: <b>كل الماركات في قاعدة بياناتنا</b> بشعاراتها الرسمية، مع عدد الانفرترات والبطاريات والألواح والشواحن لكل ماركة. القائمة تتحدّث تلقائياً كلما أضفنا موديلات جديدة، ويظهر تحت كل ماركة وكيلها الرسمي في العراق.",
+    "🏅 عند تسجيل الشركة: اختر صفتها <b>وكيل رسمي</b> أو <b>موزع معتمد</b>، ثم اختر الماركات التي تتعاملون بها من القائمة. تظهر الصفة والماركات في دليل الشركات، ويمكن تعديلها من «حسابي». (فنيو التركيب لا يختارون ماركات.)"]},
   en:{title:"Thank you Livoltek — its full range and a new EV chargers category",
    items:[
     "🤝 Thanks to <b>Livoltek</b> for contacting us officially, sending its catalogues, and confirming a <b>5-year replacement warranty</b>. The company will send its certificates and cell details soon, and we'll update the ratings as soon as they arrive.",
     "📦 All available Livoltek products added: <b>162 models</b> from the official datasheets — 79 inverters (grid-tied, hybrid and off-grid, 2.5 to 125 kW) and 59 batteries (from 5 kWh for homes up to 261 kWh for factories).",
     "🚗 New category: <b>EV chargers</b> — 24 chargers, including home chargers that charge your car from surplus solar, and DC fast chargers up to 240 kW. Dealers can now list EV chargers with their specs.",
     "🏆 Inverter Awards: the 5-year warranty now counts for the <b>Livoltek HP1-8KS2M</b>, raising its score from 78.2 to 82.2 points.",
-    "🛠️ Adding a product: picking your model from the list now fills the brand and model boxes and folds the list away, instead of leaving the long list open."]}},
+    "🛠️ Adding a product: picking your model from the list now fills the brand and model boxes and folds the list away, instead of leaving the long list open.",
+    "🏷️ New at the end of the home page: <b>every brand in our database</b> with its official logo and how many inverters, batteries, panels and chargers we have for it. It updates itself whenever we add models, and shows each brand’s official agent in Iraq.",
+    "🏅 Company sign-up: choose <b>Official agent</b> or <b>Authorized distributor</b>, then pick the brands you deal in from the list. Both show in the company directory and can be changed in “My account”. (Installers don’t pick brands.)"]}},
  {ver:"1.03", apk:"2", date:"2026-12-16", img:{ar:"brands-db-ar.webp", en:"brands-db-en.webp"},
   ar:{title:"علامة Livoltek في قاعدة البيانات وفي جوائز 2026",
    items:[
