@@ -1214,58 +1214,122 @@ function validate(set, v, peers = []) {
   return { e, w };
 }
 
-/* Firestore rules (paste in Firebase console; replace ADMIN_UID):
-rules_version='2'; service cloud.firestore { match /databases/{d}/documents {
-  function admin(){ return request.auth!=null && request.auth.uid in ['ADMIN_UID']; }
-  match /users/{u} {
-    allow read: if resource.data.approved==true || request.auth.uid==u || admin();
-    allow create: if admin() || (request.auth.uid==u && request.resource.data.approved==false && request.resource.data.authorized==false);
-    allow delete: if admin();
-    allow update: if admin() || (request.auth.uid==u && request.resource.data.approved==resource.data.approved
-      && request.resource.data.authorized==resource.data.authorized && request.resource.data.role==resource.data.role);
+/* Firestore rules (paste in Firebase console → Firestore → Rules, then Publish). Latest full version:
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.uid == 'HMSqWwbh6YMoKU6REIyWz6rqO532'; }
+    function myDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isApproved() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && myDoc().approved == true;
+    }
+    function isSeller() { return isApproved() && myDoc().role != 'installer'; }
+    function changed(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasAny(keys);
+    }
+
+    match /users/{uid} {
+      allow read: if isAdmin()
+        || (signedIn() && request.auth.uid == uid)
+        || resource.data.approved == true;
+      allow create: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.approved == false
+            && request.resource.data.authorized == false);
+      // Company status (ctype: official agent / authorized distributor) locks once the admin approves the company.
+      // An approved company that never set it may set it once; after that only the admin can change it.
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && !changed(['approved', 'authorized', 'role'])
+            && (resource.data.approved != true
+                || !changed(['ctype'])
+                || resource.data.get('ctype', '') == ''));
+      allow delete: if isAdmin();
+    }
+
+    match /products/{id} {
+      allow read: if true;
+      allow create: if isAdmin()
+        || (isSeller() && request.resource.data.ownerId == request.auth.uid);
+      allow update: if isAdmin()
+        || (signedIn() && resource.data.ownerId == request.auth.uid
+            && !changed(['verified', 'dsOk', 'certOk', 'ownerId']));
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.ownerId == request.auth.uid);
+    }
+
+    match /photos/{id} {
+      allow read: if true;
+      allow create: if isAdmin()
+        || (signedIn() && request.resource.data.ownerId == request.auth.uid);
+      allow update, delete: if isAdmin()
+        || (signedIn() && resource.data.ownerId == request.auth.uid);
+    }
+
+    match /certs/{id} {
+      allow read: if resource.data.approved == true
+        || isAdmin()
+        || (signedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.approved == false;
+      allow update: if isAdmin()
+        || (signedIn() && resource.data.ownerId == request.auth.uid
+            && request.resource.data.approved == false
+            && request.resource.data.ownerId == resource.data.ownerId);
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.ownerId == request.auth.uid);
+    }
+
+    match /stats/{id} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.oid == request.auth.uid);
+      allow create, update: if request.resource.data.keys().size() < 12;
+    }
+
+    match /news/{id} {
+      allow read: if resource.data.status == 'live' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /reviews/{id} {
+      allow read: if true;
+      // Comments and replies (a reply has "parent"); "ruid" proves who the logged-in replier is
+      allow create: if request.resource.data.keys().hasOnly(['pid','name','text','stars','created','parent','ruid'])
+        && request.resource.data.pid is string
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.text is string && request.resource.data.text.size() <= 500
+        && request.resource.data.stars is int && request.resource.data.stars >= 0 && request.resource.data.stars <= 5
+        && request.resource.data.created == request.time
+        && (!('parent' in request.resource.data)
+            || (request.resource.data.parent is string && request.resource.data.stars == 0))
+        && (!('ruid' in request.resource.data)
+            || (signedIn() && request.resource.data.ruid == request.auth.uid));
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.get('ruid', '') == request.auth.uid);
+    }
+
+    match /hearts/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if request.resource.data.keys().hasOnly(['n'])
+        && (request.resource.data.n == resource.data.n + 1 || request.resource.data.n == resource.data.n - 1)
+        && request.resource.data.n >= 0;
+      allow delete: if isAdmin();
+    }
+
+    match /visits/{d} {
+      allow read: if isAdmin();
+      allow create, update: if d.matches('20[0-9]{2}-[0-9]{2}-[0-9]{2}')
+        && request.resource.data.day == d
+        && request.resource.data.keys().hasOnly(['day','s','n','r','m','d','pv','src','pg','h']);
+    }
   }
-  match /products/{p} {
-    allow read: if true;
-    allow create: if admin() || (request.auth!=null && request.resource.data.ownerId==request.auth.uid
-      && request.resource.data.verified==false && request.resource.data.dsOk==false
-      && request.resource.data.get('certOk',[]).size()==0
-      && get(/databases/$(d)/documents/users/$(request.auth.uid)).data.approved==true);
-    allow delete: if admin() || resource.data.ownerId==request.auth.uid;
-    allow update: if admin() || (resource.data.ownerId==request.auth.uid && request.resource.data.ownerId==resource.data.ownerId
-      && (request.resource.data.verified==resource.data.verified || request.resource.data.verified==false)
-      && (request.resource.data.dsOk==resource.data.dsOk || request.resource.data.dsOk==false)
-      && request.resource.data.get('certOk',[]).hasOnly(resource.data.get('certOk',[])));
-  }
-  match /stats/{s} {
-    allow read: if request.auth != null && (resource.data.oid==request.auth.uid || admin());
-    allow create: if request.resource.data.keys().hasOnly(['pid','oid','day','views','wa','call','map'])
-      && request.resource.data.pid is string && request.resource.data.oid is string && request.resource.data.day is string
-      && s == request.resource.data.pid + '_' + request.resource.data.day
-      && request.resource.data.get('views',0) <= 1 && request.resource.data.get('wa',0) <= 1
-      && request.resource.data.get('call',0) <= 1 && request.resource.data.get('map',0) <= 1
-      && (request.resource.data.pid == 'd-' + request.resource.data.oid
-          || get(/databases/$(d)/documents/products/$(request.resource.data.pid)).data.ownerId == request.resource.data.oid);
-    allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views','wa','call','map'])
-      && request.resource.data.get('views',0) - resource.data.get('views',0) <= 1
-      && request.resource.data.get('wa',0) - resource.data.get('wa',0) <= 1
-      && request.resource.data.get('call',0) - resource.data.get('call',0) <= 1
-      && request.resource.data.get('map',0) - resource.data.get('map',0) <= 1;
-  }
-  match /certs/{id} {
-    allow read: if resource.data.approved==true || (request.auth!=null && (resource.data.ownerId==request.auth.uid || admin()));
-    allow create: if request.auth!=null && request.resource.data.ownerId==request.auth.uid && request.resource.data.approved==false
-      && get(/databases/$(d)/documents/products/$(request.resource.data.pid)).data.ownerId==request.auth.uid;
-    allow update: if admin() || (request.auth!=null && resource.data.ownerId==request.auth.uid
-      && request.resource.data.ownerId==resource.data.ownerId && request.resource.data.approved==false);
-    allow delete: if admin() || (request.auth!=null && resource.data.ownerId==request.auth.uid);
-  }
-  match /photos/{p} {
-    allow read: if true;
-    allow create: if admin() || (request.auth!=null && request.resource.data.ownerId==request.auth.uid
-      && get(/databases/$(d)/documents/products/$(p)).data.ownerId==request.auth.uid);
-    allow update, delete: if admin() || resource.data.ownerId==request.auth.uid;
-  }
-}}
+}
 */
 
 // Max battery charge current (A) per inverter, from each official datasheet (Horizon = GoodWe ES-C10 rebrand)
@@ -1310,7 +1374,7 @@ CONFIG.whatsNew = [
     "🏆 جوائز الانفرترات: احتسبنا ضمان الخمس سنوات لانفرتر <b>Livoltek HP1-8KS2M</b>، فارتفع تقييمه من 78.2 إلى 82.2 نقطة.",
     "🛠️ إضافة منتج: عند اختيار موديلك من القائمة تمتلئ خانتا الماركة والموديل تلقائياً وتُطوى القائمة، بدل أن تبقى القائمة الطويلة مفتوحة.",
     "🏷️ جديد في آخر الصفحة الرئيسية: <b>كل الماركات في قاعدة بياناتنا</b> بشعاراتها الرسمية، مع عدد الانفرترات والبطاريات والألواح والشواحن لكل ماركة. القائمة تتحدّث تلقائياً كلما أضفنا موديلات جديدة، ويظهر تحت كل ماركة وكيلها الرسمي في العراق.",
-    "🏅 عند تسجيل الشركة: اختر صفتها <b>وكيل رسمي</b> أو <b>موزع معتمد</b>، ثم اختر الماركات التي تتعاملون بها من القائمة. تظهر الصفة والماركات في دليل الشركات، ويمكن تعديلها من «حسابي». (فنيو التركيب لا يختارون ماركات.)"]},
+    "🏅 عند تسجيل الشركة: اختر صفتها <b>وكيل رسمي</b> أو <b>موزع معتمد</b>، ثم اختر الماركات التي تتعاملون بها من القائمة. تظهر الصفة والماركات في دليل الشركات. الماركات تُعدَّل من «حسابي»، أما الصفة فتُقفل بعد موافقة الإدارة. (فنيو التركيب لا يختارون ماركات.)"]},
   en:{title:"Thank you Livoltek — its full range and a new EV chargers category",
    items:[
     "🤝 Thanks to <b>Livoltek</b> for contacting us officially, sending its catalogues, and confirming a <b>5-year replacement warranty</b>. The company will send its certificates and cell details soon, and we'll update the ratings as soon as they arrive.",
@@ -1319,7 +1383,7 @@ CONFIG.whatsNew = [
     "🏆 Inverter Awards: the 5-year warranty now counts for the <b>Livoltek HP1-8KS2M</b>, raising its score from 78.2 to 82.2 points.",
     "🛠️ Adding a product: picking your model from the list now fills the brand and model boxes and folds the list away, instead of leaving the long list open.",
     "🏷️ New at the end of the home page: <b>every brand in our database</b> with its official logo and how many inverters, batteries, panels and chargers we have for it. It updates itself whenever we add models, and shows each brand’s official agent in Iraq.",
-    "🏅 Company sign-up: choose <b>Official agent</b> or <b>Authorized distributor</b>, then pick the brands you deal in from the list. Both show in the company directory and can be changed in “My account”. (Installers don’t pick brands.)"]}},
+    "🏅 Company sign-up: choose <b>Official agent</b> or <b>Authorized distributor</b>, then pick the brands you deal in from the list. Both show in the company directory. Brands can be changed in “My account”; the status locks once the admin approves the company. (Installers don’t pick brands.)"]}},
  {ver:"1.03", apk:"2", date:"2026-12-16", img:{ar:"brands-db-ar.webp", en:"brands-db-en.webp"},
   ar:{title:"علامة Livoltek في قاعدة البيانات وفي جوائز 2026",
    items:[
