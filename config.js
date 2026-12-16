@@ -1302,13 +1302,15 @@ CONFIG.whatsNew = [
     "🤝 نشكر شركة <b>Livoltek</b> على تواصلها الرسمي معنا وتزويدنا بكتالوجاتها، وعلى تأكيدها <b>ضمان استبدال لمدة 5 سنوات</b>. ستُرسل الشركة شهاداتها ومعلومات الخلايا قريباً وسنحدّث التقييمات فور وصولها.",
     "📦 أضفنا كل منتجات Livoltek المتوفرة: <b>162 موديل</b> من ورقات البيانات الرسمية — 79 انفرتر (ربط شبكة وهجين وoff-grid من 2.5 إلى 125 كيلوواط) و59 بطارية (من 5 كيلوواط ساعة للمنازل حتى 261 كيلوواط ساعة للمصانع).",
     "🚗 قسم جديد: <b>شواحن السيارات الكهربائية</b> — 24 شاحن، منها شواحن منزلية تشحن السيارة من فائض الألواح الشمسية، وشواحن DC سريعة حتى 240 كيلوواط. التجار يقدرون الآن يعرضون شواحن السيارات بمواصفاتها.",
-    "🏆 جوائز الانفرترات: احتسبنا ضمان الخمس سنوات لانفرتر <b>Livoltek HP1-8KS2M</b>، فارتفع تقييمه من 78.2 إلى 82.2 نقطة."]},
+    "🏆 جوائز الانفرترات: احتسبنا ضمان الخمس سنوات لانفرتر <b>Livoltek HP1-8KS2M</b>، فارتفع تقييمه من 78.2 إلى 82.2 نقطة.",
+    "🛠️ إضافة منتج: عند اختيار موديلك من القائمة تمتلئ خانتا الماركة والموديل تلقائياً وتُطوى القائمة، بدل أن تبقى القائمة الطويلة مفتوحة."]},
   en:{title:"Thank you Livoltek — its full range and a new EV chargers category",
    items:[
     "🤝 Thanks to <b>Livoltek</b> for contacting us officially, sending its catalogues, and confirming a <b>5-year replacement warranty</b>. The company will send its certificates and cell details soon, and we'll update the ratings as soon as they arrive.",
     "📦 All available Livoltek products added: <b>162 models</b> from the official datasheets — 79 inverters (grid-tied, hybrid and off-grid, 2.5 to 125 kW) and 59 batteries (from 5 kWh for homes up to 261 kWh for factories).",
     "🚗 New category: <b>EV chargers</b> — 24 chargers, including home chargers that charge your car from surplus solar, and DC fast chargers up to 240 kW. Dealers can now list EV chargers with their specs.",
-    "🏆 Inverter Awards: the 5-year warranty now counts for the <b>Livoltek HP1-8KS2M</b>, raising its score from 78.2 to 82.2 points."]}},
+    "🏆 Inverter Awards: the 5-year warranty now counts for the <b>Livoltek HP1-8KS2M</b>, raising its score from 78.2 to 82.2 points.",
+    "🛠️ Adding a product: picking your model from the list now fills the brand and model boxes and folds the list away, instead of leaving the long list open."]}},
  {ver:"1.03", apk:"2", date:"2026-12-16", img:{ar:"brands-db-ar.webp", en:"brands-db-en.webp"},
   ar:{title:"علامة Livoltek في قاعدة البيانات وفي جوائز 2026",
    items:[

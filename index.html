@@ -974,7 +974,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=152"></script>
+<script src="config.js?v=153"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -2066,7 +2066,7 @@ const A={
   f.elements.brand.value=p.brand;f.elements.model.value=p.model;if(c.datasheet&&f.elements.ds){f.elements.ds.value=c.datasheet;delete c.datasheet}
   for(const k in c){const els=[...f.querySelectorAll(`[name="${k}"]`)];if(!els.length)continue;if(els[0].type=='checkbox')els.forEach(e=>e.checked=c[k].includes(e.value));else{els[0].value=c[k];els[0].classList.add('sug')}}
   $('#fsug').innerHTML=`<p class=note>✅ ${L2('تم ملء المواصفات ورابط ورقة البيانات. راجع الحقول الصفراء.','Specs and datasheet link filled. Check the yellow fields.')}</p>`},
- qpick:d=>{S.qsrc=S.qsrc==d.id?null:d.id;qSug()},
+ qpick:d=>{S.qsrc=S.qsrc==d.id?null:d.id;const f=$('#qform'),p=S.qsrc&&srcById(S.qsrc);if(f&&p){f.elements.brand.value=p.brand;f.elements.model.value=p.model}qSug();if(p)$('#qsug')?.scrollIntoView({block:'nearest'})},
  qsave:async(d,el)=>{const f=$('#qform').elements,cat=($('#qform [name=qcat]:checked')||{}).value||S.cat,brand=f.brand.value.trim(),model=f.model.value.trim(),price=+f.price.value;
   if(!brand||!model||!(price>0))return toast(L2('اكتب الماركة والموديل والسعر','Enter brand, model and price'));
   el.disabled=true;try{const oid=await ownerFor($('#qform')),fi=f.photo.files[0],src=S.qsrc&&srcById(S.qsrc),cp=src?specCopy(src):{tags:[],pset:C.setOf(cat,[])},TS=firebase.firestore.FieldValue.serverTimestamp();
