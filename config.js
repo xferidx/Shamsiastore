@@ -113,6 +113,23 @@ const CONFIG = {
       { k:"panelW", type:"num", zero:1, ar:"قدرة اللوح", en:"Panel power", unit:"W", max:800 },
       { k:"batKwh", type:"num", zero:1, ar:"سعة البطاريات", en:"Battery capacity", unit:"kWh", better:"hi", max:500 },
       { k:"includes", type:"txt", ar:"محتويات الباقة", en:"What is included" }
+    ],
+    ev: [
+      { k:"evType", type:"sel", ar:"النوع", en:"Type", opts:[["ac","شاحن AC (منزلي وتجاري)","AC charger (home & business)"],["dc","شاحن DC سريع","DC fast charger"]] },
+      { k:"evKw", type:"num", ar:"قدرة الشحن", en:"Charging power", unit:"kW", better:"hi", max:600 },
+      { k:"phase", type:"sel", ar:"الأطوار", en:"Phases", opts:[["1"],["3"]] },
+      { k:"guns", type:"num", ar:"عدد المخارج (المسدسات)", en:"Number of outputs", better:"hi", max:4 },
+      { k:"plug", type:"multi", ar:"نوع المقبس", en:"Connector", opts:[["Type2","Type 2"],["Type2S","مقبس Type 2 بدون كيبل","Type 2 socket (no cable)"],["CCS2","CCS2"],["CCS1","CCS1"],["GBT","GB/T"],["CHAdeMO","CHAdeMO"]] },
+      { k:"cableM", type:"num", ar:"طول الكيبل", en:"Cable length", unit:"m", max:15 },
+      { k:"eff", type:"num", ar:"الكفاءة", en:"Efficiency", unit:"%", max:99.5, better:"hi" },
+      { k:"net", type:"multi", ar:"الاتصال", en:"Connectivity", opts:[["WiFi"],["Bluetooth"],["Ethernet"],["4G"],["OCPP"]] },
+      { k:"auth", type:"multi", ar:"طريقة التشغيل", en:"User authorization", opts:[["plug","توصيل وشحن مباشرة","Plug and charge"],["app","تطبيق","App"],["rfid","بطاقة RFID","RFID card"],["card","بطاقة مصرفية","Bank card"]] },
+      { k:"solar", type:"sel", ar:"الشحن من الطاقة الشمسية", en:"Solar charging", opts:[["yes","يدعم الشحن من فائض الألواح","Charges from surplus solar"],["no","لا","No"]] },
+      { k:"ip", type:"sel", ar:"درجة IP", en:"IP rating", opts: IP.map(x=>[x]) },
+      { k:"kg", type:"num", ar:"الوزن", en:"Weight", unit:"kg", better:"lo", max:1000 },
+      { k:"tmin", type:"num", neg:1, ar:"أدنى حرارة تشغيل", en:"Min operating temp", unit:"°C" },
+      { k:"tmax", type:"num", neg:1, ar:"أعلى حرارة تشغيل", en:"Max operating temp", unit:"°C" },
+      { k:"certs", type:"certs", ar:"الشهادات", en:"Certifications" }
     ]
   },
   /* Categories menu. item = [key, ar, en, optional set override]. A product has one main category + any number of item keys (tags). */
@@ -141,6 +158,10 @@ const CONFIG = {
       { ar:"باقات سكنية متكاملة", en:"Residential Complete Packages", items:[["kit3","باقة 3 كيلوواط / 15 أمبير أساسية (إنارة، تلفاز، ثلاجة، مراوح)","3kW / 15A Basic (lighting, TV, fridge, fans)"],["kit5","باقة 5 كيلوواط / 25 أمبير قياسية (أجهزة ثقيلة + سبلت)","5kW / 25A Standard (heavy appliances + split AC)"],["kit10","باقة 10 كيلوواط / 50 أمبير مميزة (عدة سبلتات)","10kW / 50A Premium (multi-split AC)"]] },
       { ar:"منظومات تجارية وزراعية", en:"Commercial & Agricultural Kits", items:[["kit-pump","منظومات سحب المياه للزراعة","Solar Pumping Kits for Farms"],["kit-ws","منظومات الورش والمحلات التجارية","Commercial Workshop & Store Power Kits"]] },
       { ar:"محمولة وطوارئ", en:"Portable & Emergency Solar", items:[["kit-station","مولدات شمسية محمولة (Power Stations)","Portable Power Stations"],["kit-camp","أطقم التخييم والرحلات","Camping & Outdoor Kits"]] }
+    ]},
+    { k:"ev", icon:"🚗", ar:"شواحن السيارات الكهربائية", en:"EV Chargers", groups:[
+      { ar:"حسب النوع", en:"By Type", items:[["ev-home","شواحن منزلية AC (7 – 22 كيلوواط)","Home AC chargers (7–22 kW)"],["ev-biz","شواحن تجارية AC بمخرجين","Business AC chargers (dual outlet)"],["ev-dc","شواحن DC سريعة (15 – 240 كيلوواط)","DC fast chargers (15–240 kW)"]] },
+      { ar:"مع الطاقة الشمسية", en:"With Solar", items:[["ev-solar","شحن السيارة من فائض الألواح الشمسية","Charge your car from surplus solar"]] }
     ]}
   ]
 };
@@ -358,6 +379,9 @@ CONFIG.certTags = [
  { k:"lvd", label:"LVD", tier:"basic", src:"added", ar:"توجيه الجهد المنخفض الأوروبي: متطلبات السلامة الكهربائية للأجهزة ضمن نطاق جهد معيّن.", en:"The EU Low Voltage Directive: electrical safety requirements for equipment within a certain voltage range." },
  { k:"rohs", label:"RoHS", tier:"basic", src:"article", ar:"يخص المواد الضارة بالبيئة.", en:"Concerns materials that are harmful to the environment." },
  { k:"msds", label:"MSDS", tier:"basic", src:"article", ar:"ورقة معلومات وليست شهادة.", en:"An information sheet, not a certificate." },
+ { k:"iec61851", label:"IEC 61851", tier:"main", src:"added", ar:"معيار السلامة الدولي لشواحن السيارات الكهربائية: الحماية من الصعق الكهربائي وتسريب التيار، وطريقة تواصل الشاحن مع السيارة.", en:"The international safety standard for EV chargers: protection against electric shock and leakage current, and how the charger talks to the car." },
+ { k:"iec62196", label:"IEC 62196", tier:"basic", src:"added", ar:"معيار المقابس والقوابس الخاصة بشحن السيارات الكهربائية، مثل Type 2 وCCS2.", en:"The standard for EV charging plugs and sockets, such as Type 2 and CCS2." },
+ { k:"iso15118", label:"ISO 15118", tier:"basic", src:"added", ar:"لغة التواصل الرقمي بين الشاحن السريع والسيارة، وهي التي تسمح بالشحن بمجرد توصيل الكيبل (Plug & Charge).", en:"The digital language between a fast charger and the car, which makes plug-and-charge possible." },
  { k:"cec", label:"CEC", tier:"basic", src:"added", ar:"اختصار يُستعمل لجهتين مختلفتين: مجلس الطاقة النظيفة الأسترالي (Clean Energy Council) أو لجنة الطاقة في كاليفورنيا (California Energy Commission). كلاهما قائمة موافقة للأداء أو الأهلية وليست اختبار حريق. اسأل التاجر أي واحدة يقصد.", en:"An abbreviation used by two different bodies: the Australian Clean Energy Council or the California Energy Commission. Both are approval/eligibility listings, not a fire test. Ask the dealer which one is meant." }
 ];
 /* Example batteries for the guide table. From manufacturer datasheets: the dealer must verify. cell = cells carry it, pack = the battery pack carries it */
@@ -503,6 +527,135 @@ CONFIG.library.push(
   ...[["BLF-B51100",100,5.12,42.6,"IP20",25],["BLF-B51150",150,7.68,63,"IP21",38.4]].map(([m,ah,kwh,kg,ip,max]) => ({ cat:"battery", brand:"Livoltek", model:m, ds:"https://info-support.livoltek.com/2-Product-Material/1-Product%20Datasheet/2-Battery/DS_BLF-B51100(5kWh)_B51150(8kWh).pdf",
     note:{ ar:`ليثيوم LFP · بطارية 48 فولت ${kwh} كيلوواط ساعة (51.2 فولت ${ah} أمبير-ساعة) · شحن 80 وتفريغ 100 أمبير · 6000 دورة · عمق تفريغ 100% (يوصى بـ 90%) · حتى 5 وحدات (${max} كيلوواط ساعة) · شحن 0…50°م وتفريغ −20…55°م · ${ip} للداخل · IEC 62619 وIEC 61000 وUN 38.3`, en:`LFP · 48 V battery, ${kwh} kWh (51.2 V ${ah} Ah) · 80 A charge, 100 A discharge · 6000 cycles · 100% DoD (90% recommended) · up to 5 units (${max} kWh) · charge 0…50 °C, discharge −20…55 °C · ${ip}, indoor · IEC 62619, IEC 61000, UN 38.3` },
     specs:{ chem:"LFP", volt:51.2, ah, kwh, dod:90, maxA:100, cycles:6000, ip, kg, tmin:-20, tmax:55, comm:["CAN","RS485"], cooling:"natural", parallel:5 } })));
+// ===== Livoltek full range (official Livoltek datasheets from support.livoltek.com, and the 2026-01 Residential / EV Charger catalogues
+// Livoltek sent us directly). 230 V single-phase and 400 V three-phase models only (US 120/240 V and Brazil 127/220 V versions left out).
+const LVD = f => "https://info-support.livoltek.com/2-Product-Material/1-Product%20Datasheet/" + encodeURI(f).replace(/\+/g,"%2B").replace(/,/g,"%2C");
+CONFIG.library.push(
+  // GT1 D2: single-phase grid-tied 2.5–6 kW
+  ...[["GT1-2K5D2",2.5,3750],["GT1-3KD2",3,4500],["GT1-3K3D2",3.3,4950],["GT1-3K6D2",3.68,5400],["GT1-4KD2",4,6000],["GT1-5KD2",5,7500],["GT1-5KD2C",5,7500],["GT1-6KD2",6,9000]].map(([m,kw,pv]) => ({
+    cat:"inverter", brand:"Livoltek", model:m, ds:LVD("1-Inverter + BESS/DS_GT1-2.5-6KD2.pdf"),
+    note:{ ar:`ربط شبكة (on-grid) أحادي الطور 230 فولت · بدون بطارية · ألواح حتى ${pv} واط على مدخلين MPPT (16 أمبير لكل مدخل) حتى 600 فولت · كفاءة 97.7% · −30…60°م ويخفّض فوق 45°م · حماية من القوس الكهربائي AFCI اختيارية · IP65 · IEC 62109 وIEC 61727 وIEC 62116`,
+           en:`Grid-tied, 230 V single-phase · no battery · PV up to ${pv} W on 2 MPPT inputs (16 A each), up to 600 V · 97.7% efficiency · −30…60 °C, derating above 45 °C · optional AFCI arc-fault protection · IP65 · IEC 62109, IEC 61727, IEC 62116` },
+    specs:{ itype:"ongrid", phase:"1", kw, mppt:2, pvVmax:600, eff:97.7, comm:["RS485","WiFi"], ip:"IP65", kg:12 } })),
+  // GT1 T2: single-phase grid-tied 7–10 kW
+  ...[["GT1-7KT2",7],["GT1-7K5T2",7.5],["GT1-8KT2",8],["GT1-9KT2",9],["GT1-10KT2",10]].map(([m,kw]) => ({
+    cat:"inverter", brand:"Livoltek", model:m, ds:LVD("1-Inverter + BESS/DS_GT1-7-10KT2.pdf"),
+    note:{ ar:`ربط شبكة (on-grid) أحادي الطور 230 فولت · بدون بطارية · ألواح حتى ${kw*1.5*1000} واط على 3 مداخل MPPT (16 أمبير لكل مدخل) حتى 600 فولت · كفاءة 98% · −30…60°م ويخفّض فوق 45°م · حماية من الصواعق Type II وAFCI اختيارية · IP65 · IEC 62109`,
+           en:`Grid-tied, 230 V single-phase · no battery · PV up to ${kw*1.5*1000} W on 3 MPPT inputs (16 A each), up to 600 V · 98% efficiency · −30…60 °C, derating above 45 °C · Type II surge protection, optional AFCI · IP65 · IEC 62109` },
+    specs:{ itype:"ongrid", phase:"1", kw, mppt:3, pvVmax:600, eff:98, comm:["RS485","WiFi"], ip:"IP65", kg:19.5 } })),
+  // GT3 D1: three-phase grid-tied 4–25 kW (400 V)
+  ...[[4,98.5],[5,98.5],[6,98.5],[8,98.6],[10,98.6],[12,98.6],[15,98.5],[17,98.5],[20,98.6],[22,98.6],[25,98.6]].map(([kw,eff]) => ({
+    cat:"inverter", brand:"Livoltek", model:`GT3-${kw}KD1`, ds:LVD("1-Inverter + BESS/DS_GT3-4-25KD1,10K_12KDL1.pdf"),
+    note:{ ar:`ربط شبكة (on-grid) ثلاثي الأطوار 400 فولت · بدون بطارية · ألواح حتى ${kw*1.5*1000} واط على مدخلين MPPT حتى 1100 فولت · كفاءة ${eff}% · −30…60°م ويخفّض فوق 45°م · ${kw<=10?"تبريد طبيعي بدون مروحة":"تبريد بمروحة"} · IP65 · IEC 62109 وIEC 61727 وIEC 62116`,
+           en:`Grid-tied, 400 V three-phase · no battery · PV up to ${kw*1.5*1000} W on 2 MPPT inputs, up to 1100 V · ${eff}% efficiency · −30…60 °C, derating above 45 °C · ${kw<=10?"fanless natural cooling":"fan cooled"} · IP65 · IEC 62109, IEC 61727, IEC 62116` },
+    specs:{ itype:"ongrid", phase:"3", kw, mppt:2, pvVmax:1100, eff, comm:["RS485","WiFi","Bluetooth"], ip:"IP65", kg:kw<=10?22:24.5 } })),
+  // GT3 30–60 kW (380/400 V)
+  ...[["GT3-30KD1",30,2,44],["GT3-30KT1",30,3,44],["GT3-33KT1",33,3,44],["GT3-37K5T1",37.5,3,47],["GT3-36KQ1",36,4,44],["GT3-37K5Q1",37.5,4,47],["GT3-40KQ1",40,4,47],["GT3-50KQ1",50,4,47],["GT3-60KQ1",60,4,47]].map(([m,kw,mppt,kg]) => ({
+    cat:"inverter", brand:"Livoltek", model:m, ds:LVD("1-Inverter + BESS/GT3-30~60K(380V)+10~30KL1(220V)+30~60KM1(480V).pdf"),
+    note:{ ar:`ربط شبكة تجاري ثلاثي الأطوار 380/400 فولت · ${mppt} مداخل MPPT حتى 1100 فولت · كفاءة 98.5% · −30…60°م ويخفّض فوق 45°م · IP65`,
+           en:`Commercial grid-tied, 380/400 V three-phase · ${mppt} MPPT inputs, up to 1100 V · 98.5% efficiency · −30…60 °C, derating above 45 °C · IP65` },
+    specs:{ itype:"ongrid", phase:"3", kw, mppt, pvVmax:1100, eff:98.5, ip:"IP65", kg } })),
+  // GT3 75–125 kW (380/400 V)
+  ...[75,100,110,125].map(kw => ({
+    cat:"inverter", brand:"Livoltek", model:`GT3-${kw}K`, ds:LVD("1-Inverter + BESS/DS_GT3-75~125K(380V)_GT3-36~75KL(220V)_GT3-100~150KM(480V).pdf"),
+    note:{ ar:`ربط شبكة تجاري وصناعي ثلاثي الأطوار 380/400 فولت · من 4 إلى 10 مداخل MPPT حسب النسخة حتى 1100 فولت · كفاءة 98.5% · IP66 · 87 كغم`,
+           en:`Commercial & industrial grid-tied, 380/400 V three-phase · 4 to 10 MPPT inputs depending on version, up to 1100 V · 98.5% efficiency · IP66 · 87 kg` },
+    specs:{ itype:"ongrid", phase:"3", kw, pvVmax:1100, eff:98.5, ip:"IP66", kg:87 } })),
+  // iPower HES1 S2: single-phase 48 V hybrid all-in-one (inverter + stackable BLF-SR batteries)
+  ...[["HES1-3KS2",3,6000],["HES1-3K6S2",3.68,7200],["HES1-4K6S2",4.6,9200],["HES1-5KS2",5,10000],["HES1-5KS2C",5,10000],["HES1-5K5S2",5.5,11000],["HES1-6KS2",6,12000]].map(([m,kw,pv]) => ({
+    cat:"inverter", brand:"Livoltek", model:m, alias:"iPower "+m, ds:LVD("1-Inverter + BESS/DS_iPower HES1-3-6KS2, 1.5K_3KL2.pdf"),
+    note:{ ar:`منظومة متكاملة (All-in-One) هجين أحادي الطور لبطاريات 48 فولت تُركّب فوقها وحدات BLF-SR (من 5 إلى 35 كيلوواط ساعة) · شحن/تفريغ 125 أمبير · ألواح حتى ${pv} واط على مدخلين MPPT حتى 500 فولت · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 10 ملي ثانية · دخل مولدة · IP66 · هادئ 35 ديسيبل · ضمان 5 أو 10 سنوات حسب البلد`,
+           en:`All-in-one single-phase hybrid for 48 V batteries, stacked with BLF-SR modules (5 to 35 kWh) · 125 A charge/discharge · PV up to ${pv} W on 2 MPPT inputs, up to 500 V · 2× power for 10 s · under 10 ms switch-over · generator input · IP66 · quiet 35 dB · 5 or 10-year warranty depending on country` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt:2, pvVmax:500, battV:48, batA:125, eff:97.6, comm:["CAN","RS485","WiFi"], ip:"IP66", kg:28 } })),
+  // HP3 D2 / T2 / S1: three-phase high-voltage hybrids (400 V)
+  ...[["HP3-5KD2",5,2,98.2,26],["HP3-6KD2",6,2,98.2,26],["HP3-8KD2",8,2,98.2,26],["HP3-10KD2",10,2,98.2,26],["HP3-12KD2",12,2,98.2,26],
+      ["HP3-15KT2",15,3,98.2,39],["HP3-20KT2",20,3,98.2,39],["HP3-25KT2",25,3,98.4,39],["HP3-30KT2",30,3,98.4,39],
+      ["HP3-37K5S1",37.5,5,98.4,80],["HP3-40KS1",40,5,98.4,80],["HP3-50KS1",50,5,98.4,80],["HP3-60KS1",60,5,98.4,80]].map(([m,kw,mppt,eff,kg]) => { const s1=kg==80;
+    return { cat:"inverter", brand:"Livoltek", model:m, ds:LVD(s1?"1-Inverter + BESS/DS_HP3-40~60KS1.pdf":kw>=15?"1-Inverter + BESS/DS_HP3-15-30KT2, 15-36KM2.pdf":"1-Inverter + BESS/DS_HP3-5-12KD2, 5-15KL2.pdf"),
+    note:{ ar:`هجين ثلاثي الأطوار 400 فولت لبطاريات جهد عالٍ (${s1?"120–900":"100–700"} فولت) · شحن/تفريغ ${s1?"2×80":"50"} أمبير · ألواح حتى ${kw*2} كيلوواط على ${mppt} مداخل MPPT حتى ${s1?1100:1000} فولت · ${s1?"1.5":"ضعف"} القدرة لمدة 10 ثوانٍ · تحويل أقل من 10 ملي ثانية · يتحمل أحمالاً غير متوازنة 100% · حتى 10 أجهزة على التوازي · ${s1?"IP66":"IP65"} · IEC 62109 وIEC 61727 وIEC 62116`,
+           en:`Three-phase 400 V hybrid for high-voltage batteries (${s1?"120–900":"100–700"} V) · ${s1?"2×80":"50"} A charge/discharge · PV up to ${kw*2} kW on ${mppt} MPPT inputs, up to ${s1?1100:1000} V · ${s1?"1.5×":"2×"} power for 10 s · under 10 ms switch-over · 100% unbalanced output · up to 10 in parallel · ${s1?"IP66":"IP65"} · IEC 62109, IEC 61727, IEC 62116` },
+    specs:{ itype:"hybrid", phase:"3", kw, mppt, pvVmax:s1?1100:1000, batA:s1?160:50, eff, comm:["CAN","RS485","WiFi"], ip:s1?"IP66":"IP65", kg } }; }),
+  // GF1 S2: single-phase 48 V off-grid 3.6–12 kW
+  ...[["GF1-3K6S2",3.68,125,2,15,"GF1-3K6,6KS2.pdf"],["GF1-6KS2",6,125,2,15,"GF1-3K6,6KS2.pdf"],["GF1-8KS2M",8,190,2,34,"GF1-8,12KS2.pdf"],["GF1-11KS2",11,220,3,34,"GF1-8,12KS2.pdf"],["GF1-12KS2",12,250,3,34,"GF1-8,12KS2.pdf"]].map(([m,kw,a,mppt,kg,f]) => ({
+    cat:"inverter", brand:"Livoltek", model:m, ds:LVD("1-Inverter + BESS/"+f),
+    note:{ ar:`منفصل عن الشبكة (off-grid) أحادي الطور لبطاريات ليثيوم 48 فولت (40–60 فولت) · شحن/تفريغ ${a} أمبير · ألواح حتى ${kw*2} كيلوواط على ${mppt} مداخل MPPT حتى 500 فولت · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 10 ملي ثانية · دخل مولدة · كفاءة 97.6% · −25…60°م ويخفّض فوق 45°م · IP66`,
+           en:`Off-grid, single-phase, for 48 V lithium batteries (40–60 V) · ${a} A charge/discharge · PV up to ${kw*2} kW on ${mppt} MPPT inputs, up to 500 V · 2× power for 10 s · under 10 ms switch-over · generator input · 97.6% efficiency · −25…60 °C, derating above 45 °C · IP66` },
+    specs:{ itype:"offgrid", phase:"1", kw, mppt, pvVmax:500, battV:48, batA:a, eff:97.6, comm:["CAN","RS485"], ip:"IP66", kg } })),
+  // iPower AES1 EG1: AC-coupled all-in-one (inverter + 5.12 kWh battery), adds storage to an existing grid-tied system
+  ...[["AES1-3KEG1",3,65],["AES1-3K6EG1",3.68,80],["AES1-4K6EG1",4.6,100],["AES1-5KEG1",5,100]].map(([m,kw,a]) => ({
+    cat:"inverter", brand:"Livoltek", model:m, alias:"iPower "+m, ds:LVD("1-Inverter + BESS/DS_iPower AES1-3-5K-EG1(AC Coupled).pdf"),
+    note:{ ar:`منظومة AC-Coupled متكاملة مع بطارية 5.12 كيلوواط ساعة · تضيف بطارية لمنظومة ربط شبكة موجودة بدون تغيير الانفرتر القديم · ${kw} كيلوواط 230 فولت · شحن/تفريغ ${a} أمبير · تحويل أقل من 10 ملي ثانية · كفاءة 94% · IP65 ومقاومة تآكل C5 · 74.5 كغم`,
+           en:`AC-coupled all-in-one with a 5.12 kWh battery · adds storage to an existing grid-tied system without replacing its inverter · ${kw} kW, 230 V · ${a} A charge/discharge · under 10 ms switch-over · 94% efficiency · IP65, C5 corrosion class · 74.5 kg` },
+    specs:{ phase:"1", kw, battV:48, batA:a, eff:94, comm:["CAN","RS485"], ip:"IP65", kg:74.5 } })),
+  // BLF-SR stacks (5.12 kWh modules), AES-5KWH-G1
+  ...[[2,10.24,109],[3,15.36,159.5],[4,20.48,227.4],[5,25.6,277.9],[6,30.72,328.4],[7,35.84,378.9]].map(([n,kwh,kg]) => ({
+    cat:"battery", brand:"Livoltek", model:`BLF-SR${n*5}`, ds:LVD("2-Battery/DS_BLF-SR05-35.pdf"),
+    note:{ ar:`ليثيوم LFP · ${n} وحدات BLF-SR51100 مكدّسة (${kwh} كيلوواط ساعة، 51.2 فولت ${n*100} أمبير-ساعة) · شحن وتفريغ حتى 150 أمبير · 6000 دورة عند عمق تفريغ 90% وتيار 0.5C ونهاية عمر 70% · شحن 0…60°م وتفريغ −10…60°م · IP65 داخل وخارج`,
+           en:`LFP · ${n} stacked BLF-SR51100 modules (${kwh} kWh, 51.2 V ${n*100} Ah) · up to 150 A charge and discharge · 6000 cycles at 90% DoD, 0.5C, 70% end of life · charge 0…60 °C, discharge −10…60 °C · IP65 indoor/outdoor` },
+    specs:{ chem:"LFP", volt:51.2, ah:n*100, kwh, dod:90, maxA:150, cycles:6000, testDoD:90, testC:0.5, testEOL:70, ip:"IP65", kg, tmin:-10, tmax:60, comm:["CAN","RS485"], cooling:"natural" } })),
+  { cat:"battery", brand:"Livoltek", model:"AES-5KWH-G1", ds:LVD("2-Battery/DS_AES-5KWH-G1(Low Voltage Battery).pdf"),
+    note:{ ar:"ليثيوم LFP · 51.2 فولت 100 أمبير-ساعة (5.12 كيلوواط ساعة) · شحن 85 وتفريغ 100 أمبير · 6000 دورة عند عمق تفريغ 90% وتيار 0.5C ونهاية عمر 70% · حتى 6 وحدات (30 كيلوواط ساعة) · IP65 داخل وخارج · IEC 62619 وCE وUN 38.3", en:"LFP · 51.2 V 100 Ah (5.12 kWh) · 85 A charge, 100 A discharge · 6000 cycles at 90% DoD, 0.5C, 70% end of life · up to 6 units (30 kWh) · IP65 indoor/outdoor · IEC 62619, CE, UN 38.3" },
+    specs:{ chem:"LFP", volt:51.2, ah:100, kwh:5.12, dod:90, maxA:100, cycles:6000, testDoD:90, testC:0.5, testEOL:70, ip:"IP65", kg:56, tmin:-10, tmax:55, comm:["CAN","RS485"], cooling:"natural", parallel:6, certs:["IEC 62619","CE","UN38.3"] } },
+  // BHF-S (50 Ah) and BHF-G / BHF-E (100 Ah): high-voltage stacks of 5.12 kWh modules
+  ...[1,2,3,4,5,6].map((n,i) => ({ cat:"battery", brand:"Livoltek", model:`BHF-S${n*5}`, ds:LVD("2-Battery/DS_BHF-S5-30.pdf"),
+    note:{ ar:`ليثيوم LFP جهد عالٍ ${+(102.4*n).toFixed(1)} فولت · ${n} وحدة 5.12 كيلوواط ساعة (${[4.6,9.2,13.8,18.4,23,27.6][i]} مفيدة) · شحن/تفريغ 25 أمبير وحتى 48 · 6000 دورة عند عمق تفريغ 90% وتيار 0.5C ونهاية عمر 70% · IP65 · CE وUN 38.3 وIEC 62619`,
+           en:`High-voltage LFP, ${+(102.4*n).toFixed(1)} V · ${n} × 5.12 kWh modules (${[4.6,9.2,13.8,18.4,23,27.6][i]} usable) · 25 A charge/discharge, up to 48 A · 6000 cycles at 90% DoD, 0.5C, 70% end of life · IP65 · CE, UN 38.3, IEC 62619` },
+    specs:{ chem:"LFP", volt:+(102.4*n).toFixed(1), ah:50, kwh:[5.1,10.2,15.4,20.5,25.6,30.7][i], usable:[4.6,9.2,13.8,18.4,23,27.6][i], dod:90, contChg:25, contDis:25, maxA:48, cycles:6000, testDoD:90, testC:0.5, testEOL:70, ip:"IP65", kg:[85,147,209,271,356,418][i], tmin:-20, tmax:55, comm:["CAN"], cooling:"natural", certs:["CE","UN38.3","IEC 62619"] } })),
+  ...[3,4,5,6,7,8,9,10,11,12].map((n,i) => ({ cat:"battery", brand:"Livoltek", model:`BHF-G${n*5}`, ds:LVD("2-Battery/DS_BHF-G15-60.pdf"),
+    note:{ ar:`ليثيوم LFP جهد عالٍ ${+(51.2*n).toFixed(1)} فولت · ${n} وحدات 5.12 كيلوواط ساعة · شحن 80 وتفريغ 100 أمبير (50 مستمر) · 6000 دورة عند عمق تفريغ 90% وتيار 0.5C ونهاية عمر 70% · IP20 للداخل`,
+           en:`High-voltage LFP, ${+(51.2*n).toFixed(1)} V · ${n} × 5.12 kWh modules · 80 A charge, 100 A discharge (50 A continuous) · 6000 cycles at 90% DoD, 0.5C, 70% end of life · IP20, indoor` },
+    specs:{ chem:"LFP", volt:+(51.2*n).toFixed(1), ah:100, kwh:+(5.12*n).toFixed(1), usable:+(4.608*n).toFixed(1), dod:90, contChg:50, contDis:50, maxA:100, cycles:6000, testDoD:90, testC:0.5, testEOL:70, ip:"IP20", kg:[154,197.5,241,284.5,328,371.5,415,458.5,502,545.5][i], tmin:-20, tmax:55, comm:["CAN","RS485"], cooling:"natural" } })),
+  ...[2,3,4,5,6,7,8,9,10,11,12].map(n => ({ cat:"battery", brand:"Livoltek", model:`BHF-E${n*5}`, ds:LVD("2-Battery/DS_BHF-E10-60.pdf"),
+    note:{ ar:`ليثيوم LFP جهد عالٍ ${+(51.2*n).toFixed(1)} فولت · ${n} وحدات BHF-E51100 (5.12 كيلوواط ساعة) · شحن 80 وتفريغ 100 أمبير (50 مستمر) · 6000 دورة · تسخين ذاتي للخلايا · IP65 داخل وخارج`,
+           en:`High-voltage LFP, ${+(51.2*n).toFixed(1)} V · ${n} × BHF-E51100 modules (5.12 kWh) · 80 A charge, 100 A discharge (50 A continuous) · 6000 cycles · built-in cell heating · IP65 indoor/outdoor` },
+    specs:{ chem:"LFP", volt:+(51.2*n).toFixed(1), ah:100, kwh:+(5.12*n).toFixed(1), dod:90, contChg:50, contDis:50, maxA:100, cycles:6000, ip:"IP65", kg:+(48.6*n+21.8+6.45).toFixed(1), tmin:-20, tmax:55, comm:["CAN"], cooling:"natural" } })),
+  // Commercial: BHF-C racks, BHF-X cabinets, LuminBlock BES-H all-in-one, BES-P 125 kW / 261 kWh
+  ...[[80,256,80.4,72.3,657],[100,320,100.5,90.4,807],[120,384,120.6,108.5,977],[140,448,140.7,126.6,1127],[160,512,160.8,144.7,1277],[180,576,180.9,162.8,1427],[200,640,201,180.9,1577],[220,704,221.1,199,1747],[240,768,241.2,217,1897]].map(([n,volt,kwh,usable,kg]) => ({
+    cat:"battery", brand:"Livoltek", model:`BHF-C${n}`, ds:LVD("2-Battery/DS_BHF-C80~240.pdf"),
+    note:{ ar:`نظام تخزين تجاري (LuminStack) ليثيوم LFP بخلايا 314 أمبير-ساعة · ${volt} فولت · ${kwh} كيلوواط ساعة (${usable} مفيدة) · شحن/تفريغ 157 أمبير وحتى 179 · 8000 دورة عند تيار 0.5C ونهاية عمر 70% · تبريد هوائي ذكي · IP20 للداخل`,
+           en:`Commercial LFP storage (LuminStack) with 314 Ah cells · ${volt} V · ${kwh} kWh (${usable} usable) · 157 A charge/discharge, up to 179 A · 8000 cycles at 0.5C, 70% end of life · smart air cooling · IP20, indoor` },
+    specs:{ chem:"LFP", cellModel:"314Ah", volt, ah:314, kwh, usable, dod:90, contChg:157, contDis:157, maxA:179.4, cycles:8000, testDoD:90, testC:0.5, testEOL:70, ip:"IP20", kg, tmin:-20, tmax:55, cooling:"air" } })),
+  ...[[80,256,945],[100,320,1085],[120,384,1218]].map(([kwh,volt,kg]) => ({
+    cat:"battery", brand:"Livoltek", model:`BHF-X${kwh}D`, ds:LVD("2-Battery/DS_BHF-X120D.pdf"),
+    note:{ ar:`خزانة تخزين تجارية خارجية (LuminBlock) ليثيوم LFP بخلايا 314 أمبير-ساعة · ${volt} فولت ${kwh} كيلوواط ساعة · شحن/تفريغ 157 أمبير وحتى 179 · تبريد هوائي ذكي · IP55 · ضمان 10 سنوات حتى 70% من السعة`,
+           en:`Outdoor commercial storage cabinet (LuminBlock), LFP with 314 Ah cells · ${volt} V, ${kwh} kWh · 157 A charge/discharge, up to 179 A · smart air cooling · IP55 · 10-year warranty to 70% capacity` },
+    specs:{ chem:"LFP", cellModel:"314Ah", volt, ah:314, kwh, dod:90, contChg:157, contDis:157, maxA:179.4, ip:"IP55", kg, tmin:-20, tmax:55, cooling:"air" } })),
+  ...[["BES-H37.5X80",37.5,256,80,1025],["BES-H40X80",40,256,80,1025],["BES-H50X100",50,320,100,1165],["BES-H60X120",60,384,120,1303]].map(([m,kw,volt,kwh,kg]) => ({
+    cat:"battery", brand:"Livoltek", model:m, ds:LVD("1-Inverter + BESS/DS_BES-H60X120.pdf"),
+    note:{ ar:`نظام تخزين تجاري متكامل (LuminBlock H) يضم انفرتر هجين HP3 بقدرة ${kw} كيلوواط وبطارية ${kwh} كيلوواط ساعة (${volt} فولت، خلايا 314 أمبير-ساعة) · ألواح حتى ${kw*2} كيلوواط · 400 فولت ثلاثي الأطوار · تبريد هوائي ذكي · الخزانة IP55 والانفرتر IP66 · ضمان 10 سنوات حتى 70% من السعة`,
+           en:`Commercial all-in-one storage (LuminBlock H): ${kw} kW HP3 hybrid inverter plus a ${kwh} kWh battery (${volt} V, 314 Ah cells) · PV up to ${kw*2} kW · 400 V three-phase · smart air cooling · cabinet IP55, inverter IP66 · 10-year warranty to 70% capacity` },
+    specs:{ chem:"LFP", cellModel:"314Ah", volt, ah:314, kwh, dod:90, ip:"IP55", kg, tmin:-20, tmax:55, cooling:"air" } })),
+  { cat:"battery", brand:"Livoltek", model:"BES-P125X261", ds:LVD("1-Inverter + BESS/DS_BES-P125X261.pdf"),
+    note:{ ar:"نظام تخزين تجاري وصناعي (LuminBlock) 125 كيلوواط / 261 كيلوواط ساعة · خلايا LFP بسعة 314 أمبير-ساعة · 832 فولت · شحن/تفريغ 157 أمبير · 8000 دورة عند تيار 0.5C ونهاية عمر 70% · تبريد سائل للبطارية · إطفاء حريق إيروسول ومائي · IP55 ومقاومة تآكل C5 · 2350 كغم · UN 38.3 وIEC 62619 وIEC 63056 وIEC 60730 وIEC 62933", en:"Commercial & industrial storage (LuminBlock), 125 kW / 261 kWh · 314 Ah LFP cells · 832 V · 157 A charge/discharge · 8000 cycles at 0.5C, 70% end of life · liquid-cooled battery · aerosol and water fire suppression · IP55, C5 corrosion class · 2350 kg · UN 38.3, IEC 62619, IEC 63056, IEC 60730, IEC 62933" },
+    specs:{ chem:"LFP", cellModel:"314Ah", volt:832, ah:314, kwh:261.2, dod:90, contChg:157, contDis:157, cycles:8000, testC:0.5, testEOL:70, ip:"IP55", kg:2350, tmin:-30, tmax:55, cooling:"liquid", fire:"aerosol", certs:["UN38.3","IEC 62619","IEC 63056","IEC 60730"] } },
+  // ===== EV chargers =====
+  ...[["7.3",7.3,"1"],["11",11,"3"],["22",22,"3"]].map(([n,kw,ph]) => ({
+    cat:"ev", brand:"Livoltek", model:`Robot Home AC ${n}kW`, ds:LVD("3-Charger/DS_Robot Home AC Charger_7.3,11,22 kW.pdf"),
+    note:{ ar:`شاحن منزلي AC ${kw} كيلوواط ${ph=="1"?"أحادي الطور 230 فولت":"ثلاثي الأطوار 400 فولت"} · 6–${kw==11?16:32} أمبير · كيبل Type 2 بطول 5 أمتار · يشحن السيارة من فائض الألواح الشمسية مع منظومات Livoltek (أوضاع سريع، ديناميكي، اقتصادي) · حماية تسريب 30 ملي أمبير AC و6 ملي أمبير DC · تشغيل بالتوصيل المباشر أو التطبيق أو بطاقة RFID · IP66 · 3.5 كغم · IEC 61851`,
+           en:`Home AC charger, ${kw} kW ${ph=="1"?"single-phase 230 V":"three-phase 400 V"} · 6–${kw==11?16:32} A · 5 m Type 2 cable · charges the car from surplus solar with Livoltek systems (Fast, Dynamic and ECO modes) · 30 mA AC + 6 mA DC leakage protection · plug-and-charge, app or RFID card · IP66 · 3.5 kg · IEC 61851` },
+    specs:{ evType:"ac", evKw:kw, phase:ph, guns:1, plug:["Type2"], cableM:5, net:["WiFi","Bluetooth","Ethernet","4G","OCPP"], auth:["plug","app","rfid"], solar:"yes", ip:"IP66", kg:3.5, tmin:-30, tmax:50, certs:["IEC 61851"] } })),
+  ...[["7.3",7.3,"1",3.7],["11",11,"3",3.8],["22",22,"3",5.1]].map(([n,kw,ph,kg]) => ({
+    cat:"ev", brand:"Livoltek", model:`Atom Home AC ${n}kW`, ds:LVD("3-Charger/Atom-HomeAC-Charger_7+11+22kW_G1.pdf"),
+    note:{ ar:`شاحن منزلي AC ${kw} كيلوواط ${ph=="1"?"أحادي الطور 230 فولت":"ثلاثي الأطوار 400 فولت"} · كيبل Type 2 بطول 5 أمتار · يشحن من فائض الألواح الشمسية مع منظومات Livoltek · حماية تسريب 6 ملي أمبير DC · زر إيقاف طوارئ · تشغيل بدون إنترنت أو بالتطبيق (RFID اختياري) · IP54 · IEC 61851`,
+           en:`Home AC charger, ${kw} kW ${ph=="1"?"single-phase 230 V":"three-phase 400 V"} · 5 m Type 2 cable · charges from surplus solar with Livoltek systems · 6 mA DC leakage protection · emergency stop · works offline or with the app (RFID optional) · IP54 · IEC 61851` },
+    specs:{ evType:"ac", evKw:kw, phase:ph, guns:1, plug:["Type2"], cableM:5, net:["Bluetooth","WiFi","Ethernet","4G"], auth:["plug","app"], solar:"yes", ip:"IP54", kg, tmin:-30, tmax:50, certs:["IEC 61851"] } })),
+  ...[["BUSH 2C07",7.3,"1",["Type2"]],["BUSH 2S07",7.3,"1",["Type2S"]],["BUSH 2C22",22,"3",["Type2"]],["BUSH 2S22",22,"3",["Type2S"]]].map(([m,kw,ph,plug]) => ({
+    cat:"ev", brand:"Livoltek", model:m, ds:LVD("3-Charger/DS_BUSH-Business-AC-Charger_2*7.3kW,2*22kW.pdf"),
+    note:{ ar:`شاحن تجاري AC بمخرجين ${kw}+${kw} كيلوواط ${ph=="1"?"230 فولت":"400 فولت ثلاثي الأطوار"} · ${plug[0]=="Type2"?"كيبلان Type 2 بطول 5 أمتار":"مقبسان Type 2 (بدون كيبل)"} · شاشة لمس 7 إنش وعدّاد كهرباء MID مدمج · بطاقة RFID أو التطبيق أو بطاقة مصرفية (اختياري) · OCPP 1.6J · حماية تسريب 30 ملي أمبير AC و6 DC · تثبيت جداري أو على عمود · IP55 وIK10 · IEC 61851`,
+           en:`Business AC charger with two outlets, ${kw}+${kw} kW ${ph=="1"?"230 V":"400 V three-phase"} · ${plug[0]=="Type2"?"two 5 m Type 2 cables":"two Type 2 sockets (no cable)"} · 7-inch touch screen and built-in MID energy meter · RFID card, app or bank card (optional) · OCPP 1.6J · 30 mA AC + 6 mA DC leakage protection · wall or pole mounting · IP55, IK10 · IEC 61851` },
+    specs:{ evType:"ac", evKw:kw, phase:ph, guns:2, plug, ...(plug[0]=="Type2"?{cableM:5}:{}), net:["Bluetooth","Ethernet","WiFi","4G","OCPP"], auth:["rfid","app","card"], ip:"IP55", kg:23.5, tmin:-30, tmax:50, certs:["IEC 61851"] } })),
+  ...[[15,50],[20,65],[30,100],[40,133],[60,200]].map(([kw,a]) => ({
+    cat:"ev", brand:"Livoltek", model:`Motion Compact MC${kw}`, ds:LVD("3-Charger/DS_Motion Compact DC Wallbox_MC 30-60 kW.pdf"),
+    note:{ ar:`شاحن DC سريع جداري ${kw} كيلوواط · مقبس CCS2${kw==60?" (مخرج أو مخرجان)":""} · 150–1000 فولت حتى ${a} أمبير · كفاءة 97% · شاشة لمس 10.1 إنش · تطبيق أو RFID أو بطاقة مصرفية · OCPP 1.6J و4G · 400 فولت ثلاثي الأطوار · IP55 وIK10 · −30…55°م · IEC 61851 وIEC 62196 وISO 15118`,
+           en:`DC fast wallbox, ${kw} kW · CCS2 connector${kw==60?" (one or two outputs)":""} · 150–1000 V, up to ${a} A · 97% efficiency · 10.1-inch touch screen · app, RFID or bank card · OCPP 1.6J and 4G · 400 V three-phase input · IP55, IK10 · −30…55 °C · IEC 61851, IEC 62196, ISO 15118` },
+    specs:{ evType:"dc", evKw:kw, phase:"3", guns:kw==60?2:1, plug:["CCS2"], cableM:5, eff:97, net:["4G","Ethernet","OCPP"], auth:["app","rfid","card"], ip:"IP55", kg:kw==60?110:80, tmin:-30, tmax:55, certs:["IEC 61851","IEC 62196","ISO 15118"] } })),
+  ...[60,80,90,120,150,160,180,200,240].map(kw => ({
+    cat:"ev", brand:"Livoltek", model:`MotionFast MF${kw}`, ds:LVD("3-Charger/DS_MF 60-240 kW.pdf"),
+    note:{ ar:`محطة شحن DC سريع أرضية ${kw} كيلوواط · مخرجان CCS2 مع نظام لإدارة الكيبلات · 150–1000 فولت حتى 300 أمبير · وحدات قدرة ${kw%40==0&&kw!=120?"40":"30"} كيلوواط · كفاءة 96% · شاشة لمس 10.1 إنش · RFID أو التطبيق · OCPP 1.6J قابل للترقية إلى 2.0.1 · IP55 وIK10 · كشف دخان وحماية من الغمر · ضمان سنتين · IEC 61851 وIEC 62196 وISO 15118`,
+           en:`Floor-standing DC fast charging station, ${kw} kW · two CCS2 outputs with cable management · 150–1000 V, up to 300 A · ${kw%40==0&&kw!=120?"40":"30"} kW power modules · 96% efficiency · 10.1-inch touch screen · RFID or app · OCPP 1.6J, upgradable to 2.0.1 · IP55, IK10 · smoke alarm and flood protection · 2-year warranty · IEC 61851, IEC 62196, ISO 15118` },
+    specs:{ evType:"dc", evKw:kw, phase:"3", guns:2, plug:["CCS2"], cableM:5, eff:96, net:["4G","Ethernet","OCPP"], auth:["rfid","app"], ip:"IP55", kg:380, tmin:-30, tmax:55, certs:["IEC 61851","IEC 62196","ISO 15118"] } }))
+);
+
 // Dyness batteries and inverters (official Dyness Africa catalogue, file version 20250826). Plain PowerBrick left out on purpose:
 // it is being replaced by PowerBrick Plus (IP65), whose own datasheet is still to come.
 CONFIG.dynessDs = "https://www.dyness.com/Public/Uploads/uploadfile/files/20251022/DynessEnergyStorageSystemSolutionsENAF20250826Preview.pdf";
@@ -1143,6 +1296,19 @@ rules_version='2'; service cloud.firestore { match /databases/{d}/documents {
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
+ {ver:"1.04", apk:"2", date:"2026-12-16",
+  ar:{title:"تشكيلة Livoltek الكاملة وقسم جديد لشواحن السيارات الكهربائية",
+   items:[
+    "🤝 تواصلت معنا شركة <b>Livoltek</b> رسمياً وأرسلت كتالوجاتها، فأضفنا كل منتجاتها المتوفرة: <b>162 موديل</b> من ورقات البيانات الرسمية.",
+    "⚡ 79 انفرتر: ربط شبكة GT1 وGT3 من 2.5 إلى 125 كيلوواط، ومنظومات iPower المتكاملة HES1، وهجين ثلاثي الأطوار HP3 من 5 إلى 60 كيلوواط، وoff-grid من نوع GF1 حتى 12 كيلوواط، ومنظومة AES1 التي تضيف بطارية لمنظومة ربط شبكة موجودة.",
+    "🔋 59 بطارية: بطاريات 48 فولت المكدّسة BLF-SR حتى 35 كيلوواط ساعة، وبطاريات الجهد العالي BHF من 5 إلى 61 كيلوواط ساعة، وأنظمة تخزين تجارية حتى 261 كيلوواط ساعة.",
+    "🚗 قسم جديد: <b>شواحن السيارات الكهربائية</b> — 24 شاحن من Livoltek: شواحن منزلية AC من 7.3 إلى 22 كيلوواط تشحن السيارة من فائض الألواح الشمسية، وشواحن تجارية بمخرجين، وشواحن DC سريعة حتى 240 كيلوواط. التجار يقدرون الآن يضيفون شواحن السيارات بمواصفاتها."]},
+  en:{title:"The full Livoltek range and a new EV chargers category",
+   items:[
+    "🤝 <b>Livoltek</b> contacted us officially and sent its catalogues, so we added all its available products: <b>162 models</b> from the official datasheets.",
+    "⚡ 79 inverters: GT1 and GT3 grid-tied from 2.5 to 125 kW, iPower HES1 all-in-one systems, HP3 three-phase hybrids from 5 to 60 kW, GF1 off-grid up to 12 kW, and the AES1 that adds a battery to an existing grid-tied system.",
+    "🔋 59 batteries: stackable 48 V BLF-SR up to 35 kWh, BHF high-voltage stacks from 5 to 61 kWh, and commercial storage up to 261 kWh.",
+    "🚗 New category: <b>EV chargers</b> — 24 Livoltek chargers: home AC chargers from 7.3 to 22 kW that charge your car from surplus solar, dual-outlet business chargers, and DC fast chargers up to 240 kW. Dealers can now list EV chargers with their specs."]}},
  {ver:"1.03", apk:"2", date:"2026-12-16", img:{ar:"brands-db-ar.webp", en:"brands-db-en.webp"},
   ar:{title:"علامة Livoltek في قاعدة البيانات وفي جوائز 2026",
    items:[
