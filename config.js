@@ -16,7 +16,7 @@ const CONFIG = {
   // Note: this file is public, so anyone could use the token to message YOU. If that happens, revoke it in @BotFather.
   telegram: { token: "9213157732:AAEzgjDhgBaHaOU-E029fC1DOY7tBnwxkks", chatId: "129051601" },
   cities: [["Baghdad","بغداد"],["Basra","البصرة"],["Mosul","الموصل"],["Erbil","أربيل"],["Sulaymaniyah","السليمانية"],["Duhok","دهوك"],["Kirkuk","كركوك"],["Najaf","النجف"],["Karbala","كربلاء"],["Nasiriyah","الناصرية"],["Amarah","العمارة"],["Diwaniyah","الديوانية"],["Hillah","الحلة"],["Kut","الكوت"],["Ramadi","الرمادي"],["Fallujah","الفلوجة"],["Tikrit","تكريت"],["Baqubah","بعقوبة"],["Samawah","السماوة"]],
-  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen","Sako","AlpSolarr","Sofar","Better Energy","AIKO"],
+  brands: ["Pylontech","Huawei","Sungrow","Growatt","Deye","Felicity","Dyness","BYD","Victron","Voltronic","Must","SRNE","Jinko","Longi","Trina","Canadian Solar","JA Solar","Philadelphia Solar","Solis","Solax","GoodWe","Solplanet","Chisage","iTel","Horizon","LVTOPSUN","Hithium","EVE","BasenGreen","Sako","AlpSolarr","Sofar","Better Energy","AIKO","Livoltek"],
   limits: {
     cyclesMax: { LFP:15000, NMC:6000, LEAD:3000 },
     kwhTol: 0.05,                   // kWh vs V x Ah / 1000
@@ -316,7 +316,22 @@ CONFIG.library = [
   // Growatt SPF 6000 ES Plus: single-phase 48 V off-grid (official Growatt datasheet, au.growatt.com)
   { cat:"inverter", brand:"Growatt", model:"SPF 6000 ES Plus", ds:"https://au.growatt.com/upload/file/SPF_6000_ES_Plus.pdf",
     note:{ ar:"منفصل عن الشبكة (off-grid) أحادي الطور 48 فولت · ليثيوم أو رصاص · قدرة لحظية 12000 فولت أمبير · ألواح حتى 8000 واط (MPPT 120–450 فولت) · شحن شمسي 100 أمبير وشحن من الكهرباء 80 أمبير · تحويل 10 ملي ثانية (20 كحد أقصى) · حتى 6 أجهزة على التوازي · فلتر غبار · 0…55°م · IP20", en:"Single-phase 48 V off-grid · lithium or lead-acid · 12000 VA surge · up to 8000 W of PV (MPPT 120–450 V) · 100 A solar and 80 A AC charging · 10 ms switch-over (20 ms max) · up to 6 in parallel · dust filter · 0…55 °C · IP20" },
-    specs:{ itype:"offgrid", phase:"1", kw:6, mppt:2, pvVmax:500, battV:48, batA:100, eff:93, ip:"IP20", kg:13.5 } }
+    specs:{ itype:"offgrid", phase:"1", kw:6, mppt:2, pvVmax:500, battV:48, batA:100, eff:93, ip:"IP20", kg:13.5 } },
+  // Livoltek HP1 S2: single-phase 48 V hybrid 1.5–6 kW (official Livoltek datasheet, edition 202608V1). 230 V models only.
+  ...[["HP1-1K5S2",1.5,63,1],["HP1-3KS2",3,125,2],["HP1-3K6S2",3.68,125,2],["HP1-5KS2",5,125,2],["HP1-5KS2C",5,125,2],["HP1-6KS2",6,125,2]].map(([m,kw,a,mppt]) => ({
+    cat:"inverter", brand:"Livoltek", model:m, ds:"https://info-support.livoltek.com/2-Product-Material/1-Product%20Datasheet/1-Inverter%20+%20BESS/DS_HP1-1.5-6KS2,%201.5K_3KL2.pdf",
+    note:{ ar:`هجين أحادي الطور لبطاريات ليثيوم 48 فولت (40–60 فولت) · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 10 ملي ثانية · دخل مولدة · ألواح حتى 200% من القدرة · حتى 6 أجهزة على التوازي · شاشة لمس ملوّنة · −25…60°م (تخفيض فوق 45°م) · تبريد طبيعي · IP66`, en:`Single-phase hybrid for 48 V lithium batteries (40–60 V) · ${a} A charge/discharge · 2× rated power for 10 s · <10 ms switch-over · generator input · up to 200% PV oversizing · up to 6 in parallel · colour touch screen · −25…60 °C (derating above 45 °C) · natural cooling · IP66` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:500, battV:48, batA:a, eff:97.6, comm:["CAN","RS485"], ip:"IP66", kg:15 } })),
+  // Livoltek HP1 7.5–12 kW S2/S2M: single-phase 48 V hybrid (official Livoltek datasheet, edition 202608V1). 230 V models only.
+  ...[["HP1-7K5S2M",7.5,190,2],["HP1-8KS2M",8,190,2],["HP1-10KS2",10,220,3],["HP1-12KS2",12,250,3]].map(([m,kw,a,mppt]) => ({
+    cat:"inverter", brand:"Livoltek", model:m, ds:"https://info-support.livoltek.com/2-Product-Material/1-Product%20Datasheet/1-Inverter%20+%20BESS/DS_HP1-7.5-12KS2,5KL2.pdf",
+    note:{ ar:`هجين أحادي الطور لبطاريات ليثيوم 48 فولت (40–60 فولت) · شحن/تفريغ ${a} أمبير · ضعف القدرة لمدة 10 ثوانٍ · تحويل أقل من 10 ملي ثانية · دخل مولدة · ألواح حتى 200% من القدرة وتيار 32 أمبير لكل MPPT (ألواح 182 و210) · −25…60°م (تخفيض فوق 45°م) · تبريد بمروحة · IP66`, en:`Single-phase hybrid for 48 V lithium batteries (40–60 V) · ${a} A charge/discharge · 2× rated power for 10 s · <10 ms switch-over · generator input · up to 200% PV oversizing, 32 A per MPPT (182/210 modules) · −25…60 °C (derating above 45 °C) · fan cooled · IP66` },
+    specs:{ itype:"hybrid", phase:"1", kw, mppt, pvVmax:500, battV:48, batA:a, eff:97.6, comm:["CAN","RS485"], ip:"IP66", kg:34 } })),
+  // Livoltek GF1 S3: single-phase 48 V off-grid 3.5–6.2 kW (official Livoltek datasheet, edition 202610V2). 230 V models only.
+  ...[["GF1-3K5S3",3.5,75,5250],["GF1-4K5S3",4.5,85,6750],["GF1-6K2S3",6.2,120,9300]].map(([m,kw,a,pv]) => ({
+    cat:"inverter", brand:"Livoltek", model:m, ds:"https://info-support.livoltek.com/2-Product-Material/1-Product%20Datasheet/1-Inverter%20+%20BESS/DS_GF1-3.5-6.2KS3,%201.5-3KL3.pdf",
+    note:{ ar:`منفصل عن الشبكة (off-grid) أحادي الطور 48 فولت · ليثيوم أو رصاص · شحن/تفريغ ${a} أمبير · ألواح حتى ${pv} واط (MPPT 60–450 فولت) · 1.5 ضعف القدرة لمدة 5 ثوانٍ · تحويل 10 ملي ثانية (20 كحد أقصى) · يعمل بدون بطارية · حتى 6 أجهزة على التوازي (يمكن ثلاثي الطور) · فلتر غبار قابل للفك · مخرجان للأحمال · −15…50°م · IP20`, en:`Single-phase 48 V off-grid · lithium or lead-acid · ${a} A charge/discharge · up to ${pv} W of PV (MPPT 60–450 V) · 1.5× rated power for 5 s · 10 ms switch-over (20 ms max) · works without a battery · up to 6 in parallel (three-phase possible) · removable dust filter · dual load outputs · −15…50 °C · IP20` },
+    specs:{ itype:"offgrid", phase:"1", kw, mppt:1, pvVmax:500, battV:48, batA:a, eff:93, ip:"IP20", kg:10.5 } }))
 ];
 CONFIG.itemOf = k => { for (const c of CONFIG.taxonomy) for (const g of c.groups) for (const i of g.items) if (i[0] === k) return i; return null; };
 CONFIG.setOf = (cat, tags) => { const s = new Set((tags || []).map(k => (CONFIG.itemOf(k) || [])[3] || cat)); return (!s.size || s.has(cat)) ? cat : [...s][0]; };
@@ -462,6 +477,28 @@ CONFIG.library.push({
   cat:"battery", brand:"GoodWe", model:"Lynx A G4 16kWh", ds:"https://en.goodwe.com/Ftp/EN/Downloads/Datasheet/GW_Lynx-A-G4-16kWh_Datasheet-EN.pdf",
   note:{ ar:"ليثيوم LFP بخلايا 314 أمبير-ساعة · 16.1 كيلوواط ساعة (14.9 مفيدة) · شحن 157 وتفريغ 200 أمبير · قدرة 10 كيلوواط وذروة 16 كيلوواط لمدة 15 ثانية · 10000 دورة (الورقة لا تذكر شروط الاختبار) · شحن 0…55°م وتفريغ −20…55°م · IP65 ومقاومة تآكل C5M · حتى 30 وحدة على التوازي · إطفاء إيروسول اختياري · IEC 62619 وIEC 63056 وIEC 60730 وCE وUN 38.3 · الموديل GW16.1-BAT-LV-G10", en:"LFP with 314 Ah cells · 16.1 kWh (14.9 usable) · 157 A charge, 200 A discharge · 10 kW output, 16 kW peak for 15 s · 10,000 cycles (test conditions not stated) · charge 0…55 °C, discharge −20…55 °C · IP65, C5M corrosion resistance · up to 30 in parallel · optional aerosol fire suppression · IEC 62619, IEC 63056, IEC 60730, CE, UN 38.3 · model GW16.1-BAT-LV-G10" },
   specs:{ chem:"LFP", volt:51.2, ah:314, kwh:16.1, usable:14.9, contChg:157, contDis:200, maxA:200, cycles:10000, ip:"IP65", kg:122, tmin:-20, tmax:55, comm:["CAN"], fire:"optional", parallel:30 } });
+// Livoltek batteries (official Livoltek datasheets, editions 2026). No certificates are listed on the HomCellar sheets.
+CONFIG.library.push(...[
+  ["HomCellar-16-B2", "بطارية أرضية بعجلات وشاشة LCD · 51.2 فولت 314 أمبير-ساعة (16S) · IP20 للداخل", "Floor battery on wheels with LCD screen · 51.2 V 314 Ah (16S) · IP20, indoor",
+   { volt:51.2, ah:314, kwh:16, maxA:200, ip:"IP20", kg:110.5 }, "DS_HomCellar-15_16kWh-B2.pdf"],
+  ["HomCellar-15-B2", "بطارية أرضية بعجلات وشاشة LCD · 48 فولت 314 أمبير-ساعة (15S، 40.5–54 فولت) · IP20 للداخل", "Floor battery on wheels with LCD screen · 48 V 314 Ah (15S, 40.5–54 V) · IP20, indoor",
+   { volt:48, ah:314, kwh:15, maxA:200, ip:"IP20", kg:105.5 }, "DS_HomCellar-15_16kWh-B2.pdf"],
+  ["HomCellar-16kWh-E1", "بطارية أرضية بعجلات · 51.2 فولت 314 أمبير-ساعة (16S) · IP21 للداخل", "Floor battery on wheels · 51.2 V 314 Ah (16S) · IP21, indoor",
+   { volt:51.2, ah:314, kwh:16, maxA:200, ip:"IP21", kg:115 }, "DS_HomCellar-15_16kWh-E1(IP21).pdf"],
+  ["HomCellar-15kWh-E1", "بطارية أرضية بعجلات · 48 فولت 314 أمبير-ساعة (15S، 40.5–54 فولت) · IP21 للداخل", "Floor battery on wheels · 48 V 314 Ah (15S, 40.5–54 V) · IP21, indoor",
+   { volt:48, ah:314, kwh:15, maxA:200, ip:"IP21", kg:110 }, "DS_HomCellar-15_16kWh-E1(IP21).pdf"],
+  ["HomCellar-16kWh-E2", "بطارية أرضية بعجلات · 51.2 فولت 314 أمبير-ساعة (16S) · شحن وتفريغ مستمر 157 أمبير · IP65 داخل وخارج · تسخين ذاتي للخلايا وإطفاء حريق إيروسول (اختياريان)", "Floor battery on wheels · 51.2 V 314 Ah (16S) · 157 A continuous charge/discharge · IP65 indoor/outdoor · optional cell self-heating and aerosol fire suppression",
+   { volt:51.2, ah:314, kwh:16, contChg:157, contDis:157, maxA:200, ip:"IP65", kg:117, fire:"optional" }, "DS_HomCellar-16kWh-E2(IP65).pdf"],
+].map(([m,ar,en,sp,f]) => ({ cat:"battery", brand:"Livoltek", model:m, ds:"https://info-support.livoltek.com/2-Product-Material/1-Product%20Datasheet/2-Battery/"+f,
+  note:{ ar:`ليثيوم LFP · ${ar} · شحن حتى 160 وتفريغ حتى 200 أمبير · 8000 دورة عند عمق تفريغ 90% وتيار 0.5C ونهاية عمر 70% · شحن 0…55°م وتفريغ −20…55°م · CAN وRS485 · حتى 15 على التوازي`, en:`LFP · ${en} · up to 160 A charge, 200 A discharge · 8000 cycles at 90% DoD, 0.5C, 70% end of life · charge 0…55 °C, discharge −20…55 °C · CAN & RS485 · up to 15 in parallel` },
+  specs:{ chem:"LFP", dod:90, cycles:8000, testDoD:90, testC:0.5, tmin:-20, tmax:55, comm:["CAN","RS485"], cooling:"natural", parallel:15, ...sp } })));
+CONFIG.library.push(
+  { cat:"battery", brand:"Livoltek", model:"BLF-SR51100", ds:"https://info-support.livoltek.com/2-Product-Material/1-Product%20Datasheet/2-Battery/DS_BLF-SR05-35.pdf",
+    note:{ ar:"ليثيوم LFP · وحدة مكدّسة 5.12 كيلوواط ساعة (51.2 فولت 100 أمبير-ساعة) · من 1 إلى 7 وحدات (5.12–35.8 كيلوواط ساعة) · شحن 85 وتفريغ 100 أمبير · 6000 دورة · شحن 0…60°م وتفريغ −10…60°م · تسخين للحرارة المنخفضة · IP65 داخل وخارج", en:"LFP · 5.12 kWh stackable module (51.2 V 100 Ah) · 1 to 7 modules (5.12–35.8 kWh) · 85 A charge, 100 A discharge · 6000 cycles · charge 0…60 °C, discharge −10…60 °C · low-temperature heating · IP65 indoor/outdoor" },
+    specs:{ chem:"LFP", volt:51.2, ah:100, kwh:5.12, dod:90, maxA:100, cycles:6000, ip:"IP65", kg:50.5, tmin:-10, tmax:60, comm:["CAN","RS485"], cooling:"natural", parallel:7 } },
+  ...[["BLF-B51100",100,5.12,42.6,"IP20",25],["BLF-B51150",150,7.68,63,"IP21",38.4]].map(([m,ah,kwh,kg,ip,max]) => ({ cat:"battery", brand:"Livoltek", model:m, ds:"https://info-support.livoltek.com/2-Product-Material/1-Product%20Datasheet/2-Battery/DS_BLF-B51100(5kWh)_B51150(8kWh).pdf",
+    note:{ ar:`ليثيوم LFP · بطارية 48 فولت ${kwh} كيلوواط ساعة (51.2 فولت ${ah} أمبير-ساعة) · شحن 80 وتفريغ 100 أمبير · 6000 دورة · عمق تفريغ 100% (يوصى بـ 90%) · حتى 5 وحدات (${max} كيلوواط ساعة) · شحن 0…50°م وتفريغ −20…55°م · ${ip} للداخل · IEC 62619 وIEC 61000 وUN 38.3`, en:`LFP · 48 V battery, ${kwh} kWh (51.2 V ${ah} Ah) · 80 A charge, 100 A discharge · 6000 cycles · 100% DoD (90% recommended) · up to 5 units (${max} kWh) · charge 0…50 °C, discharge −20…55 °C · ${ip}, indoor · IEC 62619, IEC 61000, UN 38.3` },
+    specs:{ chem:"LFP", volt:51.2, ah, kwh, dod:90, maxA:100, cycles:6000, ip, kg, tmin:-20, tmax:55, comm:["CAN","RS485"], cooling:"natural", parallel:5 } })));
 // Dyness batteries and inverters (official Dyness Africa catalogue, file version 20250826). Plain PowerBrick left out on purpose:
 // it is being replaced by PowerBrick Plus (IP65), whose own datasheet is still to come.
 CONFIG.dynessDs = "https://www.dyness.com/Public/Uploads/uploadfile/files/20251022/DynessEnergyStorageSystemSolutionsENAF20250826Preview.pdf";
@@ -1102,6 +1139,17 @@ rules_version='2'; service cloud.firestore { match /databases/{d}/documents {
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
+ {ver:"1.03", apk:"2", date:"2026-12-16",
+  ar:{title:"علامة Livoltek في قاعدة البيانات",
+   items:[
+    "🔋 أضفنا علامة <b>Livoltek</b> بمواصفاتها من ورقات البيانات الرسمية: بطاريات HomCellar بسعة 15 و16 كيلوواط ساعة (B2 بشاشة، E1، و E2 المقاومة للماء IP65)، وبطاريات BLF بسعة 5 و7.7 كيلوواط ساعة.",
+    "⚡ انفرترات Livoltek الهجينة 48 فولت HP1 من 1.5 إلى 12 كيلوواط، وانفرترات off-grid من نوع GF1 بقدرات 3.5 و4.5 و6.2 كيلوواط.",
+    "✍️ التجار يقدرون الآن يكتبون الموديل وتمتلئ المواصفات تلقائياً."]},
+  en:{title:"Livoltek brand added to the database",
+   items:[
+    "🔋 <b>Livoltek</b> added with specs from its official datasheets: HomCellar 15 and 16 kWh batteries (B2 with screen, E1, and the IP65 E2), and BLF 5 and 7.7 kWh batteries.",
+    "⚡ Livoltek HP1 48 V hybrid inverters from 1.5 to 12 kW, and GF1 off-grid inverters at 3.5, 4.5 and 6.2 kW.",
+    "✍️ Dealers can now type the model and the specs fill in automatically."]}},
  {ver:"1.02", apk:"2", date:"2026-12-16",
   ar:{title:"تصميم جديد لقسم الشركات والتجار",
    items:[
