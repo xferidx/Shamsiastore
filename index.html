@@ -1125,7 +1125,7 @@ function renderNav(){let n=$('#bn');if(!n){n=document.createElement('nav');n.id=
  const fab=sell?`<button class="bfab ${S.view=='add'?'act':''}" data-a=view data-v=add aria-label="${t('add')}">${ico('plus')}<span>${L2('إضافة منتج','Add product')}</span></button>`
   
   :`<button class="bfab ${S.view=='calculator'?'act':''}" data-a=calcNav aria-label="${L2('احسب منظومتك','Size your system')}">${ico('calc')}<span>${L2('احسب','Calculate')}</span></button>`;
- n.innerHTML=`<div class=bni>${b('home')}${isAdmin()?b('admin'):sell?b('mine'):b('products')}${fab}${sell?b('products'):b('directory')}<button class="bt ${S.menu?'act':''}" data-a=menu>${ico('more')}<span>${L2('المزيد','More')}</span>${S.cmp.length?`<i class=bdg>${S.cmp.length}</i>`:''}</button></div>`}
+ n.innerHTML=`<div class=bni>${b('home')}${isAdmin()?b('admin'):sell?b('mine'):b('products')}${fab}${sell?b('products'):`<button class="bt ${['installers','inst1'].includes(S.view)?'act':''}" data-a=view data-v=installers>${ico('tool')}<span>${L2('الفنيون','Installers')}</span></button>`}<button class="bt ${S.menu?'act':''}" data-a=menu>${ico('more')}<span>${L2('المزيد','More')}</span>${S.cmp.length?`<i class=bdg>${S.cmp.length}</i>`:''}</button></div>`}
 const SCENE=`<svg class=scene viewBox="0 0 320 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs><clipPath id="pc"><rect width="46" height="30"/></clipPath><radialGradient id="sg"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffc83d"/></radialGradient></defs>
 <circle class=pulse cx="50" cy="44" r="34" fill="#ffd35a" opacity=".35"/>
