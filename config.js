@@ -1483,7 +1483,7 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
  {ver:"1.05", apk:"2", date:"2026-12-17",
-  ar:{title:"قسم جديد لفنيي التركيب مع ترتيب حسب النقاط، وتشكيلة SRNE الكاملة بفضل Teba United",
+  ar:{title:"قسم جديد لفنيي التركيب مع ترتيب حسب النقاط 🔧 وشكراً من القلب إلى دولة مصر 🇪🇬 لتعاون مكتب Teba United بإرساله الكتالوج الكامل لشركة SRNE",
    items:[
     "🔧 صفحة جديدة <b>«فنيو التركيب»</b> منفصلة عن دليل الشركات، والفنيون فيها مرتّبون من رقم 1 نزولاً حسب نقاط ملفهم (من 100).",
     "🏅 النقاط تأتي من: الصورة الشخصية، وصور الأعمال المنفّذة، وسنوات الخبرة (1 و3 و5 و7+)، والمحافظات، والمهارات، ونبذة عن الفني، وتوثيق الهوية من الإدارة، وشهادة التدريب، وتقييمات الزبائن.",
@@ -1495,7 +1495,7 @@ CONFIG.whatsNew = [
     "👁️ الزبائن يرون مجموع نقاط الفني فقط، وتفاصيل النقاط بنداً بنداً تظهر للفني نفسه في «حسابي».",
     "🤝 نشكر شركة <b>Teba United</b>، الموزع الرسمي لـ SRNE في مصر، على تواصلها معنا وتزويدنا بكتالوجات SRNE الرسمية. <a href=\"https://www.facebook.com/share/19mDCCSbyP/\" target=_blank rel=noopener>صفحة Teba United على فيسبوك</a>",
     "📦 أضفنا <b>86 موديل SRNE جديد</b> من الكتالوجات الرسمية: 48 انفرتر (هجين ومنفصل، أحادي وثلاثي الطور من 1 إلى 60 كيلوواط)، و33 بطارية (من 2.56 كيلوواط ساعة للمنازل حتى 209 كيلوواط ساعة للمشاريع التجارية)، و5 منظومات متكاملة."]},
-  en:{title:"A new installers section ranked by points, and the full SRNE range thanks to Teba United",
+  en:{title:"A new installers section ranked by points 🔧 and heartfelt thanks to Egypt 🇪🇬 and the Teba United office for sending SRNE's full catalogue",
    items:[
     "🔧 A new <b>Installers</b> page, separate from the companies directory, with installers ranked from number 1 down by their profile points (out of 100).",
     "🏅 Points come from: profile photo, photos of work done, years of experience (1, 3, 5, 7+), provinces, skills, a short bio, ID verified by the admin, a training certificate and customer ratings.",
