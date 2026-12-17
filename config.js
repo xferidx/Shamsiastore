@@ -1493,7 +1493,7 @@ CONFIG.whatsNew = [
     "🏠 في الصفحة الرئيسية: أعلى 4 فنيين نقاطاً مع زر «عرض المزيد»، ويمكن البحث عن فني حسب المحافظة والخبرة والتوثيق.",
     "📤 زر <b>«مشاركة الملف»</b> في صفحة كل فني يرسل ملفه إلى واتساب وفيسبوك وغيرها، مع مجموع نقاطه وترتيبه ورابط صفحته. وصورة الفني أصبحت أكبر وتُفتح بحجم كامل عند الضغط عليها.",
     "👁️ الزبائن يرون مجموع نقاط الفني فقط، وتفاصيل النقاط بنداً بنداً تظهر للفني نفسه في «حسابي».",
-    "🤝 نشكر شركة <b>Teba United</b>، الموزع الرسمي لـ SRNE في مصر، على تواصلها معنا وتزويدنا بكتالوجات SRNE الرسمية. <a href=\"TEBA_FB_URL\" target=_blank rel=noopener>صفحة Teba United على فيسبوك</a>",
+    "🤝 نشكر شركة <b>Teba United</b>، الموزع الرسمي لـ SRNE في مصر، على تواصلها معنا وتزويدنا بكتالوجات SRNE الرسمية. <a href=\"https://www.facebook.com/share/19mDCCSbyP/\" target=_blank rel=noopener>صفحة Teba United على فيسبوك</a>",
     "📦 أضفنا <b>86 موديل SRNE جديد</b> من الكتالوجات الرسمية: 48 انفرتر (هجين ومنفصل، أحادي وثلاثي الطور من 1 إلى 60 كيلوواط)، و33 بطارية (من 2.56 كيلوواط ساعة للمنازل حتى 209 كيلوواط ساعة للمشاريع التجارية)، و5 منظومات متكاملة."]},
   en:{title:"A new installers section ranked by points, and the full SRNE range thanks to Teba United",
    items:[
@@ -1505,7 +1505,7 @@ CONFIG.whatsNew = [
     "🏠 On the home page: the top 4 installers with a “Show more” button, and installers can be searched by province, experience and verification.",
     "📤 A <b>Share profile</b> button on every installer page sends the profile to WhatsApp, Facebook and other apps, with total points, rank and the profile link. The installer photo is now larger and opens full size when tapped.",
     "👁️ Customers see only an installer's total points; the item-by-item breakdown shows only to the installer in “My account”.",
-    "🤝 Thank you to <b>Teba United</b>, the official SRNE distributor in Egypt, for contacting us and sending SRNE's official catalogues. <a href=\"TEBA_FB_URL\" target=_blank rel=noopener>Teba United on Facebook</a>",
+    "🤝 Thank you to <b>Teba United</b>, the official SRNE distributor in Egypt, for contacting us and sending SRNE's official catalogues. <a href=\"https://www.facebook.com/share/19mDCCSbyP/\" target=_blank rel=noopener>Teba United on Facebook</a>",
     "📦 We added <b>86 new SRNE models</b> from the official catalogues: 48 inverters (hybrid and off-grid, single- and three-phase, 1 to 60 kW), 33 batteries (from 2.56 kWh for homes up to 209 kWh for commercial projects) and 5 all-in-one systems."]}},
  {ver:"1.04", apk:"2", date:"2026-12-16",
   ar:{title:"شكراً Livoltek — تشكيلتها الكاملة وقسم جديد لشواحن السيارات الكهربائية",
