@@ -278,6 +278,9 @@ small.warn{color:#9a6700;opacity:1}
 .spb{position:absolute;top:6px;inset-inline-end:10px;font-size:11px;background:rgba(255,255,255,.2);border-radius:999px;padding:1px 9px}
 .spi{font-size:38px;animation:float 4s ease-in-out infinite}.spt{flex:1;display:flex;flex-direction:column;gap:2px;padding-top:8px}.spt b{font-size:18px}.spt small{opacity:.88;line-height:1.5}
 .spg{background:#f6c354;color:#3a2600;font-weight:700;border-radius:10px;padding:8px 12px;white-space:nowrap;font-size:13px}
+.spons .spon+.spon{margin-top:-4px}
+.spon.mz,:root[data-theme=dark] .spon.mz{background:linear-gradient(120deg,#4a1f73,#9b2f6e 55%,#e06a7e);box-shadow:0 8px 24px rgba(155,47,110,.3)}
+.spon.mz .spg,:root[data-theme=dark] .spon.mz .spg{background:#fff;color:#7a1f57}
 @media(max-width:520px){.spon{flex-wrap:wrap}.spg{width:100%;text-align:center}}
 
 .dgal img{height:260px;max-width:100%;object-fit:contain;background:#eef2f0;cursor:zoom-in;flex:none}
@@ -982,7 +985,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=155"></script>
+<script src="config.js?v=156"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}}catch(e){fbErr=e.message}
@@ -1866,7 +1869,12 @@ const brandsDb=()=>{const L=C.library||[],m={},tot={};L.forEach(e=>{const o=m[e.
  return `<section class="bdb rv" id=brands><h2>🏷️ ${L2('كل الماركات في قاعدة بياناتنا','Every brand in our database')}</h2><p>${L2(`<b>${L.length}</b> موديل من <b>${bs.length}</b> ماركة — كل المواصفات من ورقات البيانات الرسمية للشركات`,`<b>${L.length}</b> models from <b>${bs.length}</b> brands — every spec from the makers’ official datasheets`)}</p>
  <div class=bdst>${BCAT.filter(([k])=>tot[k]).map(([k,i])=>`<span>${i} <b>${tot[k]}</b> ${CL[k]}</span>`).join('')}</div><div class=bdg>${bs.map(tile).join('')}</div></section>`};
 const SPON_URL='http://www.dardoor.net';
-const sponsor=()=>`<a class=spon href="${SPON_URL}" target=_blank rel="noopener sponsored"><span class=spb>${t('sponTag')}</span><span class=spi>🏠</span><span class=spt><b>${t('sponT')}</b><small>${t('sponS')}</small></span><span class=spg>${t('sponGo')} ↗</span></a>`;
+// Sponsors: each gets a card on the home page and the awards page, and a link in the footer.
+const SPONS=()=>[{url:SPON_URL,cls:'',ico:'🏠',t:t('sponT'),s:t('sponS'),go:t('sponGo')},
+ {url:'https://momtaziq.com/?utm_source=shamsiastore&utm_medium=referral',cls:'mz',ico:'🛍️',t:L2('متجر مُمتاز','Momtaz Store'),
+  s:L2('أجهزة العناية الشخصية والمطبخ: خيط مائي وفرشاة أسنان كهربائية ومساج للوجه وماكينات حلاقة وأكثر، بأسعار تبدأ من 3,000 د.ع. توصيل داخل العراق، والدفع بالأقساط عبر «أقساطي» — momtaziq.com','Personal care and kitchen gadgets: water flossers, electric toothbrushes, face massagers, shavers and more, from 3,000 IQD. Delivery in Iraq, with installments through Aqsati — momtaziq.com'),
+  go:L2('تسوّق الآن','Shop now')}];
+const sponsor=()=>`<div class=spons>${SPONS().map(x=>`<a class="spon ${x.cls}" href="${x.url}" target=_blank rel="noopener sponsored"><span class=spb>${t('sponTag')}</span><span class=spi>${x.ico}</span><span class=spt><b>${x.t}</b><small>${x.s}</small></span><span class=spg>${x.go} ↗</span></a>`).join('')}</div>`;
 const NCAT={iraq:['🇮🇶','العراق والخليج','Iraq & Gulf'],prices:['💰','الأسعار','Prices'],tech:['🔬','التقنيات','Technology'],policy:['📜','سياسات وقرارات','Policy'],world:['🌍','العالم','World']};
 const nl=(n,f)=>(S.lang=='en'&&n[f+'_en'])||n[f+'_ar']||'';
 const nLive=()=>(S.news||[]).filter(n=>n.status=='live').sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||((b.created?.seconds||0)-(a.created?.seconds||0)));
@@ -2031,7 +2039,7 @@ function render(){salesTick();document.documentElement.lang=S.lang;document.docu
  if(S.view=='detail'){const dp=S.prods.find(x=>x.id==S.pid);if(dp)trk('views',dp.id,dp.ownerId)}
  if(['profile','mine'].includes(S.view)){loadStats();fillPS()}
  if(S.view=='admin'){loadAdminCerts();loadVisits()}
- stagger(app);initSlider();reveal();typer();howStart();twGo();{const h=$('#hd');if(h)document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px')}fabObs();showInstall();if(!S.menu)renderMenu();$('#ft').innerHTML=`<img class=flogo src="logo-full.webp" alt="${t('ftT')}" width=180 height=204 loading=lazy><div><b>${t('ftT')}</b></div><div>${t('ftS')}</div><div><button data-a=view data-v=guide>📘 ${t('guide')}</button> <button data-a=view data-v=awards>🏆 ${t('awBtn')}</button> <a href="${SPON_URL}" target=_blank rel="noopener sponsored" style="color:inherit">🏠 ${t('sponT')}</a></div><div class=fpv><a href="privacy.html">🔒 ${L2('سياسة الخصوصية','Privacy policy')}</a></div>${apkOk()?`<div><button class="fapk shn" onclick="apkGo()">📱 ${L2('حمّل تطبيق Shamsia Store لأندرويد','Download the Shamsia Store Android app')}</button></div>`:''}`;if(S.view=='calculator')calcRun()}
+ stagger(app);initSlider();reveal();typer();howStart();twGo();{const h=$('#hd');if(h)document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px')}fabObs();showInstall();if(!S.menu)renderMenu();$('#ft').innerHTML=`<img class=flogo src="logo-full.webp" alt="${t('ftT')}" width=180 height=204 loading=lazy><div><b>${t('ftT')}</b></div><div>${t('ftS')}</div><div><button data-a=view data-v=guide>📘 ${t('guide')}</button> <button data-a=view data-v=awards>🏆 ${t('awBtn')}</button> ${SPONS().map(x=>`<a href="${x.url}" target=_blank rel="noopener sponsored" style="color:inherit">${x.ico} ${x.t}</a>`).join(' ')}</div><div class=fpv><a href="privacy.html">🔒 ${L2('سياسة الخصوصية','Privacy policy')}</a></div>${apkOk()?`<div><button class="fapk shn" onclick="apkGo()">📱 ${L2('حمّل تطبيق Shamsia Store لأندرويد','Download the Shamsia Store Android app')}</button></div>`:''}`;if(S.view=='calculator')calcRun()}
 
 /* ---------- live validation ---------- */
 const collect=form=>{const v={};for(const f of C.fieldsAll(curSet()))v[f.k]=f.type=='certs'?readCerts(form):f.type=='multi'?[...form.querySelectorAll(`[name=${f.k}]:checked`)].map(x=>x.value):form.elements[f.k].value.trim();v.tags=[...form.querySelectorAll('[name=tags]:checked')].map(x=>x.value);return v};

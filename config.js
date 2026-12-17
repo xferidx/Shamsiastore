@@ -1374,7 +1374,8 @@ CONFIG.whatsNew = [
     "🏆 جوائز الانفرترات: احتسبنا ضمان الخمس سنوات لانفرتر <b>Livoltek HP1-8KS2M</b>، فارتفع تقييمه من 78.2 إلى 82.2 نقطة.",
     "🛠️ إضافة منتج: عند اختيار موديلك من القائمة تمتلئ خانتا الماركة والموديل تلقائياً وتُطوى القائمة، بدل أن تبقى القائمة الطويلة مفتوحة.",
     "🏷️ جديد في آخر الصفحة الرئيسية: <b>كل الماركات في قاعدة بياناتنا</b> بشعاراتها الرسمية، مع عدد الانفرترات والبطاريات والألواح والشواحن لكل ماركة. القائمة تتحدّث تلقائياً كلما أضفنا موديلات جديدة، ويظهر تحت كل ماركة وكيلها الرسمي في العراق.",
-    "🏅 عند تسجيل الشركة: اختر صفتها <b>وكيل رسمي</b> أو <b>موزع معتمد</b>، ثم اختر الماركات التي تتعاملون بها من القائمة. تظهر الصفة والماركات في دليل الشركات. الماركات تُعدَّل من «حسابي»، أما الصفة فتُقفل بعد موافقة الإدارة. (فنيو التركيب لا يختارون ماركات.)"]},
+    "🏅 عند تسجيل الشركة: اختر صفتها <b>وكيل رسمي</b> أو <b>موزع معتمد</b>، ثم اختر الماركات التي تتعاملون بها من القائمة. تظهر الصفة والماركات في دليل الشركات. الماركات تُعدَّل من «حسابي»، أما الصفة فتُقفل بعد موافقة الإدارة. (فنيو التركيب لا يختارون ماركات.)",
+    "🛍️ راعٍ جديد: <b>متجر مُمتاز</b> لأجهزة العناية الشخصية والمطبخ، مع التوصيل والدفع بالأقساط. شكراً لدعمكم الموقع."]},
   en:{title:"Thank you Livoltek — its full range and a new EV chargers category",
    items:[
     "🤝 Thanks to <b>Livoltek</b> for contacting us officially, sending its catalogues, and confirming a <b>5-year replacement warranty</b>. The company will send its certificates and cell details soon, and we'll update the ratings as soon as they arrive.",
@@ -1383,7 +1384,8 @@ CONFIG.whatsNew = [
     "🏆 Inverter Awards: the 5-year warranty now counts for the <b>Livoltek HP1-8KS2M</b>, raising its score from 78.2 to 82.2 points.",
     "🛠️ Adding a product: picking your model from the list now fills the brand and model boxes and folds the list away, instead of leaving the long list open.",
     "🏷️ New at the end of the home page: <b>every brand in our database</b> with its official logo and how many inverters, batteries, panels and chargers we have for it. It updates itself whenever we add models, and shows each brand’s official agent in Iraq.",
-    "🏅 Company sign-up: choose <b>Official agent</b> or <b>Authorized distributor</b>, then pick the brands you deal in from the list. Both show in the company directory. Brands can be changed in “My account”; the status locks once the admin approves the company. (Installers don’t pick brands.)"]}},
+    "🏅 Company sign-up: choose <b>Official agent</b> or <b>Authorized distributor</b>, then pick the brands you deal in from the list. Both show in the company directory. Brands can be changed in “My account”; the status locks once the admin approves the company. (Installers don’t pick brands.)",
+    "🛍️ New sponsor: <b>Momtaz Store</b> for personal care and kitchen gadgets, with delivery and installments. Thank you for supporting the site."]}},
  {ver:"1.03", apk:"2", date:"2026-12-16", img:{ar:"brands-db-ar.webp", en:"brands-db-en.webp"},
   ar:{title:"علامة Livoltek في قاعدة البيانات وفي جوائز 2026",
    items:[
