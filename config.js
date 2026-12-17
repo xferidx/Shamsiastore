@@ -785,7 +785,7 @@ CONFIG.library.push(...[["SR-SF05B-Pro",100,5.12,70,100,120,6000,46],["SR-SF10B-
  .map(([m,ah,kwh,chg,dis,peak,cyc,kg])=>({cat:"battery",brand:"SRNE",model:m,alias:m.replace("SR-","").replace("B-Pro"," Pro"),
   ds:"https://www.srnesolar.com/userfiles/files/2026/09/11/SRNE_SF-Pro%20series_5~30kWh_Solar%20Storage%20Battery_Datasheet_V00(%E5%8C%85%E6%8B%AC15B).pdf",
   note:{ar:`${kwh} كيلوواط ساعة 51.2 فولت، ${cyc} دورة (ظروف الاختبار غير مذكورة)، شحن/تفريغ حتى ${chg}/${dis} أمبير، IEC 62619، إطفاء إيروسول، IP30، ضمان 10 سنوات، تركيب جداري أو أرضي`,en:`${kwh} kWh 51.2 V, ${cyc} cycles (test conditions not stated), charge/discharge up to ${chg}/${dis} A, IEC 62619, aerosol fire suppression, IP30, 10-year warranty, wall or floor mounting`},
-  specs:{chem:"LFP",volt:51.2,ah,kwh,contChg:chg,contDis:dis,maxA:Math.max(chg,dis),peakA:peak,peakSec:10,cycles:cyc,ip:"IP30",kg,tmin:-10,tmax:55,comm:["CAN","RS485"],cooling:"natural",fire:"aerosol",parallel:32}})));
+  specs:{chem:"LFP",volt:51.2,ah,kwh,contChg:chg,contDis:dis,maxA:Math.max(chg,dis),peakA:peak,peakSec:10,cycles:cyc,ip:"IP30",kg,tmin:-10,tmax:55,comm:["CAN","RS485","WiFi"],cooling:"natural",fire:"aerosol",parallel:32}})));
 
 // SRNE — official catalogues sent by Teba United (SRNE distributor, Egypt), 2026-12:
 // "Solar Storage Inverter EU for Residential" V6.2, "Solar Storage System full range" V5.6, "C&I Solar Storage Solution" V08.
