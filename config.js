@@ -787,6 +787,115 @@ CONFIG.library.push(...[["SR-SF05B-Pro",100,5.12,70,100,120,6000,46],["SR-SF10B-
   note:{ar:`${kwh} كيلوواط ساعة 51.2 فولت، ${cyc} دورة (ظروف الاختبار غير مذكورة)، شحن/تفريغ حتى ${chg}/${dis} أمبير، IEC 62619، إطفاء إيروسول، IP30، ضمان 10 سنوات، تركيب جداري أو أرضي`,en:`${kwh} kWh 51.2 V, ${cyc} cycles (test conditions not stated), charge/discharge up to ${chg}/${dis} A, IEC 62619, aerosol fire suppression, IP30, 10-year warranty, wall or floor mounting`},
   specs:{chem:"LFP",volt:51.2,ah,kwh,contChg:chg,contDis:dis,maxA:Math.max(chg,dis),peakA:peak,peakSec:10,cycles:cyc,ip:"IP30",kg,tmin:-10,tmax:55,comm:["CAN","RS485"],cooling:"natural",fire:"aerosol",parallel:32}})));
 
+// SRNE — official catalogues sent by Teba United (SRNE distributor, Egypt), 2026-12:
+// "Solar Storage Inverter EU for Residential" V6.2, "Solar Storage System full range" V5.6, "C&I Solar Storage Solution" V08.
+// US-voltage models (120/240 V, 277/480 V) and accessories (ATS box, DC busbars) are left out. src:"catalog" = no per-model datasheet link.
+(()=>{
+ const N=(ar,en)=>({ar,en}),cat={ds:"",src:"catalog"};
+ const inv=(m,o,ar,en)=>({cat:"inverter",brand:"SRNE",model:m,...cat,note:N(ar,en),specs:o});
+ const bat=(m,o,ar,en,alias)=>({cat:"battery",brand:"SRNE",model:m,...(alias?{alias}:{}),...cat,note:N(ar,en),specs:{chem:"LFP",...o}});
+ const L=[];
+ // HESP single-phase 230 V hybrid, 48 V
+ L.push(inv("HESP4836S100-H",{itype:"hybrid",phase:"1",kw:3.6,mppt:2,pvVmax:500,battV:48,batA:100,comm:["CAN","RS485"],ip:"IP65",kg:20},
+  "هجين 3.6 كيلوواط 230 فولت أحادي الطور لبطاريات 48 فولت · شحن هجين 100 أمبير (60 من الشبكة/المولّدة) · ألواح 3600+3600 واط على مدخلين MPPT حتى 500 فولت · ربط شبكة أو بدون بطارية · −25…60°م · حتى 6 على التوازي · IP65 يصلح للخارج · 20 كغم",
+  "Hybrid 3.6 kW, 230 V single-phase, 48 V battery · 100 A hybrid charging (60 A grid/generator) · PV 3600+3600 W on 2 MPPT, up to 500 V · on-grid or no-battery modes · −25…60 °C · up to 6 in parallel · IP65 outdoor · 20 kg"));
+ L.push(inv("HESP4880SD190-H",{itype:"hybrid",phase:"1",kw:8,mppt:2,pvVmax:600,battV:48,batA:190,comm:["CAN","RS485"],ip:"IP65",kg:33},
+  "هجين 8 كيلوواط 230 فولت أحادي الطور لبطاريات 48 فولت · شحن 190 أمبير من الألواح أو الشبكة/المولّدة · ألواح 8000+8000 واط على مدخلين MPPT حتى 600 فولت و32 أمبير لكل مدخل · −25…60°م · حتى 6 على التوازي · IP65 · 33 كغم",
+  "Hybrid 8 kW, 230 V single-phase, 48 V battery · 190 A charging from PV or grid/generator · PV 8000+8000 W on 2 MPPT, up to 600 V, 32 A each · −25…60 °C · up to 6 in parallel · IP65 · 33 kg"));
+ [["HESP4880S200-H",8.8,5500],["HESP48100S200-H",10,5500],["HESP48120S200-H",12,6600]].forEach(([m,kw,pv])=>L.push(inv(m,{itype:"hybrid",phase:"1",kw,mppt:2,pvVmax:500,battV:48,batA:200,comm:["CAN","RS485"],ip:"IP65",kg:37},
+  `هجين ${kw} كيلوواط 230 فولت أحادي الطور لبطاريات 48 فولت · شحن هجين 200 أمبير (120 من الشبكة و60 من المولّدة) · ألواح ${pv}+${pv} واط على مدخلين MPPT حتى 500 فولت · مدخل شبكة ومولّدة مع تبديل ذكي · −25…60°م · حتى 6 على التوازي (72 كيلوواط) · IP65 · 37 كغم`,
+  `Hybrid ${kw} kW, 230 V single-phase, 48 V battery · 200 A hybrid charging (120 A grid, 60 A generator) · PV ${pv}+${pv} W on 2 MPPT, up to 500 V · grid and generator inputs · −25…60 °C · up to 6 in parallel (72 kW) · IP65 · 37 kg`)));
+ [["HESP4880S240-Pro",8.8,6000],["HESP48100S240-Pro",10,7500],["HESP48120S240-Pro",12,9000]].forEach(([m,kw,pv])=>L.push(inv(m,{itype:"hybrid",phase:"1",kw,mppt:2,pvVmax:550,battV:48,batA:240,comm:["CAN","RS485"],ip:"IP65",kg:37},
+  `هجين ${kw} كيلوواط (نسخة Pro) 230 فولت أحادي الطور لبطاريات 48 فولت · شحن 240 أمبير من الشبكة (200 من المولّدة) · ألواح ${pv}+${pv} واط على مدخلين MPPT حتى 550 فولت و32 أمبير لكل مدخل · −25…60°م · حتى 6 على التوازي · IP65 · 37 كغم`,
+  `Hybrid ${kw} kW (Pro), 230 V single-phase, 48 V battery · 240 A grid charging (200 A generator) · PV ${pv}+${pv} W on 2 MPPT, up to 550 V, 32 A each · −25…60 °C · up to 6 in parallel · IP65 · 37 kg`)));
+ [["HESP48140S300-H",14,300,22400],["HESP48160S340-H",16,340,25600],["HESP48180S380-H",18,380,28800]].forEach(([m,kw,a,pv])=>L.push(inv(m,{itype:"hybrid",phase:"1",kw,mppt:3,pvVmax:600,battV:48,batA:a,comm:["CAN","RS485"],ip:"IP65",kg:64.7},
+  `هجين ${kw} كيلوواط 230 فولت أحادي الطور لبطاريات 48 فولت · شحن ${a} أمبير · ثلاثة مداخل MPPT (ألواح حتى ${pv} واط، 600 فولت و42 أمبير لكل مدخل) · ضعف القدرة خارج الشبكة · منفذ مولّدة منفصل · −40…60°م · حتى 9 على التوازي · IP65 · 64.7 كغم`,
+  `Hybrid ${kw} kW, 230 V single-phase, 48 V battery · ${a} A charging · 3 MPPT (PV up to ${pv} W, 600 V and 42 A each) · 2× off-grid peak · separate generator port · −40…60 °C · up to 9 in parallel · IP65 · 64.7 kg`)));
+ // HESP three-phase 400 V, 48 V battery
+ [["HESP4830SH3",3,1,80,"6000"],["HESP4840SH3",4,1,100,"8000"],["HESP4850SH3",5,2,120,"5000+5000"],["HESP4860SH3",6,2,150,"6000+6000"],["HESP4870SH3",7,2,180,"7000+7000"],["HESP4880SHD3",8,2,200,"8000+8000"]].forEach(([m,kw,mp,a,pv])=>L.push(inv(m,{itype:"hybrid",phase:"3",kw,mppt:mp,pvVmax:800,battV:48,batA:a,comm:["CAN","RS485"],ip:"IP65",kg:37.5},
+  `هجين ثلاثي الطور ${kw} كيلوواط (400 فولت) لبطاريات 48 فولت · شحن/تفريغ حتى ${a} أمبير · ألواح ${pv} واط على ${mp==1?"مدخل MPPT واحد":"مدخلين MPPT"} حتى 800 فولت · ضعف القدرة خارج الشبكة · ربط شبكة أو بدون بطارية · −25…60°م · حتى 6 على التوازي · IP65 · 37.5 كغم`,
+  `Three-phase hybrid ${kw} kW (400 V), 48 V battery · up to ${a} A charge/discharge · PV ${pv} W on ${mp} MPPT, up to 800 V · 2× off-grid peak · on-grid or no-battery modes · −25…60 °C · up to 6 in parallel · IP65 · 37.5 kg`)));
+ [["HESP4880SH3",8,180,6000,"5HP"],["HESP48100SH3",10,220,7500,"6HP"],["HESP48120SH3",12,260,9000,"6HP"]].forEach(([m,kw,a,pv,hp])=>L.push(inv(m,{itype:"hybrid",phase:"3",kw,mppt:2,pvVmax:800,battV:48,batA:a,comm:["CAN","RS485"],ip:"IP65",kg:39.2},
+  `هجين ثلاثي الطور ${kw} كيلوواط (400 فولت) لبطاريات 48 فولت · شحن هجين ${a} أمبير · ألواح ${pv}+${pv} واط على مدخلين MPPT حتى 800 فولت · ضعف القدرة (يشغّل محرك ${hp}) · −25…60°م · حتى 6 على التوازي · IP65 · 39.2 كغم`,
+  `Three-phase hybrid ${kw} kW (400 V), 48 V battery · ${a} A hybrid charging · PV ${pv}+${pv} W on 2 MPPT, up to 800 V · 2× peak (runs a ${hp} motor) · −25…60 °C · up to 6 in parallel · IP65 · 39.2 kg`)));
+ [["HESP48160SH3",16,300,8000,"10HP"],["HESP48180SH3",18,330,9000,"11HP"],["HESP48200SH3",20,350,10000,"12HP"]].forEach(([m,kw,a,pv,hp])=>L.push(inv(m,{itype:"hybrid",phase:"3",kw,mppt:3,pvVmax:1000,battV:48,batA:a,comm:["CAN","RS485"],ip:"IP65",kg:59.5},
+  `هجين ${kw} كيلوواط لبطاريات 48 فولت (منفذا بطارية) · أحادي 230 فولت أو ثلاثي الطور عند التوازي · شحن ${a} أمبير · ثلاثة مداخل MPPT بـ ${pv} واط لكل منها حتى 1000 فولت · ضعف القدرة (محرك ${hp}) · حمل غير متوازن 150% · ربط AC لمنظومات قديمة · −25…60°م · حتى 9 على التوازي · IP65 · 59.5 كغم`,
+  `Hybrid ${kw} kW for 48 V batteries (2 battery ports) · 230 V single-phase or three-phase in parallel · ${a} A charging · 3 MPPT at ${pv} W each, up to 1000 V · 2× peak (${hp} motor) · 150% unbalanced load · AC coupling for existing systems · −25…60 °C · up to 9 in parallel · IP65 · 59.5 kg`)));
+ [["HESP80SH3",8,200],["HESP100SH3",10,250],["HESP120SH3",12,300]].forEach(([m,kw,v])=>L.push(inv(m,{itype:"hybrid",phase:"3",kw,mppt:2,pvVmax:1000,battV:v,batA:40,comm:["CAN","RS485"],ip:"IP65"},
+  `هجين ثلاثي الطور ${kw} كيلوواط (400 فولت) لبطاريات جهد عالٍ (125–600 فولت، وليس 48 فولت) · شحن 40 أمبير · مدخلان MPPT حتى 1000 فولت (180–850) · ضعف القدرة خارج الشبكة · ربط شبكة أو بدون بطارية · −30…60°م · IP65`,
+  `Three-phase hybrid ${kw} kW (400 V) for high-voltage batteries (125–600 V, not 48 V) · 40 A charging · 2 MPPT, up to 1000 V (180–850) · 2× off-grid peak · on-grid or no-battery modes · −30…60 °C · IP65`)));
+ // ASP off-grid three-phase
+ [["ASP4880SH3",8,180,6000,"5HP"],["ASP48100SH3",10,200,7500,"6HP"],["ASP48120SH3",12,260,9000,"6HP"]].forEach(([m,kw,a,pv,hp])=>L.push(inv(m,{itype:"offgrid",phase:"3",kw,mppt:2,pvVmax:800,battV:48,batA:a,comm:["CAN","RS485"],ip:"IP20",kg:27},
+  `منفصل (أوف قريد) ثلاثي الطور ${kw} كيلوواط (400 فولت) لبطاريات 48 فولت · شحن هجين ${a} أمبير · ألواح ${pv}+${pv} واط على مدخلين MPPT حتى 800 فولت · ضعف القدرة (محرك ${hp}) · −15…55°م ويخفّض فوق 45°م · حتى 6 على التوازي · IP20 للداخل فقط · 27 كغم`,
+  `Off-grid three-phase ${kw} kW (400 V), 48 V battery · ${a} A hybrid charging · PV ${pv}+${pv} W on 2 MPPT, up to 800 V · 2× peak (${hp} motor) · −15…55 °C, derating above 45 °C · up to 6 in parallel · IP20 indoor only · 27 kg`)));
+ [["ASP48160SH3",16,300],["ASP48180SH3",18,360],["ASP48200SH3",20,360]].forEach(([m,kw,a])=>L.push(inv(m,{itype:"offgrid",phase:"3",kw,mppt:2,pvVmax:1000,battV:48,batA:a,comm:["CAN","RS485"],ip:"IP20",kg:50},
+  `منفصل (أوف قريد) ثلاثي الطور ${kw} كيلوواط (400 فولت) لبطاريات 48 فولت · شحن ${a} أمبير · ألواح 15000+15000 واط على مدخلين MPPT حتى 1000 فولت و36 أمبير · حمل أحادي حتى 150% · لا يحتاج خط نيوترال · −10…55°م · حتى 6 على التوازي (120 كيلوواط) · IP20 للداخل فقط · 50 كغم`,
+  `Off-grid three-phase ${kw} kW (400 V), 48 V battery · ${a} A charging · PV 15000+15000 W on 2 MPPT, up to 1000 V, 36 A · single-phase overload to 150% · no neutral needed · −10…55 °C · up to 6 in parallel (120 kW) · IP20 indoor only · 50 kg`)));
+ // ASP single-phase 14-16 kW
+ [["ASP48140S300-H",14],["ASP48150S300-H",15],["ASP48160S300-H",16]].forEach(([m,kw])=>L.push(inv(m,{itype:"offgrid",phase:"1",kw,mppt:2,pvVmax:650,battV:48,batA:300,eff:94.3,comm:["CAN","RS485"],ip:"IP20",kg:46.3},
+  `منفصل (أوف قريد) ${kw} كيلوواط 230 فولت أحادي الطور لبطاريات 48 فولت · شحن/تفريغ 300 أمبير · ألواح 12000+12000 واط على مدخلين MPPT حتى 650 فولت و36 أمبير · ضعف القدرة 10 ثوانٍ · كفاءة 94.3% · −10…55°م · حتى 6 على التوازي · AFCI وGFCI · IP20 للداخل فقط · 46.3 كغم`,
+  `Off-grid ${kw} kW, 230 V single-phase, 48 V battery · 300 A charge/discharge · PV 12000+12000 W on 2 MPPT, up to 650 V, 36 A · 2× for 10 s · 94.3% efficiency · −10…55 °C · up to 6 in parallel · AFCI and GFCI · IP20 indoor only · 46.3 kg`)));
+ // HYP / AFP / HFP / HF off-grid single-phase
+ L.push(inv("HYP4850S100-H",{itype:"offgrid",phase:"1",kw:5,mppt:1,pvVmax:500,battV:48,batA:100,comm:["CAN","RS485"],ip:"IP20",kg:13},
+  "منفصل (أوف قريد) 5 كيلوواط 230 فولت لبطاريات 48 فولت · شحن 100 أمبير (60 من الشبكة/المولّدة) · ألواح 5500 واط على مدخل MPPT حتى 500 فولت · ضعف القدرة (محرك 4HP) · حتى 6 على التوازي (30 كيلوواط) · IP20 للداخل فقط · 13 كغم",
+  "Off-grid 5 kW, 230 V, 48 V battery · 100 A charging (60 A grid/generator) · PV 5500 W on 1 MPPT, up to 500 V · 2× peak (4 HP motor) · up to 6 in parallel (30 kW) · IP20 indoor only · 13 kg"));
+ L.push({...inv("AFP4850S80-H",{itype:"offgrid",phase:"1",kw:5,mppt:1,pvVmax:500,battV:48,batA:100,comm:["CAN","RS485"],ip:"IP20",kg:8.5},
+  "منفصل (أوف قريد) 5 كيلوواط 230 فولت لبطاريات 48 فولت · شحن هجين 100 أمبير (80 من الشبكة/المولّدة) · ألواح حتى 7500 واط و30 أمبير على مدخل MPPT حتى 500 فولت · ضعف القدرة (محرك 4HP) · −10…55°م · حتى 6 على التوازي · IP20 للداخل فقط · 8.5 كغم فقط",
+  "Off-grid 5 kW, 230 V, 48 V battery · 100 A hybrid charging (80 A grid/generator) · PV up to 7500 W and 30 A on 1 MPPT, up to 500 V · 2× peak (4 HP motor) · −10…55 °C · up to 6 in parallel · IP20 indoor only · only 8.5 kg"),alias:"AFP4850S100-H"});
+ [["HFP4850S80-H",500,80,5500,22],["HFP4850S80-145",145,140,4400,50]].forEach(([m,v,a,pv,ia])=>L.push(inv(m,{itype:"offgrid",phase:"1",kw:5,mppt:1,pvVmax:v,battV:48,batA:a,comm:["CAN","RS485"],ip:"IP20",kg:10.8},
+  `منفصل (أوف قريد) 5 كيلوواط 230 فولت لبطاريات 48 فولت · شحن هجين ${a} أمبير · ألواح ${pv} واط على مدخل MPPT حتى ${v} فولت و${ia} أمبير${v==145?" (للمنظومات بألواح قليلة على التوازي)":""} · ضعف القدرة (محرك 4HP) · −10…55°م · حتى 6 على التوازي · IP20 للداخل فقط · 10.8 كغم`,
+  `Off-grid 5 kW, 230 V, 48 V battery · ${a} A hybrid charging · PV ${pv} W on 1 MPPT, up to ${v} V and ${ia} A${v==145?" (for low-voltage parallel strings)":""} · 2× peak (4 HP motor) · −10…55 °C · up to 6 in parallel · IP20 indoor only · 10.8 kg`)));
+ [["HF4850S80-H",5,48,500,80,5500,"4HP",10.9],["HF2430S80-H",3.3,24,500,80,4000,"2HP",6.9],["HF4830S60-145",3.3,48,145,120,3400,"2HP",6.2],["HF2430S60-100",3,24,108,140,1600,"2HP",6.2],["HF1210S60-108",1,12,108,120,1000,"1HP",5.5],["HF1215S60-108",1.5,12,108,120,1000,"1HP",5.5]].forEach(([m,kw,bv,v,a,pv,hp,kg])=>L.push(inv(m,{itype:"offgrid",phase:"1",kw,mppt:1,pvVmax:v,battV:bv,batA:a,comm:["RS485"],ip:"IP20",kg},
+  `منفصل (أوف قريد) ${kw} كيلوواط 230 فولت لبطاريات ${bv} فولت · شحن هجين حتى ${a} أمبير · ألواح ${pv} واط على مدخل MPPT حتى ${v} فولت · ضعف القدرة (محرك ${hp}) · بدون توازي · IP20 للداخل فقط · ${kg} كغم`,
+  `Off-grid ${kw} kW, 230 V, ${bv} V battery · up to ${a} A hybrid charging · PV ${pv} W on 1 MPPT, up to ${v} V · 2× peak (${hp} motor) · no parallel · IP20 indoor only · ${kg} kg`)));
+ // IESP C&I hybrid 50-60 kW
+ [["IESP500SH3",50,"1.6"],["IESP550SH3",55,"1.5"],["IESP600SH3",60,"1.5"]].forEach(([m,kw,pk])=>L.push(inv(m,{itype:"hybrid",phase:"3",kw,mppt:4,pvVmax:1000,batA:160,eff:98.1,comm:["CAN","RS485"],ip:"IP65",kg:98},
+  `هجين تجاري ثلاثي الطور ${kw} كيلوواط (400 فولت) لبطاريات جهد عالٍ (150–820 فولت) · شحن/تفريغ 160 أمبير (80+80) · أربعة مداخل MPPT حتى 1000 فولت و40 أمبير لكل مدخل، ألواح حتى 1.5 ضعف · ${pk} ضعف القدرة لمدة 10 ثوانٍ خارج الشبكة · حمل غير متوازن 100% · مدخل مولّدة · كشف القوس الكهربائي · كفاءة 98.1% · −40…60°م · حتى 9 على التوازي · IP65 · 98 كغم · ضمان 5 سنوات`,
+  `Commercial three-phase hybrid ${kw} kW (400 V) for high-voltage batteries (150–820 V) · 160 A charge/discharge (80+80) · 4 MPPT up to 1000 V, 40 A each, 1.5× DC oversizing · ${pk}× rated power for 10 s off-grid · 100% unbalanced load · generator input · arc-fault detection · 98.1% efficiency · −40…60 °C · up to 9 in parallel · IP65 · 98 kg · 5-year warranty`)));
+ // Batteries — SE 51.2 V
+ [["SR-SE05B",100,5.12,100,120,44],["SR-SE10B",205,10.49,200,240,88],["SR-SE15B",280,14.33,200,240,123],["SR-SE15B-Pro",280,14.33,200,240,124],["SR-SE16B-Pro",314,16.07,200,240,128]].forEach(([m,ah,kwh,a,pk,kg])=>L.push(bat(m,{volt:51.2,ah,kwh,contChg:a,contDis:a,maxA:a,peakA:pk,peakSec:3,cycles:6000,testDoD:80,testC:0.5,ip:"IP30",kg,tmin:-10,tmax:45,comm:["CAN","RS485"],cooling:"natural",parallel:16},
+  `${kwh} كيلوواط ساعة 51.2 فولت · شحن/تفريغ ${a} أمبير · 6000 دورة عند 80% DoD و0.5C · حتى 16 على التوازي · جداري أو أرضي · متوافقة مع بروتوكولات انفرترات كثيرة · IP30 للداخل · ${kg} كغم · UN38.3`,
+  `${kwh} kWh 51.2 V · ${a} A charge/discharge · 6000 cycles at 80% DoD, 0.5C · up to 16 in parallel · wall or floor · works with many inverter protocols · IP30 indoor · ${kg} kg · UN38.3`,m.replace("SR-",""))));
+ // EOS
+ [["SR-EOS02B-12",12.8,200,2.56,100,120,23,"IP30",6000,45],["SR-EOS02B-24",25.6,100,2.56,100,100,23,"IP30",6000,45],["SR-EOS08B-24",25.6,280,7.16,120,120,65,"IP30",6000,45],["SR-EOS05B-Pro",51.2,100,5.12,100,100,49,"IP65",6000,45],["SR-EOS10B",51.2,200,10.24,150,200,88,"IP65",6000,55]].forEach(([m,v,ah,kwh,c,d,kg,ip,cyc,tx])=>L.push(bat(m,{volt:v,ah,kwh,contChg:c,contDis:d,maxA:Math.max(c,d),cycles:cyc,testDoD:80,testC:0.5,ip,kg,tmin:-10,tmax:tx,comm:["CAN","RS485",...(ip=="IP65"?["WiFi","Bluetooth"]:[])],cooling:"natural",parallel:v==51.2?16:4},
+  `${kwh} كيلوواط ساعة ${v} فولت · شحن/تفريغ ${c}/${d} أمبير · ${cyc} دورة عند 80% DoD و0.5C · ${ip=="IP65"?"IP65 يصلح للخارج، واي فاي وبلوتوث":"IP30 للداخل"} · ${kg} كغم`,
+  `${kwh} kWh ${v} V · ${c}/${d} A charge/discharge · ${cyc} cycles at 80% DoD, 0.5C · ${ip=="IP65"?"IP65 outdoor, Wi-Fi and Bluetooth":"IP30 indoor"} · ${kg} kg`,m.replace("SR-",""))));
+ L.push(bat("SR-EOC05B-UL",{volt:51.2,ah:100,kwh:5.12,contChg:50,contDis:50,maxA:100,peakA:120,peakSec:3,cycles:6000,testDoD:80,testC:0.2,ip:"IP30",kg:45,tmin:-10,tmax:45,comm:["CAN","RS485"],cooling:"natural",parallel:16,certs:["IEC 62619","UL1973","UN38.3"]},
+  "5.12 كيلوواط ساعة 51.2 فولت · عرض 12 سم فقط · جداري أو أرضي أو رف · شحن/تفريغ 50 أمبير وحتى 100 · 6000 دورة عند 80% DoD و0.2C (ظرف اختبار سهل) · IEC 62619 وUL1973 · IP30 · 45 كغم",
+  "5.12 kWh 51.2 V · only 12 cm wide · wall, floor or rack · 50 A charge/discharge, up to 100 A · 6000 cycles at 80% DoD, 0.2C (lenient test) · IEC 62619, UL1973 · IP30 · 45 kg","EOC05B"));
+ L.push(bat("SR-EOM04B",{volt:12.8,ah:314,kwh:4.01,contChg:150,contDis:150,maxA:200,peakA:250,peakSec:3,cycles:8000,testDoD:80,testC:0.2,ip:"IP30",kg:31,tmin:-10,tmax:55,comm:["CAN","RS485","WiFi","Bluetooth"],cooling:"natural",parallel:16},
+  "4.01 كيلوواط ساعة 12.8 فولت (314 أمبير ساعة) لمنظومات 12 فولت والكرفانات · شحن/تفريغ 150 أمبير وحتى 200 · 8000 دورة عند 80% DoD و0.2C · سخّان مدمج · فيوز ذكي · واي فاي وبلوتوث · 31 كغم",
+  "4.01 kWh 12.8 V (314 Ah) for 12 V systems and campervans · 150 A charge/discharge, up to 200 A · 8000 cycles at 80% DoD, 0.2C · built-in heater · smart fuse · Wi-Fi and Bluetooth · 31 kg","EOM04B"));
+ // Ket high-voltage C&I racks
+ [[20,4,204.8,19.5,209],[30,6,307.2,29.2,305.7],[40,8,409.6,38.9,402.4],[50,10,512,48.6,499.1],[60,12,614.4,58.4,595.8]].forEach(([n,q,v,u,kg])=>L.push(bat(`SR-Ket${n}A`,{volt:v,ah:100,kwh:+(v*0.1).toFixed(1),usable:u,dod:95,contChg:50,contDis:50,maxA:100,peakA:120,peakSec:3,cycles:6000,testC:0.5,testEOL:70,ip:"IP20",kg,tmin:-20,tmax:55,comm:["CAN","RS485","WiFi"],cooling:"natural"},
+  `بطارية تجارية جهد عالٍ ${v} فولت · ${q} وحدات · ${(v*0.1).toFixed(1)} كيلوواط ساعة (${u} مفيدة) · شحن/تفريغ 50 أمبير (حتى 70/100) · 6000 دورة عند 0.5C ونهاية عمر 70% · ريلي موجب وسالب وقاطع · IP20 للداخل · ${kg} كغم`,
+  `Commercial high-voltage battery ${v} V · ${q} modules · ${(v*0.1).toFixed(1)} kWh (${u} usable) · 50 A charge/discharge (up to 70/100 A) · 6000 cycles at 0.5C, 70% end of life · positive and negative relays plus breaker · IP20 indoor · ${kg} kg`,`Ket${n}A`)));
+ [[60,6,307.2,63],[70,7,358.4,73.5],[80,8,409.6,84],[90,9,460.8,94.5],[100,10,512,105],[110,11,563.2,115.5],[120,12,614.4,126],[130,13,665.6,136.4]].forEach(([n,q,v,k])=>L.push(bat(`SR-Ket${n}B`,{volt:v,ah:205,kwh:k,dod:90,contChg:100,contDis:100,maxA:200,peakA:220,peakSec:3,cycles:6000,testC:0.5,testEOL:70,ip:"IP20",tmin:-20,tmax:55,comm:["CAN","RS485","WiFi"],cooling:"natural"},
+  `بطارية تجارية جهد عالٍ ${v} فولت · ${q} وحدات · ${k} كيلوواط ساعة · شحن/تفريغ 100 أمبير (حتى 150/200) · 6000 دورة عند 0.5C ونهاية عمر 70% · عمق تفريغ موصى 90% · IP20 للداخل`,
+  `Commercial high-voltage battery ${v} V · ${q} modules · ${k} kWh · 100 A charge/discharge (up to 150/200 A) · 6000 cycles at 0.5C, 70% end of life · 90% recommended DoD · IP20 indoor`,`Ket${n}B`)));
+ [[96,6,307.2,96.5],[112,7,358.4,112.5],[128,8,409.6,128.6],[144,9,460.8,144.7],[166,10,512,160.8],[176,11,563.2,176.5],[192,12,614.4,192.9],[209,13,665.6,209]].forEach(([n,q,v,k])=>L.push(bat(`SR-Ket${n}C`,{volt:v,ah:314,kwh:k,dod:90,contChg:150,contDis:150,maxA:200,peakA:220,peakSec:3,cycles:6000,testC:0.5,testEOL:70,ip:"IP20",tmin:-20,tmax:55,comm:["CAN","RS485","WiFi"],cooling:"natural"},
+  `بطارية تجارية جهد عالٍ ${v} فولت بخلايا 314 أمبير ساعة · ${q} وحدات · ${k} كيلوواط ساعة · شحن/تفريغ 150 أمبير (حتى 200) · 6000 دورة عند 0.5C ونهاية عمر 70% · عمق تفريغ موصى 90% · IP20 للداخل`,
+  `Commercial high-voltage battery ${v} V with 314 Ah cells · ${q} modules · ${k} kWh · 150 A charge/discharge (up to 200 A) · 6000 cycles at 0.5C, 70% end of life · 90% recommended DoD · IP20 indoor`,`Ket${n}C`)));
+ // All-in-one systems (kit)
+ const kit=(m,o,ar,en)=>({cat:"kit",brand:"SRNE",model:m,...cat,note:N(ar,en),specs:{panelsN:0,...o}});
+ L.push(kit("SR-EOT01S",{kitKw:1.5,invKw:1.5,batKwh:1.28,includes:"انفرتر 1.5 كيلوواط + بطارية ليثيوم 12.8 فولت 1.28 كيلوواط ساعة + شاحن شمسي MPPT 1000 واط"},
+  "منظومة محمولة كل شيء في جهاز واحد: 1.5 كيلوواط 230 فولت مع بطارية 1.28 كيلوواط ساعة · ألواح حتى 1000 واط (108 فولت) · شحن من الكهرباء 750 واط · منافذ USB-A/C و12 فولت · تحويل تلقائي ويدوي حتى 5 كيلوواط · IP20 للداخل",
+  "Portable all-in-one: 1.5 kW 230 V with a 1.28 kWh battery · PV up to 1000 W (108 V) · 750 W grid charging · USB-A/C and 12 V outputs · auto and manual bypass up to 5 kW · IP20 indoor"));
+ L.push(kit("SR-EOT02S",{kitKw:2.5,invKw:2.5,batKwh:2.56,includes:"انفرتر 2.5 كيلوواط + بطارية ليثيوم 25.6 فولت 2.56 كيلوواط ساعة + شاحن شمسي MPPT 1500 واط"},
+  "منظومة كل شيء في جهاز واحد: 2.5 كيلوواط 230 فولت مع بطارية 2.56 كيلوواط ساعة · ألواح حتى 1500 واط (108 فولت) · شحن من الكهرباء 1500 واط · منافذ USB-A/C و12 فولت · تحويل يدوي حتى 5 كيلوواط · IP20 للداخل",
+  "All-in-one: 2.5 kW 230 V with a 2.56 kWh battery · PV up to 1500 W (108 V) · 1500 W grid charging · USB-A/C and 12 V outputs · manual bypass up to 5 kW · IP20 indoor"));
+ L.push(kit("SR-EOT05S",{kitKw:5,invKw:5,batKwh:5.12,includes:"انفرتر 5 كيلوواط + بطارية ليثيوم 51.2 فولت 5.12 كيلوواط ساعة (تتوسع حتى 20.48) + شاحن شمسي MPPT 5500 واط"},
+  "منظومة كل شيء في جهاز واحد: 5 كيلوواط 230 فولت مع بطارية 5.12 كيلوواط ساعة · تُضاف حتى 3 بطاريات SR-EOV05B (20.48 كيلوواط ساعة) · ألواح حتى 5500 واط و500 فولت · قاطع مدمج · واي فاي · وحدتان على التوازي · IP20 للداخل",
+  "All-in-one: 5 kW 230 V with a 5.12 kWh battery · add up to 3 SR-EOV05B batteries (20.48 kWh) · PV up to 5500 W, 500 V · built-in breaker · Wi-Fi · 2 units in parallel · IP20 indoor"));
+ L.push(kit("SR-Box112C-55K",{kitKw:55,invKw:55,batKwh:112.5,includes:"خزانة خارجية: انفرتر هجين 55 كيلوواط ثلاثي الطور + بطاريات LFP 112.5 كيلوواط ساعة (7 وحدات 16.07) + إطفاء FM200"},
+  "منظومة تخزين تجارية متكاملة في خزانة خارجية: 55 كيلوواط ثلاثي الطور 400 فولت و112.5 كيلوواط ساعة (358.4 فولت، خلايا 314 أمبير ساعة) · ألواح حتى 75 كيلوواط على 4 مداخل MPPT حتى 1000 فولت · تحمّل 110% مستمر و140% لعشر ثوانٍ · 6000 دورة عند 0.5C ونهاية عمر 70% · إطفاء غاز FM200 ورشاشات ماء · IP55 · مقاومة تآكل C3 · 1800 كغم",
+  "Integrated commercial storage in an outdoor cabinet: 55 kW three-phase 400 V and 112.5 kWh (358.4 V, 314 Ah cells) · PV up to 75 kW on 4 MPPT up to 1000 V · 110% continuous, 140% for 10 s · 6000 cycles at 0.5C, 70% end of life · FM200 gas suppression and water sprinklers · IP55 · C3 anti-corrosion · 1800 kg"));
+ L.push(kit("SR-Box225C-60K",{kitKw:60,invKw:60,batKwh:225,includes:"خزانة خارجية: انفرتر هجين 60 كيلوواط ثلاثي الطور + بطاريات LFP 225 كيلوواط ساعة + إطفاء إيروسول"},
+  "منظومة تخزين تجارية متكاملة في خزانة خارجية: 60 كيلوواط ثلاثي الطور 400 فولت و225 كيلوواط ساعة (716.8 فولت، خلايا 314 أمبير ساعة) · ألواح حتى 120 كيلوواط على 4 مداخل MPPT حتى 1000 فولت · تحمّل 110% مستمر و140% لعشر ثوانٍ · 6000 دورة عند 0.5C ونهاية عمر 70% · إطفاء إيروسول وحسّاس دخان · IP55 · مقاومة تآكل C3 · 2350 كغم",
+  "Integrated commercial storage in an outdoor cabinet: 60 kW three-phase 400 V and 225 kWh (716.8 V, 314 Ah cells) · PV up to 120 kW on 4 MPPT up to 1000 V · 110% continuous, 140% for 10 s · 6000 cycles at 0.5C, 70% end of life · aerosol suppression and smoke sensor · IP55 · C3 anti-corrosion · 2350 kg"));
+ CONFIG.library.push(...L);
+})();
+
 // AlpSolarr (Ligoo) — official product catalogue 2026-08 (Chinese); no per-model datasheet link, src:"catalog"
 CONFIG.library.push(
  ...[["PULSE S2 8kW",8,120,160,2,"IP21",15.5,2,"10s@120%, 5s@200%"],["PULSE S2 11kW",11,150,220,2,"IP21",15.5,2,"10s@120%, 5s@200%"],
@@ -1374,7 +1483,7 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
  {ver:"1.05", apk:"2", date:"2026-12-17",
-  ar:{title:"قسم جديد لفنيي التركيب مع ترتيب حسب النقاط",
+  ar:{title:"قسم جديد لفنيي التركيب مع ترتيب حسب النقاط، وتشكيلة SRNE الكاملة بفضل Teba United",
    items:[
     "🔧 صفحة جديدة <b>«فنيو التركيب»</b> منفصلة عن دليل الشركات، والفنيون فيها مرتّبون من رقم 1 نزولاً حسب نقاط ملفهم (من 100).",
     "🏅 النقاط تأتي من: الصورة الشخصية، وصور الأعمال المنفّذة، وسنوات الخبرة (1 و3 و5 و7+)، والمحافظات، والمهارات، ونبذة عن الفني، وتوثيق الهوية من الإدارة، وشهادة التدريب، وتقييمات الزبائن.",
@@ -1383,8 +1492,10 @@ CONFIG.whatsNew = [
     "🤝 الشركات تؤكّد الفنيين الذين يعملون معها من حسابها، فيظهر اسم الشركة في ملف الفني.",
     "🏠 في الصفحة الرئيسية: أعلى 4 فنيين نقاطاً مع زر «عرض المزيد»، ويمكن البحث عن فني حسب المحافظة والخبرة والتوثيق.",
     "📤 زر <b>«مشاركة الملف»</b> في صفحة كل فني يرسل ملفه إلى واتساب وفيسبوك وغيرها، مع مجموع نقاطه وترتيبه ورابط صفحته. وصورة الفني أصبحت أكبر وتُفتح بحجم كامل عند الضغط عليها.",
-    "👁️ الزبائن يرون مجموع نقاط الفني فقط، وتفاصيل النقاط بنداً بنداً تظهر للفني نفسه في «حسابي»."]},
-  en:{title:"A new installers section, ranked by points",
+    "👁️ الزبائن يرون مجموع نقاط الفني فقط، وتفاصيل النقاط بنداً بنداً تظهر للفني نفسه في «حسابي».",
+    "🤝 نشكر شركة <b>Teba United</b>، الموزع الرسمي لـ SRNE في مصر، على تواصلها معنا وتزويدنا بكتالوجات SRNE الرسمية. <a href=\"TEBA_FB_URL\" target=_blank rel=noopener>صفحة Teba United على فيسبوك</a>",
+    "📦 أضفنا <b>86 موديل SRNE جديد</b> من الكتالوجات الرسمية: 48 انفرتر (هجين ومنفصل، أحادي وثلاثي الطور من 1 إلى 60 كيلوواط)، و33 بطارية (من 2.56 كيلوواط ساعة للمنازل حتى 209 كيلوواط ساعة للمشاريع التجارية)، و5 منظومات متكاملة."]},
+  en:{title:"A new installers section ranked by points, and the full SRNE range thanks to Teba United",
    items:[
     "🔧 A new <b>Installers</b> page, separate from the companies directory, with installers ranked from number 1 down by their profile points (out of 100).",
     "🏅 Points come from: profile photo, photos of work done, years of experience (1, 3, 5, 7+), provinces, skills, a short bio, ID verified by the admin, a training certificate and customer ratings.",
@@ -1393,7 +1504,9 @@ CONFIG.whatsNew = [
     "🤝 Companies confirm the installers who work with them from their own account, and the company name then shows on the installer's profile.",
     "🏠 On the home page: the top 4 installers with a “Show more” button, and installers can be searched by province, experience and verification.",
     "📤 A <b>Share profile</b> button on every installer page sends the profile to WhatsApp, Facebook and other apps, with total points, rank and the profile link. The installer photo is now larger and opens full size when tapped.",
-    "👁️ Customers see only an installer's total points; the item-by-item breakdown shows only to the installer in “My account”."]}},
+    "👁️ Customers see only an installer's total points; the item-by-item breakdown shows only to the installer in “My account”.",
+    "🤝 Thank you to <b>Teba United</b>, the official SRNE distributor in Egypt, for contacting us and sending SRNE's official catalogues. <a href=\"TEBA_FB_URL\" target=_blank rel=noopener>Teba United on Facebook</a>",
+    "📦 We added <b>86 new SRNE models</b> from the official catalogues: 48 inverters (hybrid and off-grid, single- and three-phase, 1 to 60 kW), 33 batteries (from 2.56 kWh for homes up to 209 kWh for commercial projects) and 5 all-in-one systems."]}},
  {ver:"1.04", apk:"2", date:"2026-12-16",
   ar:{title:"شكراً Livoltek — تشكيلتها الكاملة وقسم جديد لشواحن السيارات الكهربائية",
    items:[
