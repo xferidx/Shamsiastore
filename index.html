@@ -1029,7 +1029,7 @@ const canSell=()=>isAdmin()||(S.prof&&S.prof.approved&&S.prof.role!='installer')
 const wa=p=>'https://wa.me/'+String(p||'').replace(/\D/g,'').replace(/^0/,'964');
 const nm=id=>id=='IQ'?(S.lang=='ar'?'كل العراق':'All Iraq'):(C.cities.find(c=>c[0]==id)||[id,id])[S.lang=='ar'?1:0];
 const coCities=u=>u&&Array.isArray(u.cities)&&u.cities.length?u.cities:u&&u.city?[u.city]:[];
-const cityLbl=u=>{const c=coCities(u);if(c.includes('IQ'))return '🇮🇶 '+nm('IQ');return c.length>3?c.slice(0,2).map(nm).join('، ')+` +${c.length-2}`:c.map(nm).join('، ')};
+const cityLbl=u=>{const c=coCities(u);if(c.includes('IQ'))return '🇮🇶 '+nm('IQ');return c.map(nm).join('، ')};
 const inCity=(u,city)=>!city||coCities(u).includes('IQ')||coCities(u).includes(city);
 const cityPick=(name,sel)=>{sel=sel||[];return `<div class=cpick><label class="cb cpk cpiq"><input type=checkbox name=${name} value=IQ data-cp ${sel.includes('IQ')?'checked':''}> 🇮🇶 ${S.lang=='ar'?'كل العراق (توصيل لكل المحافظات)':'All Iraq (deliver to all provinces)'}</label>${C.cities.map(c=>`<label class="cb cpk"><input type=checkbox name=${name} value="${c[0]}" data-cp ${sel.includes(c[0])?'checked':''}> ${esc(nm(c[0]))}</label>`).join('')}</div>`};
 const readCities=(root,name)=>{const v=[...root.querySelectorAll(`[name="${name}"]:checked`)].map(x=>x.value);return v.includes('IQ')?['IQ']:v};
