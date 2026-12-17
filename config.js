@@ -1239,12 +1239,14 @@ service cloud.firestore {
       allow create: if isAdmin()
         || (signedIn() && request.auth.uid == uid
             && request.resource.data.approved == false
-            && request.resource.data.authorized == false);
+            && request.resource.data.authorized == false
+            && request.resource.data.get('iVer', false) == false
+            && request.resource.data.get('iCert', false) == false);
       // Company status (ctype: official agent / authorized distributor) locks once the admin approves the company.
       // An approved company that never set it may set it once; after that only the admin can change it.
       allow update: if isAdmin()
         || (signedIn() && request.auth.uid == uid
-            && !changed(['approved', 'authorized', 'role'])
+            && !changed(['approved', 'authorized', 'role', 'iVer', 'iCert'])
             && (resource.data.approved != true
                 || !changed(['ctype'])
                 || resource.data.get('ctype', '') == ''));
@@ -1260,6 +1262,12 @@ service cloud.firestore {
             && !changed(['verified', 'dsOk', 'certOk', 'ownerId']));
       allow delete: if isAdmin()
         || (signedIn() && resource.data.ownerId == request.auth.uid);
+    }
+
+    // Full-size work photos of an installer (small copies live in the user doc)
+    match /iwork/{uid} {
+      allow read: if true;
+      allow write: if isAdmin() || (signedIn() && request.auth.uid == uid);
     }
 
     match /photos/{id} {
@@ -1365,6 +1373,23 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
+ {ver:"1.05", apk:"2", date:"2026-12-17",
+  ar:{title:"قسم جديد لفنيي التركيب مع ترتيب حسب النقاط",
+   items:[
+    "🔧 صفحة جديدة <b>«فنيو التركيب»</b> منفصلة عن دليل الشركات، والفنيون فيها مرتّبون من رقم 1 نزولاً حسب نقاط ملفهم (من 100).",
+    "🏅 النقاط تأتي من: الصورة الشخصية، وصور الأعمال المنفّذة، وسنوات الخبرة (1 و3 و5 و7+)، والمحافظات، والمهارات، ونبذة عن الفني، وتوثيق الهوية من الإدارة، وشهادة التدريب، وتقييمات الزبائن.",
+    "👤 لكل فني صفحة خاصة فيها صوره وأعماله ومهاراته وحالته (متاح أو مشغول) والشركات التي يعمل معها، ويستطيع الزبائن تقييمه وكتابة رأيهم.",
+    "📊 في «حسابي» يرى الفني نقاطه بنداً بنداً وما ينقصه ليرتفع ترتيبه، ويستطيع طلب التوثيق من الإدارة بضغطة زر.",
+    "🤝 الشركات تؤكّد الفنيين الذين يعملون معها من حسابها، فيظهر اسم الشركة في ملف الفني.",
+    "🏠 في الصفحة الرئيسية: أعلى 4 فنيين نقاطاً مع زر «عرض المزيد»، ويمكن البحث عن فني حسب المحافظة والخبرة والتوثيق."]},
+  en:{title:"A new installers section, ranked by points",
+   items:[
+    "🔧 A new <b>Installers</b> page, separate from the companies directory, with installers ranked from number 1 down by their profile points (out of 100).",
+    "🏅 Points come from: profile photo, photos of work done, years of experience (1, 3, 5, 7+), provinces, skills, a short bio, ID verified by the admin, a training certificate and customer ratings.",
+    "👤 Each installer has a profile page with photos, work, skills, status (available or busy) and the companies they work with, and customers can rate them and leave reviews.",
+    "📊 In “My account” installers see their points item by item and what's missing to rank higher, and can ask the admin for verification with one tap.",
+    "🤝 Companies confirm the installers who work with them from their own account, and the company name then shows on the installer's profile.",
+    "🏠 On the home page: the top 4 installers with a “Show more” button, and installers can be searched by province, experience and verification."]}},
  {ver:"1.04", apk:"2", date:"2026-12-16",
   ar:{title:"شكراً Livoltek — تشكيلتها الكاملة وقسم جديد لشواحن السيارات الكهربائية",
    items:[
