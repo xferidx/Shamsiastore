@@ -451,9 +451,9 @@ CONFIG.awards = {
    { id:"sofar16", cell:null, pw:[200,150], sCell:"sheet", sPow:"sheet", brand:"Sofar", model:"SF-16KWH-L1-PLUS", ch:[0,55], dis:[-20,60], cyc:8000, dod:90, crate:0.2, eol:null, ip:"IP65",
      certs:[], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
      note:{ ar:"ورقة بيانات SOFAR الرسمية (V1.1، أيلول 2026). 16 كيلوواط ساعة، شحن/تفريغ 150 أمبير (تفريغ أقصى 200)، IP65، ضمان 10 سنوات. 8000 دورة عند 90% DoD لكن بتيار 0.2C (أسهل من 0.5C) ونهاية العمر غير مذكورة. الورقة لا تذكر أي شهادة سلامة.", en:"Official SOFAR datasheet (V1.1, Sept 2026). 16 kWh, 150 A charge/discharge (200 A max discharge), IP65, 10-year warranty. 8000 cycles at 90% DoD but at 0.2C (easier than 0.5C) and the end-of-life point is not stated. The sheet lists no safety certificate." } },
-   { id:"srne", cell:null, pw:null, sCell:"sheet", sPow:"none", brand:"SRNE", model:"SR-EOS15B", ch:[0,45], dis:[-10,45], cyc:8000, dod:80, crate:0.5, eol:null, ip:"IP65",
-     certs:["UN38.3","MSDS","EN 55032","EN 61000-3-2"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
-     note:{ ar:"لا يذكر معيار سلامة للبطارية مثل IEC 62619.", en:"No battery safety standard such as IEC 62619 is listed." } }
+   { id:"srne", cell:null, pw:[200,200], sCell:"sheet", sPow:"sheet", brand:"SRNE", model:"SR-EOS15B", ch:[0,45], dis:[-10,45], cyc:8000, dod:80, crate:0.5, eol:null, ip:"IP65",
+     certs:["IEC 62619","UN38.3","MSDS","CE","CB","EN IEC 61000","EN 60529"], sHeat:"sheet", sLife:"sheet", sCert:"sheet",
+     note:{ ar:"من كتالوج SRNE الرسمي الكامل (V5.6). 16.07 كيلوواط ساعة و314 أمبير ساعة، شحن/تفريغ 200 أمبير (ذروة 220)، 8000 دورة عند 80% DoD و0.5C، IP65 يصلح للخارج، واي فاي وبلوتوث، قاطع حماية ثانوي، IEC 62619.", en:"From SRNE's official full-range catalogue (V5.6). 16.07 kWh, 314 Ah, 200 A charge/discharge (220 A peak), 8000 cycles at 80% DoD and 0.5C, IP65 outdoor-rated, Wi-Fi and Bluetooth, secondary breaker, IEC 62619." } }
   ],
   text: {
    ar: {
