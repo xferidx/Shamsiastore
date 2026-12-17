@@ -1381,7 +1381,9 @@ CONFIG.whatsNew = [
     "👤 لكل فني صفحة خاصة فيها صوره وأعماله ومهاراته وحالته (متاح أو مشغول) والشركات التي يعمل معها، ويستطيع الزبائن تقييمه وكتابة رأيهم.",
     "📊 في «حسابي» يرى الفني نقاطه بنداً بنداً وما ينقصه ليرتفع ترتيبه، ويستطيع طلب التوثيق من الإدارة بضغطة زر.",
     "🤝 الشركات تؤكّد الفنيين الذين يعملون معها من حسابها، فيظهر اسم الشركة في ملف الفني.",
-    "🏠 في الصفحة الرئيسية: أعلى 4 فنيين نقاطاً مع زر «عرض المزيد»، ويمكن البحث عن فني حسب المحافظة والخبرة والتوثيق."]},
+    "🏠 في الصفحة الرئيسية: أعلى 4 فنيين نقاطاً مع زر «عرض المزيد»، ويمكن البحث عن فني حسب المحافظة والخبرة والتوثيق.",
+    "📤 زر <b>«مشاركة الملف»</b> في صفحة كل فني يرسل ملفه إلى واتساب وفيسبوك وغيرها، مع مجموع نقاطه وترتيبه ورابط صفحته. وصورة الفني أصبحت أكبر وتُفتح بحجم كامل عند الضغط عليها.",
+    "👁️ الزبائن يرون مجموع نقاط الفني فقط، وتفاصيل النقاط بنداً بنداً تظهر للفني نفسه في «حسابي»."]},
   en:{title:"A new installers section, ranked by points",
    items:[
     "🔧 A new <b>Installers</b> page, separate from the companies directory, with installers ranked from number 1 down by their profile points (out of 100).",
@@ -1389,7 +1391,9 @@ CONFIG.whatsNew = [
     "👤 Each installer has a profile page with photos, work, skills, status (available or busy) and the companies they work with, and customers can rate them and leave reviews.",
     "📊 In “My account” installers see their points item by item and what's missing to rank higher, and can ask the admin for verification with one tap.",
     "🤝 Companies confirm the installers who work with them from their own account, and the company name then shows on the installer's profile.",
-    "🏠 On the home page: the top 4 installers with a “Show more” button, and installers can be searched by province, experience and verification."]}},
+    "🏠 On the home page: the top 4 installers with a “Show more” button, and installers can be searched by province, experience and verification.",
+    "📤 A <b>Share profile</b> button on every installer page sends the profile to WhatsApp, Facebook and other apps, with total points, rank and the profile link. The installer photo is now larger and opens full size when tapped.",
+    "👁️ Customers see only an installer's total points; the item-by-item breakdown shows only to the installer in “My account”."]}},
  {ver:"1.04", apk:"2", date:"2026-12-16",
   ar:{title:"شكراً Livoltek — تشكيلتها الكاملة وقسم جديد لشواحن السيارات الكهربائية",
    items:[
