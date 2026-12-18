@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لمّة — الشراء الجماعي في العراق</title>
+<meta name="claude:search" content="Lamma (لمّة) demo: an Arabic-first group-buying shop for Iraq in white and red. Browse products, buy alone or start and join a group where the price drops as more people join, add family baskets to the cart and check out with cash on delivery. A mobile storefront in the style of group-buying shopping apps.">
 <meta name="description" content="لمّة: منصة تجارة جماعية في العراق. كلما زاد عدد المشترين نزل السعر. دفع عند الاستلام وتوصيل لكل المحافظات.">
 <meta name="theme-color" content="#e11d2a">
 <link rel="manifest" href="manifest.json">
@@ -48,7 +49,7 @@
 <script src="assets/data.js?v=1" defer></script>
 <script src="assets/app.js?v=1" defer></script>
 <script>
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
 </body>
 </html>
