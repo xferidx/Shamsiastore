@@ -20,7 +20,7 @@ const CONFIG = {
   limits: {
     cyclesMax: { LFP:15000, NMC:6000, LEAD:3000 },
     kwhTol: 0.05,                   // kWh vs V x Ah / 1000
-    maxC: 1.05,                     // max current x V must not exceed this C-rate of capacity
+    maxC: 2.05,                     // max current x V must not exceed this C-rate of capacity (many LFP packs allow 1.2–2C; peak current goes in peakA)
     lowV: [44,58], smallV: [[11,15],[22,30]], highV: [100,800], leadV: [2,6,12,24,48],
     kgPerKwh: { LFP:[5,12], NMC:[4,10], LEAD:[20,45] },
     ip: IP, warrantyMax: 15,
@@ -1356,7 +1356,7 @@ function validate(set, v, peers = []) {
     if (ok("usable") && ok("kwh") && ok("dod") && Math.abs(us / kwh * 100 - n("dod")) > 10) W("dod", "عمق التفريغ لا يطابق المفيد/الإجمالي", "DoD does not match usable / total");
     ["contChg", "contDis"].forEach(k => { if (ok(k) && ok("maxA") && n(k) > mx) E(k, "التيار المستمر أعلى من التيار الأقصى", "Continuous current is above max current"); });
     if (ok("maxA") && ok("volt") && ok("kwh") && mx * V / 1000 > kwh * L.maxC)
-      E("maxA", `التيار الأقصى × الجهد = ${(mx * V / 1000).toFixed(1)} kW أعلى من ~1C لهذه السعة`, `Max current × voltage = ${(mx * V / 1000).toFixed(1)} kW is above ~1C for this capacity`);
+      E("maxA", `التيار الأقصى × الجهد = ${(mx * V / 1000).toFixed(1)} kW أعلى من ~2C لهذه السعة (ضع تيار الذروة في خانة «تيار الذروة»)`, `Max current × voltage = ${(mx * V / 1000).toFixed(1)} kW is above ~2C for this capacity (put peak current in the “Peak current” field)`);
     if (ok("peakA") && ok("maxA") && n("peakA") < mx) E("peakA", "تيار الذروة أقل من التيار الأقصى", "Peak current is below max current");
     if (ok("cycles") && (!has("testDoD") || !has("testC"))) E(has("testDoD") ? "testC" : "testDoD", "اذكر ظروف اختبار عدد الدورات (DoD و C-rate)", "State the cycle-life test condition (DoD and C-rate)");
     if (has("peakA") && !has("peakSec")) W("peakSec", "اذكر مدة تيار الذروة", "State the peak-current duration");
