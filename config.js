@@ -896,6 +896,92 @@ CONFIG.library.push(...[["SR-SF05B-Pro",100,5.12,70,100,120,6000,46],["SR-SF10B-
  CONFIG.library.push(...L);
 })();
 
+// Deye — official brochures (Inverter Brochure Africa EN 2026-01-07; ESS Brochure Global 2026-10-28), sent by a Deye office in 2026-12.
+// Left out: US split-phase models, microinverters, meters/loggers, GB-S/GB-A paired systems and large C&I/utility ESS (BOS, GE-F, MS, WS).
+(()=>{
+ const DI="https://hqcdn.hqsmartcloud.com/deyeinverter/2026/01/07/%E3%80%90B%E3%80%91InverterBrochure_AfricaEnglish_20260107.pdf",
+       DE="https://hqcdn.hqsmartcloud.com/deyeinverter/2026/12/16/rand/541/deye-ess-brochure-global-20261028-2.pdf";
+ const L=[],N=(ar,en)=>({ar,en});
+ const inv=(m,sp,ar,en)=>L.push({cat:"inverter",brand:"Deye",model:m,ds:DI,note:N(ar,en),specs:{ip:"IP65",comm:["CAN","RS485"],...sp}});
+ const bat=(m,sp,ar,en,alias)=>L.push({cat:"battery",brand:"Deye",model:m,...(alias?{alias}:{}),ds:DE,note:N(ar,en),specs:{chem:"LFP",cooling:"natural",...sp}});
+ // single-phase on-grid G04
+ [[1,1.3],[1.5,2],[2,2.6],[2.2,2.9],[2.5,3.3],[2.7,3.5],[3,3.9],[3.3,4.3],[3.6,4.7],[4,5.2]].forEach(([kw,pv])=>inv(`SUN-${kw}K-G04`,{itype:"ongrid",phase:"1",kw,mppt:1,pvVmax:550,eff:kw<2?97.3:97.5,comm:["RS485","WiFi"]},
+  `ربط شبكة أحادي الطور ${kw} كيلوواط · ألواح حتى ${pv} كيلوواط على مدخل MPPT واحد (70–500 فولت، حتى 550) · كفاءة حتى 97.5% · −25…65°م · IP65 · ضمان 5 سنوات`,
+  `Single-phase on-grid ${kw} kW · PV up to ${pv} kW on 1 MPPT (70–500 V, max 550 V) · up to 97.5% efficiency · −25…65 °C · IP65 · 5-year warranty`));
+ // three-phase on-grid G04 / G03
+ [[18,23.4,2,98.5,28.7],[20,26,2,98.5,28.7],[25,32.5,2,98.5,28.7],[30,39,2,98.6,28.7],[33,42.9,2,98.6,28.7],[35,45.5,2,98.6,28.7],[36,46.8,2,98.6,28.7],[40,52,3,98.7,39],[45,58.5,4,98.7,39],[50,65,4,98.7,39]].forEach(([kw,pv,mp,eff,kg])=>inv(`SUN-${kw}K-G04`,{itype:"ongrid",phase:"3",kw,mppt:mp,pvVmax:1100,eff,kg,comm:["RS485","WiFi"]},
+  `ربط شبكة ثلاثي الطور ${kw} كيلوواط (400 فولت) · ألواح حتى ${pv} كيلوواط على ${mp} مداخل MPPT (200–1000 فولت، حتى 1100) · كفاءة ${eff}% · −25…60°م · IP65 · ${kg} كغم · ضمان 5 سنوات`,
+  `Three-phase on-grid ${kw} kW (400 V) · PV up to ${pv} kW on ${mp} MPPT (200–1000 V, max 1100 V) · ${eff}% efficiency · −25…60 °C · IP65 · ${kg} kg · 5-year warranty`));
+ inv("SUN-60K-G04P3-EU-AM4",{itype:"ongrid",phase:"3",kw:60,mppt:4,pvVmax:1100,eff:98.6,kg:53.7,comm:["RS485","WiFi"]},
+  "ربط شبكة ثلاثي الطور 60 كيلوواط (400 فولت) · ألواح حتى 90 كيلوواط على 4 مداخل MPPT حتى 1100 فولت · كفاءة 98.6% · −25…60°م · IP65 · 53.7 كغم",
+  "Three-phase on-grid 60 kW (400 V) · PV up to 90 kW on 4 MPPT, up to 1100 V · 98.6% efficiency · −25…60 °C · IP65 · 53.7 kg");
+ [[70,91,4,98.7],[75,97.5,4,98.7],[80,104,4,98.7],[90,135,6,98.8],[100,150,6,98.8],[110,150,6,98.8]].forEach(([kw,pv,mp,eff])=>inv(`SUN-${kw}K-G03`,{itype:"ongrid",phase:"3",kw,mppt:mp,pvVmax:1000,eff,comm:["RS485","WiFi"]},
+  `ربط شبكة تجاري ثلاثي الطور ${kw} كيلوواط (400 فولت) · ألواح حتى ${pv} كيلوواط على ${mp} مداخل MPPT (200–850 فولت، حتى 1000) · كفاءة ${eff}% · −25…60°م · IP65 · ضمان 5 سنوات`,
+  `Commercial three-phase on-grid ${kw} kW (400 V) · PV up to ${pv} kW on ${mp} MPPT (200–850 V, max 1000 V) · ${eff}% efficiency · −25…60 °C · IP65 · 5-year warranty`));
+ // single-phase off-grid OG02LP1 and LV hybrid SG04LP1
+ [["SUN-3K-OG02LP1-24-EU-AM1",3,24,130,4800],["SUN-3K-OG02LP1-EU-AM1",3,48,70,4800],["SUN-3.6K-OG02LP1-EU-AM2",3.6,48,90,5760],["SUN-5K-OG02LP1-EU-AM2",5,48,null,8000],["SUN-6K-OG02LP1-EU-AM2",6,48,null,9600]].forEach(([m,kw,bv,a,pv])=>inv(m,{itype:"offgrid",phase:"1",kw,mppt:kw<3.5?1:2,pvVmax:450,battV:bv,...(a?{batA:a}:{}),eff:97.6,kg:9.3},
+  `منفصل (أوف قريد) ${kw} كيلوواط 230 فولت لبطاريات ${bv} فولت (رصاص أو ليثيوم) · شحن ${a?a+" أمبير":"حتى 135 أمبير"} · ألواح حتى ${pv} واط (150–425 فولت، حتى 450) · ضعف القدرة 10 ثوانٍ · يخزّن من المولّدة · حتى 16 على التوازي · IP65 · 9.3 كغم فقط · ضمان 5 سنوات`,
+  `Off-grid ${kw} kW, 230 V, ${bv} V battery (lead-acid or lithium) · ${a?a+" A":"up to 135 A"} charging · PV up to ${pv} W (150–425 V, max 450 V) · 2× peak for 10 s · stores generator energy · up to 16 in parallel · IP65 · only 9.3 kg · 5-year warranty`));
+ [["SUN-3K-SG04LP1-24-EU-SM1",3,24,140,4800,1,17.6],["SUN-3K-SG04LP1-EU-SM1",3,48,70,4800,1,17.6],["SUN-3.6K-SG04LP1-EU-SM2",3.6,48,90,5760,2,19],["SUN-5K-SG04LP1-EU-SM2",5,48,120,8000,2,19],["SUN-6K-SG04LP1-EU-SM2",6,48,135,9600,2,19]].forEach(([m,kw,bv,a,pv,mp,kg])=>inv(m,{itype:"hybrid",phase:"1",kw,mppt:mp,pvVmax:500,battV:bv,batA:a,eff:97.6,kg},
+  `هجين ${kw} كيلوواط 230 فولت لبطاريات ${bv} فولت · شحن/تفريغ ${a} أمبير · ألواح حتى ${pv} واط على ${mp==1?"مدخل MPPT واحد":"مدخلين MPPT"} حتى 500 فولت · ضعف القدرة 10 ثوانٍ خارج الشبكة · مرور 35–40 أمبير من الشبكة للأحمال · IP65 · ${kg} كغم`,
+  `Hybrid ${kw} kW, 230 V, ${bv} V battery · ${a} A charge/discharge · PV up to ${pv} W on ${mp} MPPT, up to 500 V · 2× off-grid peak for 10 s · 35–40 A grid pass-through · IP65 · ${kg} kg`));
+ // single-phase high-power LV hybrids
+ [["SUN-10K-SG02LP1-EU-AM3",10,220,16000,3,35.6],["SUN-12K-SG02LP1-EU-AM3",12,250,19200,3,35.6]].forEach(([m,kw,a,pv,mp,kg])=>inv(m,{itype:"hybrid",phase:"1",kw,mppt:mp,pvVmax:500,battV:48,batA:a,eff:97.6,kg},
+  `هجين ${kw} كيلوواط 230 فولت لبطاريات 48 فولت · شحن/تفريغ ${a} أمبير · ألواح حتى ${pv} واط على 3 مداخل MPPT حتى 500 فولت · ضعف القدرة خارج الشبكة · IP65 · ${kg} كغم`,
+  `Hybrid ${kw} kW, 230 V, 48 V battery · ${a} A charge/discharge · PV up to ${pv} W on 3 MPPT, up to 500 V · 2× off-grid peak · IP65 · ${kg} kg`));
+ [["SUN-14K-SG01LP1-EU",14,250,22400,52],["SUN-16K-SG01LP1-EU",16,290,25600,52],["SUN-12K-SG01LP1-EU-AM3-P",12,220,19200,54.1],["SUN-14K-SG01LP1-EU-AM3-P",14,250,22400,54.1],["SUN-16K-SG01LP1-EU-AM3-P",16,290,25600,54.1],["SUN-18K-SG01LP1-EU-AM3-P",18,380,28800,59.8]].forEach(([m,kw,a,pv,kg])=>inv(m,{itype:"hybrid",phase:"1",kw,mppt:3,pvVmax:500,battV:48,batA:a,eff:97.6,kg},
+  `هجين ${kw} كيلوواط 230 فولت لبطاريات 48 فولت (منفذا بطارية) · شحن/تفريغ ${a} أمبير · ألواح حتى ${pv} واط على 3 مداخل MPPT حتى 500 فولت · حتى 16 على التوازي · 6 فترات زمنية للشحن والتفريغ · IP65 · ${kg} كغم · ضمان 5/10 سنوات حسب البلد`,
+  `Hybrid ${kw} kW, 230 V, 48 V battery (2 battery inputs) · ${a} A charge/discharge · PV up to ${pv} W on 3 MPPT, up to 500 V · up to 16 in parallel · 6 charge/discharge time slots · IP65 · ${kg} kg · 5/10-year warranty depending on country`));
+ // three-phase LV hybrids (48 V)
+ [[5,120,7500,1],[6,150,9000,1],[8,190,12000,2],[10,210,15000,2],[12,240,18000,2]].forEach(([kw,a,pv,s])=>inv(`SUN-${kw}K-SG04LP3-EU`,{itype:"hybrid",phase:"3",kw,mppt:2,pvVmax:800,battV:48,batA:a,eff:97.6,kg:38},
+  `هجين ثلاثي الطور ${kw} كيلوواط (400 فولت) لبطاريات 48 فولت · شحن/تفريغ ${a} أمبير · ألواح حتى ${pv} واط على مدخلين MPPT حتى 800 فولت · حتى 10 على التوازي · IP65 · 38 كغم`,
+  `Three-phase hybrid ${kw} kW (400 V), 48 V battery · ${a} A charge/discharge · PV up to ${pv} W on 2 MPPT, up to 800 V · up to 10 in parallel · IP65 · 38 kg`));
+ [[14,260,22400],[15,280,24000],[16,300,25600],[18,330,28800],[20,350,32000]].forEach(([kw,a,pv])=>inv(`SUN-${kw}K-SG05LP3-EU-SM2`,{itype:"hybrid",phase:"3",kw,mppt:2,pvVmax:800,battV:48,batA:a,eff:97.6,kg:51.9},
+  `هجين ثلاثي الطور ${kw} كيلوواط (400 فولت) لبطاريات 48 فولت (منفذا بطارية) · شحن/تفريغ ${a} أمبير · ألواح حتى ${pv} واط على مدخلين MPPT حتى 800 فولت · حتى 10 على التوازي · IP65 · 51.9 كغم`,
+  `Three-phase hybrid ${kw} kW (400 V), 48 V battery (2 battery inputs) · ${a} A charge/discharge · PV up to ${pv} W on 2 MPPT, up to 800 V · up to 10 in parallel · IP65 · 51.9 kg`));
+ // three-phase HV hybrids
+ [[5,8000],[6,9600],[8,12800],[10,16000],[12,19200],[15,24000],[20,32000],[25,40000]].forEach(([kw,pv])=>inv(`SUN-${kw}K-SG01HP3-EU-AM2`,{itype:"hybrid",phase:"3",kw,mppt:2,pvVmax:1000,eff:97.6,kg:30.5},
+  `هجين ثلاثي الطور ${kw} كيلوواط (400 فولت) لبطاريات جهد عالٍ (وليس 48 فولت) · شحن/تفريغ 30–50 أمبير حسب القدرة · ألواح حتى ${pv} واط على مدخلين MPPT حتى 1000 فولت · حتى 10 على التوازي · IP65 · 30.5 كغم`,
+  `Three-phase hybrid ${kw} kW (400 V) for high-voltage batteries (not 48 V) · 30–50 A charge/discharge depending on size · PV up to ${pv} W on 2 MPPT, up to 1000 V · up to 10 in parallel · IP65 · 30.5 kg`));
+ [["SUN-25K-SG02HP3-EU-AM3",25],["SUN-29.9K-SG02HP3-EU-AM3",29.9],["SUN-30K-SG02HP3-EU-AM3",30]].forEach(([m,kw])=>inv(m,{itype:"hybrid",phase:"3",kw,mppt:3,battV:400,batA:75,eff:98.5,kg:46},
+  `هجين ثلاثي الطور ${kw} كيلوواط (400 فولت) لبطاريات جهد عالٍ 160–700 فولت · شحن/تفريغ 75 أمبير · 3 مداخل MPPT · كفاءة 98.5% · حتى 10 على التوازي · IP65 · 46 كغم`,
+  `Three-phase hybrid ${kw} kW (400 V) for 160–700 V high-voltage batteries · 75 A charge/discharge · 3 MPPT · 98.5% efficiency · up to 10 in parallel · IP65 · 46 kg`));
+ [["SUN-30K-SG01HP3-EU-BM3",30,48000,3],["SUN-40K-SG01HP3-EU-BM4",40,64000,4],["SUN-50K-SG01HP3-EU-BM4",50,80000,4]].forEach(([m,kw,pv,mp])=>inv(m,{itype:"hybrid",phase:"3",kw,mppt:mp,pvVmax:1000,battV:500,batA:100,eff:97.6,kg:80},
+  `هجين تجاري ثلاثي الطور ${kw} كيلوواط لبطاريات جهد عالٍ 160–800 فولت (منفذا بطارية) · شحن/تفريغ 50+50 أمبير · ألواح حتى ${pv/1000} كيلوواط على ${mp} مداخل MPPT حتى 1000 فولت · حتى 10 على التوازي · IP65 · 80 كغم`,
+  `Commercial three-phase hybrid ${kw} kW for 160–800 V high-voltage batteries (2 inputs) · 50+50 A charge/discharge · PV up to ${pv/1000} kW on ${mp} MPPT, up to 1000 V · up to 10 in parallel · IP65 · 80 kg`));
+ [[60,96],[70,112],[75,120],[80,128]].forEach(([kw,pv])=>inv(`SUN-${kw}K-SG02HP3-EU-EM6`,{itype:"hybrid",phase:"3",kw,mppt:6,pvVmax:1000,batA:160,eff:98.7,kg:105},
+  `هجين تجاري ثلاثي الطور ${kw} كيلوواط لبطاريات جهد عالٍ (منفذا بطارية) · شحن/تفريغ 80+80 أمبير · ألواح حتى ${pv} كيلوواط على 6 مداخل MPPT حتى 1000 فولت · كفاءة 98.7% · حتى 10 على التوازي · IP65 · 105 كغم`,
+  `Commercial three-phase hybrid ${kw} kW for high-voltage batteries (2 inputs) · 80+80 A charge/discharge · PV up to ${pv} kW on 6 MPPT, up to 1000 V · 98.7% efficiency · up to 10 in parallel · IP65 · 105 kg`));
+ // SE-F low-voltage batteries (51.2 V)
+ const C3=["UN38.3","CE","CB"];
+ [["SE-F5 Plus",100,5.12,100,120,90,6000,41,"IP21",10],["SE-F5 Pro",100,5.12,100,100,100,6000,44,null,10],["SE-F12",235,12.03,230,230,90,6000,84,"IP21",10],["SE-F12 Max",235,12.03,230,230,95,6000,93,"IP65",10],["SE-F16 Max",314,16,160,230,100,8000,118,"IP65",10],
+  ["SE-F5 Lite",100,5.12,50,60,80,6000,41,"IP21",5],["SE-F5-A",100,5.12,100,100,80,6000,41,"IP21",5],["SE-F5 Plus-A",100,5.12,100,100,100,6000,41,"IP21",10],["SE-F12 Lite",235,12.03,120,140,95,6000,84,"IP21",10],["SE-F12-A",235,12.03,230,230,100,6000,84,"IP21",10],["SE-F16-A",314,16,160,230,100,8000,109,"IP21",10]]
+ .forEach(([m,ah,kwh,c,d,dod,cyc,kg,ip,w])=>bat(m,{volt:51.2,ah,kwh,dod,contChg:c,contDis:d,maxA:Math.max(c,d),cycles:cyc,testEOL:70,...(ip?{ip}:{}),kg,tmin:-20,tmax:55,comm:["CAN","RS485","Bluetooth"],parallel:32,certs:m=="SE-F5 Pro"?[...C3,"VDE 2510-50"]:C3},
+  `${kwh} كيلوواط ساعة 51.2 فولت (${ah} أمبير ساعة) · شحن/تفريغ ${c}/${d} أمبير · عمق تفريغ موصى ${dod}% · ${cyc} دورة حتى 70% من السعة · ${ip?ip+" · ":""}حتى 32 على التوازي (64 مع CAN-Bridge) · جداري أو أرضي أو تكديس · ${kg} كغم · ضمان ${w} سنوات · UN38.3 وCE وCB`,
+  `${kwh} kWh 51.2 V (${ah} Ah) · ${c}/${d} A charge/discharge · ${dod}% recommended DoD · ${cyc} cycles to 70% EOL · ${ip?ip+" · ":""}up to 32 in parallel (64 with CAN-Bridge) · wall, floor or stack · ${kg} kg · ${w}-year warranty · UN38.3, CE, CB`));
+ bat("SE-G5.1 Pro-B",{volt:51.2,ah:100,kwh:5.12,usable:5.12,dod:90,cycles:6000,testDoD:90,testC:0.5,testEOL:70,ip:"IP20",kg:45,tmin:-20,tmax:55,comm:["CAN","RS485"],parallel:64,certs:["IEC 62619","UN38.3","CE","CB","VDE 2510-50","UL1973","UL9540A"]},
+  "5.12 كيلوواط ساعة 51.2 فولت لخزائن الرفوف 19 إنش · 6000 دورة عند 90% DoD و0.5C حتى 70% · حتى 64 على التوازي (327 كيلوواط ساعة) · IP20 للداخل · 45 كغم · IEC 62619 وUL1973 · ضمان 5/10 سنوات",
+  "5.12 kWh 51.2 V for 19-inch racks · 6000 cycles at 90% DoD, 0.5C to 70% EOL · up to 64 in parallel (327 kWh) · IP20 indoor · 45 kg · IEC 62619, UL1973 · 5/10-year warranty","SE-G5.1 Pro");
+ bat("RW-F10.2",{volt:51.2,ah:200,kwh:10.2,usable:10.2,dod:90,maxA:240,peakA:300,peakSec:120,cycles:6000,testDoD:90,testC:0.5,testEOL:70,ip:"IP65",kg:104,tmin:-20,tmax:55,comm:["CAN","RS485"],parallel:32},
+  "10.2 كيلوواط ساعة 51.2 فولت جدارية · شحن 1C وتفريغ حتى 1.2C (ذروة 300 أمبير لدقيقتين) · 6000 دورة عند 90% DoD و0.5C حتى 70% · IP65 يصلح للخارج · حتى 32 على التوازي · 104 كغم · ضمان 10 سنوات",
+  "10.2 kWh 51.2 V wall-mounted · 1C charge, up to 1.2C discharge (300 A peak for 2 min) · 6000 cycles at 90% DoD, 0.5C to 70% EOL · IP65 outdoor · up to 32 in parallel · 104 kg · 10-year warranty");
+ [[1,5.12,4.6,74.5],[2,10.24,9.2,127.5],[3,15.36,13.8,180.5],[4,20.48,18.4,233.5],[5,25.6,23,286.5],[6,30.72,27.6,339.5]].forEach(([n,kwh,u,kg])=>bat(`AI-W${n==1?"5.1":n==2?"10.2":n==3?"15.3":n==4?"20.4":n==5?"25.6":"30.7"}-B`,{volt:51.2,ah:100*n,kwh,usable:u,dod:90,cycles:6000,testDoD:90,testC:0.5,testEOL:70,ip:"IP65",kg,tmin:-20,tmax:55,comm:["CAN","RS485"],certs:["IEC 62619","UN38.3","CE","VDE 2510-50","UL1973","UL9540A"]},
+  `${kwh} كيلوواط ساعة (${n} ${n==1?"وحدة":"وحدات"} 5.12 مكدّسة، ${u} مفيدة) 51.2 فولت · 6000 دورة عند 90% DoD و0.5C حتى 70% · سخّان للشحن حتى −20°م · IP65 بعد التكديس · ${kg} كغم · ضمان 10 سنوات · IEC 62619`,
+  `${kwh} kWh (${n} stacked 5.12 kWh module${n>1?"s":""}, ${u} usable) 51.2 V · 6000 cycles at 90% DoD, 0.5C to 70% EOL · heater for charging down to −20 °C · IP65 when stacked · ${kg} kg · 10-year warranty · IEC 62619`));
+ // GB-L Plus high-voltage stack (5.76 kWh modules)
+ [[17,3,171],[23,4,220],[28,5,269],[34,6,318],[40,7,367],[46,8,416],[51,9,465],[57,10,514],[63,11,563],[69,12,612],[74,13,661],[80,14,710]].forEach(([n,q,kg])=>{const v=+(q*57.6).toFixed(1),k=+(q*5.76).toFixed(2);bat(`GB-L${n} Plus`,{volt:v,kwh:k,dod:100,cycles:6000,testDoD:100,testC:0.5,testEOL:70,ip:"IP66",kg,certs:["IEC 62619","IEC 62040","VDE 2510-50","UN38.3"]},
+  `بطارية جهد عالٍ ${v} فولت · ${q} وحدات 5.76 كيلوواط ساعة = ${k} كيلوواط ساعة · 6000 دورة عند 100% DoD و0.5C حتى 70% · IP66 · ${kg} كغم · IEC 62619 وVDE 2510-50 · متوفرة أيضاً بنسخ Lite وUltra`,
+  `High-voltage battery ${v} V · ${q} × 5.76 kWh modules = ${k} kWh · 6000 cycles at 100% DoD, 0.5C to 70% EOL · IP66 · ${kg} kg · IEC 62619, VDE 2510-50 · also sold as Lite and Ultra versions`)});
+ [[8,2,7.2,97],[12,3,10.8,136],[16,4,14.4,175],[20,5,18,214],[24,6,21.6,253]].forEach(([n,q,u,kg])=>{const v=+(q*102.4).toFixed(1),k=+(q*4.096).toFixed(2);bat(`GB-L${n}-Pro`,{volt:v,ah:40,kwh:k,usable:u,cycles:6000,testC:0.5,testEOL:70,ip:"IP65",kg,tmin:-20,tmax:55,certs:["IEC 62619","CE","VDE 2510-50","UN38.3"]},
+  `بطارية جهد عالٍ ${v} فولت مكدّسة بلا كابلات · ${q} وحدات 4 كيلوواط ساعة (${u} مفيدة) · 6000 دورة عند 0.5C حتى 70% · تشحن حتى −20°م · IP65 ومقاومة تآكل C2 · ${kg} كغم · ضمان 10 سنوات`,
+  `High-voltage cable-free stack ${v} V · ${q} × 4 kWh modules (${u} kWh usable) · 6000 cycles at 0.5C to 70% EOL · charges down to −20 °C · IP65, C2 anti-corrosion · ${kg} kg · 10-year warranty`)});
+ // all-in-one wall unit
+ L.push({cat:"kit",brand:"Deye",model:"RW-F5.3-1H3",ds:DE,note:N("انفرتر هجين 5 كيلوواط وبطارية ليثيوم 5.3 كيلوواط ساعة في جهاز جداري واحد · شحن/تفريغ 100 أمبير · 6000 دورة عند 0.5C حتى 80% · ضعف القدرة 10 ثوانٍ · حتى 16 على التوازي · IP65 مع تدفئة حتى −20°م · 71 كغم · IEC 62619",
+  "5 kW hybrid inverter and 5.3 kWh lithium battery in one wall unit · 100 A charge/discharge · 6000 cycles at 0.5C to 80% EOL · 2× peak for 10 s · up to 16 in parallel · IP65 with heating to −20 °C · 71 kg · IEC 62619"),
+  specs:{kitKw:5,invKw:5,batKwh:5.3,panelsN:0,includes:"انفرتر هجين 5 كيلوواط + بطارية ليثيوم 51.2 فولت 5.3 كيلوواط ساعة"}});
+ CONFIG.library.push(...L);
+})();
+
 // AlpSolarr (Ligoo) — official product catalogue 2026-08 (Chinese); no per-model datasheet link, src:"catalog"
 CONFIG.library.push(
  ...[["PULSE S2 8kW",8,120,160,2,"IP21",15.5,2,"10s@120%, 5s@200%"],["PULSE S2 11kW",11,150,220,2,"IP21",15.5,2,"10s@120%, 5s@200%"],
@@ -1482,6 +1568,25 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
+ {ver:"1.06", apk:"2", date:"2026-12-18",
+  ar:{title:"شكراً من القلب للمكتب الذي تواصل معنا وزوّدنا بالنشرات الرسمية لشركة Deye 🙏 وأضفنا 110 موديلات Deye جديدة ⚡",
+   items:[
+    "🙏 شكر خاص للمكتب الذي تواصل معنا وأرسل لنا النشرات الرسمية الكاملة لشركة <b>Deye</b> — تابعوا <a href=\"https://www.facebook.com/share/14xuYcUyv87/\" target=_blank rel=noopener>صفحتهم على فيسبوك</a>.",
+    "⚡ أضفنا <b>110 موديلات Deye جديدة</b> إلى مكتبة المنتجات، فصار مجموع Deye في الموقع 126 منتجاً بمواصفات رسمية.",
+    "🔌 انفرترات: ربط شبكة أحادي وثلاثي الطور من 1 إلى 110 كيلوواط، وأوف قريد OG02، وهجين 48 فولت أحادي وثلاثي الطور حتى 20 كيلوواط، وهجين جهد عالٍ حتى 80 كيلوواط.",
+    "🔋 بطاريات: عائلة SE-F (F5 وF12 وF16 بنسخها Plus وPro وMax وLite)، وSE-G5.1 Pro-B للرفوف، وRW-F10.2، وأبراج AI-W5.1 حتى 30.7 كيلوواط ساعة، وبطاريات الجهد العالي GB-L.",
+    "🧩 جهاز RW-F5.3 الذي يجمع انفرتر 5 كيلوواط وبطارية 5.3 كيلوواط ساعة في قطعة جدارية واحدة.",
+    "📄 كل موديل مرتبط بالنشرة الرسمية من Deye ويمكن مقارنته مع باقي الماركات من صفحة المقارنة."
+   ]},
+  en:{title:"Heartfelt thanks to the office that contacted us with Deye's official brochures 🙏 and 110 new Deye models added ⚡",
+   items:[
+    "🙏 Special thanks to the office that contacted us and sent Deye's full official brochures — follow <a href=\"https://www.facebook.com/share/14xuYcUyv87/\" target=_blank rel=noopener>their Facebook page</a>.",
+    "⚡ <b>110 new Deye models</b> were added to the product library, bringing Deye to 126 products with official specs.",
+    "🔌 Inverters: single- and three-phase on-grid from 1 to 110 kW, OG02 off-grid, 48 V single- and three-phase hybrids up to 20 kW, and high-voltage hybrids up to 80 kW.",
+    "🔋 Batteries: the SE-F family (F5, F12, F16 in Plus, Pro, Max and Lite versions), SE-G5.1 Pro-B rack modules, RW-F10.2, AI-W5.1 stacks up to 30.7 kWh, and GB-L high-voltage batteries.",
+    "🧩 The RW-F5.3 all-in-one: a 5 kW inverter and 5.3 kWh battery in one wall unit.",
+    "📄 Every model links to Deye's official brochure and can be compared with other brands on the compare page."
+   ]}},
  {ver:"1.051", apk:"2", date:"2026-12-18",
   ar:{title:"قسم جديد لفنيي التركيب مع ترتيب حسب النقاط 🔧 وشكراً من القلب إلى دولة مصر 🇪🇬 لتعاون مكتب Teba United بإرساله الكتالوج الكامل لشركة SRNE ⚡ والموقع صار أسرع ويفتح حتى بدون إنترنت",
    items:[
