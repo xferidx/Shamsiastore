@@ -1482,6 +1482,19 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
+ {ver:"1.051", apk:"2", date:"2026-12-18",
+  ar:{title:"⚡ الموقع صار أسرع بكثير ويفتح حتى بدون إنترنت",
+   items:[
+    "⚡ عند فتح الموقع مرة ثانية يظهر خلال أقل من نصف ثانية بدل 3 ثوانٍ، لأن ملفات الموقع والشعارات تُحفظ على جهازك.",
+    "📴 بعد أول زيارة يفتح الموقع حتى بدون إنترنت، وتظهر المنتجات والشركات المحفوظة، ثم تتحدّث تلقائياً عند عودة الاتصال.",
+    "🔄 التحديثات الجديدة تصلك تلقائياً عند الاتصال بالإنترنت، دون الحاجة لمسح أي بيانات.",
+    "🛠️ إذا لم تعمل الصفحة بشكل صحيح يظهر زر «🔄 مسح وإعادة التحميل» في أسفل الشاشة، يمسح النسخة المحفوظة ويحمّل الموقع من جديد."]},
+  en:{title:"⚡ The site is much faster and even opens without internet",
+   items:[
+    "⚡ Opening the site again now takes under half a second instead of 3 seconds, because the site's files and logos are kept on your device.",
+    "📴 After your first visit the site opens even without internet, showing saved products and companies, and updates by itself when you're back online.",
+    "🔄 New updates reach you automatically when you're online, with no need to clear any data.",
+    "🛠️ If the page doesn't work properly, a “🔄 Reset & reload” button appears at the bottom of the screen; it clears the saved copy and loads the site fresh."]}},
  {ver:"1.05", apk:"2", date:"2026-12-17",
   ar:{title:"قسم جديد لفنيي التركيب مع ترتيب حسب النقاط 🔧 وشكراً من القلب إلى دولة مصر 🇪🇬 لتعاون مكتب Teba United بإرساله الكتالوج الكامل لشركة SRNE",
    items:[
