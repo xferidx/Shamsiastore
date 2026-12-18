@@ -1483,20 +1483,7 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
  {ver:"1.051", apk:"2", date:"2026-12-18",
-  ar:{title:"⚡ الموقع صار أسرع بكثير ويفتح حتى بدون إنترنت",
-   items:[
-    "⚡ عند فتح الموقع مرة ثانية يظهر خلال أقل من نصف ثانية بدل 3 ثوانٍ، لأن ملفات الموقع والشعارات تُحفظ على جهازك.",
-    "📴 بعد أول زيارة يفتح الموقع حتى بدون إنترنت، وتظهر المنتجات والشركات المحفوظة، ثم تتحدّث تلقائياً عند عودة الاتصال.",
-    "🔄 التحديثات الجديدة تصلك تلقائياً عند الاتصال بالإنترنت، دون الحاجة لمسح أي بيانات.",
-    "🛠️ إذا لم تعمل الصفحة بشكل صحيح يظهر زر «🔄 مسح وإعادة التحميل» في أسفل الشاشة، يمسح النسخة المحفوظة ويحمّل الموقع من جديد."]},
-  en:{title:"⚡ The site is much faster and even opens without internet",
-   items:[
-    "⚡ Opening the site again now takes under half a second instead of 3 seconds, because the site's files and logos are kept on your device.",
-    "📴 After your first visit the site opens even without internet, showing saved products and companies, and updates by itself when you're back online.",
-    "🔄 New updates reach you automatically when you're online, with no need to clear any data.",
-    "🛠️ If the page doesn't work properly, a “🔄 Reset & reload” button appears at the bottom of the screen; it clears the saved copy and loads the site fresh."]}},
- {ver:"1.05", apk:"2", date:"2026-12-17",
-  ar:{title:"قسم جديد لفنيي التركيب مع ترتيب حسب النقاط 🔧 وشكراً من القلب إلى دولة مصر 🇪🇬 لتعاون مكتب Teba United بإرساله الكتالوج الكامل لشركة SRNE",
+  ar:{title:"قسم جديد لفنيي التركيب مع ترتيب حسب النقاط 🔧 وشكراً من القلب إلى دولة مصر 🇪🇬 لتعاون مكتب Teba United بإرساله الكتالوج الكامل لشركة SRNE ⚡ والموقع صار أسرع ويفتح حتى بدون إنترنت",
    items:[
     "🔧 صفحة جديدة <b>«فنيو التركيب»</b> منفصلة عن دليل الشركات، والفنيون فيها مرتّبون من رقم 1 نزولاً حسب نقاط ملفهم (من 100).",
     "🏅 النقاط تأتي من: الصورة الشخصية، وصور الأعمال المنفّذة، وسنوات الخبرة (1 و3 و5 و7+)، والمحافظات، والمهارات، ونبذة عن الفني، وتوثيق الهوية من الإدارة، وشهادة التدريب، وتقييمات الزبائن.",
@@ -1507,8 +1494,12 @@ CONFIG.whatsNew = [
     "📤 زر <b>«مشاركة الملف»</b> في صفحة كل فني يرسل ملفه إلى واتساب وفيسبوك وغيرها، مع مجموع نقاطه وترتيبه ورابط صفحته. وصورة الفني أصبحت أكبر وتُفتح بحجم كامل عند الضغط عليها.",
     "👁️ الزبائن يرون مجموع نقاط الفني فقط، وتفاصيل النقاط بنداً بنداً تظهر للفني نفسه في «حسابي».",
     "🤝 نشكر شركة <b>Teba United</b>، الموزع الرسمي لـ SRNE في مصر، على تواصلها معنا وتزويدنا بكتالوجات SRNE الرسمية. <a href=\"https://www.facebook.com/share/19mDCCSbyP/\" target=_blank rel=noopener>صفحة Teba United على فيسبوك</a>",
-    "📦 أضفنا <b>86 موديل SRNE جديد</b> من الكتالوجات الرسمية: 48 انفرتر (هجين ومنفصل، أحادي وثلاثي الطور من 1 إلى 60 كيلوواط)، و33 بطارية (من 2.56 كيلوواط ساعة للمنازل حتى 209 كيلوواط ساعة للمشاريع التجارية)، و5 منظومات متكاملة."]},
-  en:{title:"A new installers section ranked by points 🔧 and heartfelt thanks to Egypt 🇪🇬 and the Teba United office for sending SRNE's full catalogue",
+    "📦 أضفنا <b>86 موديل SRNE جديد</b> من الكتالوجات الرسمية: 48 انفرتر (هجين ومنفصل، أحادي وثلاثي الطور من 1 إلى 60 كيلوواط)، و33 بطارية (من 2.56 كيلوواط ساعة للمنازل حتى 209 كيلوواط ساعة للمشاريع التجارية)، و5 منظومات متكاملة.",
+    "⚡ عند فتح الموقع مرة ثانية يظهر خلال أقل من نصف ثانية بدل 3 ثوانٍ، لأن ملفات الموقع والشعارات تُحفظ على جهازك.",
+    "📴 بعد أول زيارة يفتح الموقع حتى بدون إنترنت، وتظهر المنتجات والشركات المحفوظة، ثم تتحدّث تلقائياً عند عودة الاتصال.",
+    "🔄 التحديثات الجديدة تصلك تلقائياً عند الاتصال بالإنترنت، دون الحاجة لمسح أي بيانات.",
+    "🛠️ إذا لم تعمل الصفحة بشكل صحيح يظهر زر «🔄 مسح وإعادة التحميل» في أسفل الشاشة، يمسح النسخة المحفوظة ويحمّل الموقع من جديد."]},
+  en:{title:"A new installers section ranked by points 🔧 and heartfelt thanks to Egypt 🇪🇬 and the Teba United office for sending SRNE's full catalogue ⚡ and the site is now faster and opens even without internet",
    items:[
     "🔧 A new <b>Installers</b> page, separate from the companies directory, with installers ranked from number 1 down by their profile points (out of 100).",
     "🏅 Points come from: profile photo, photos of work done, years of experience (1, 3, 5, 7+), provinces, skills, a short bio, ID verified by the admin, a training certificate and customer ratings.",
@@ -1519,7 +1510,11 @@ CONFIG.whatsNew = [
     "📤 A <b>Share profile</b> button on every installer page sends the profile to WhatsApp, Facebook and other apps, with total points, rank and the profile link. The installer photo is now larger and opens full size when tapped.",
     "👁️ Customers see only an installer's total points; the item-by-item breakdown shows only to the installer in “My account”.",
     "🤝 Thank you to <b>Teba United</b>, the official SRNE distributor in Egypt, for contacting us and sending SRNE's official catalogues. <a href=\"https://www.facebook.com/share/19mDCCSbyP/\" target=_blank rel=noopener>Teba United on Facebook</a>",
-    "📦 We added <b>86 new SRNE models</b> from the official catalogues: 48 inverters (hybrid and off-grid, single- and three-phase, 1 to 60 kW), 33 batteries (from 2.56 kWh for homes up to 209 kWh for commercial projects) and 5 all-in-one systems."]}},
+    "📦 We added <b>86 new SRNE models</b> from the official catalogues: 48 inverters (hybrid and off-grid, single- and three-phase, 1 to 60 kW), 33 batteries (from 2.56 kWh for homes up to 209 kWh for commercial projects) and 5 all-in-one systems.",
+    "⚡ Opening the site again now takes under half a second instead of 3 seconds, because the site's files and logos are kept on your device.",
+    "📴 After your first visit the site opens even without internet, showing saved products and companies, and updates by itself when you're back online.",
+    "🔄 New updates reach you automatically when you're online, with no need to clear any data.",
+    "🛠️ If the page doesn't work properly, a “🔄 Reset & reload” button appears at the bottom of the screen; it clears the saved copy and loads the site fresh."]}},
  {ver:"1.04", apk:"2", date:"2026-12-16",
   ar:{title:"شكراً Livoltek — تشكيلتها الكاملة وقسم جديد لشواحن السيارات الكهربائية",
    items:[
