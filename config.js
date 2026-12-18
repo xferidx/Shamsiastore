@@ -1377,7 +1377,7 @@ function validate(set, v, peers = []) {
 
   if (set === "inverter") {
     const kw = n("kw");
-    if (tg("ph1") && ok("kw") && kw > 15) E("kw", "العاكس أحادي الطور لا يتجاوز ~15 كيلوواط", "Single-phase inverters do not exceed ~15 kW");
+    if (tg("ph1") && ok("kw") && kw > 25) E("kw", "العاكس أحادي الطور لا يتجاوز ~25 كيلوواط", "Single-phase inverters do not exceed ~25 kW");
     if (tg("ph3") && ok("kw") && kw < 5) W("kw", "ثلاثي الطور عادةً 10 كيلوواط فأكثر", "Three-phase units are usually 10 kW or more");
     if (ok("phase") && ((tg("ph1") && !tg("ph3") && v.phase === "3") || (tg("ph3") && !tg("ph1") && v.phase === "1"))) E("phase", "الطور لا يطابق النوع المختار", "Phase does not match the selected type");
     if (ok("itype") && ((tg("hybrid") && !tg("ongrid") && !tg("offgrid") && v.itype === "ongrid") || (tg("ongrid") && !tg("hybrid") && !tg("offgrid") && v.itype === "offgrid"))) E("itype", "النوع لا يطابق التصنيف المختار", "Type does not match the selected category");
