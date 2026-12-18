@@ -1569,18 +1569,18 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
  {ver:"1.06", apk:"2", date:"2026-12-18",
-  ar:{title:"شكراً من القلب للمكتب الذي تواصل معنا وزوّدنا بالنشرات الرسمية لشركة Deye 🙏 وأضفنا 110 موديلات Deye جديدة ⚡",
+  ar:{title:"شكراً من القلب لمكتب «آن» الذي تواصل معنا وزوّدنا بالنشرات الرسمية لشركة Deye 🙏 وأضفنا 110 موديلات Deye جديدة ⚡",
    items:[
-    "🙏 شكر خاص للمكتب الذي تواصل معنا وأرسل لنا النشرات الرسمية الكاملة لشركة <b>Deye</b> — تابعوا <a href=\"https://www.facebook.com/share/14xuYcUyv87/\" target=_blank rel=noopener>صفحتهم على فيسبوك</a>.",
+    "🙏 شكر خاص لمكتب <b>«آن»</b> الذي تواصل معنا وأرسل لنا النشرات الرسمية الكاملة لشركة <b>Deye</b> — تابعوا <a href=\"https://www.facebook.com/share/14xuYcUyv87/\" target=_blank rel=noopener>صفحتهم على فيسبوك</a>.",
     "⚡ أضفنا <b>110 موديلات Deye جديدة</b> إلى مكتبة المنتجات، فصار مجموع Deye في الموقع 126 منتجاً بمواصفات رسمية.",
     "🔌 انفرترات: ربط شبكة أحادي وثلاثي الطور من 1 إلى 110 كيلوواط، وأوف قريد OG02، وهجين 48 فولت أحادي وثلاثي الطور حتى 20 كيلوواط، وهجين جهد عالٍ حتى 80 كيلوواط.",
     "🔋 بطاريات: عائلة SE-F (F5 وF12 وF16 بنسخها Plus وPro وMax وLite)، وSE-G5.1 Pro-B للرفوف، وRW-F10.2، وأبراج AI-W5.1 حتى 30.7 كيلوواط ساعة، وبطاريات الجهد العالي GB-L.",
     "🧩 جهاز RW-F5.3 الذي يجمع انفرتر 5 كيلوواط وبطارية 5.3 كيلوواط ساعة في قطعة جدارية واحدة.",
     "📄 كل موديل مرتبط بالنشرة الرسمية من Deye ويمكن مقارنته مع باقي الماركات من صفحة المقارنة."
    ]},
-  en:{title:"Heartfelt thanks to the office that contacted us with Deye's official brochures 🙏 and 110 new Deye models added ⚡",
+  en:{title:"Heartfelt thanks to the Ann office (آن) that contacted us with Deye's official brochures 🙏 and 110 new Deye models added ⚡",
    items:[
-    "🙏 Special thanks to the office that contacted us and sent Deye's full official brochures — follow <a href=\"https://www.facebook.com/share/14xuYcUyv87/\" target=_blank rel=noopener>their Facebook page</a>.",
+    "🙏 Special thanks to the <b>Ann office (آن)</b> that contacted us and sent Deye's full official brochures — follow <a href=\"https://www.facebook.com/share/14xuYcUyv87/\" target=_blank rel=noopener>their Facebook page</a>.",
     "⚡ <b>110 new Deye models</b> were added to the product library, bringing Deye to 126 products with official specs.",
     "🔌 Inverters: single- and three-phase on-grid from 1 to 110 kW, OG02 off-grid, 48 V single- and three-phase hybrids up to 20 kW, and high-voltage hybrids up to 80 kW.",
     "🔋 Batteries: the SE-F family (F5, F12, F16 in Plus, Pro, Max and Lite versions), SE-G5.1 Pro-B rack modules, RW-F10.2, AI-W5.1 stacks up to 30.7 kWh, and GB-L high-voltage batteries.",
