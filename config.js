@@ -1568,24 +1568,32 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
- {ver:"1.06", apk:"2", date:"2026-12-18",
-  ar:{title:"شكراً من القلب لمكتب «آن» الذي تواصل معنا وزوّدنا بالنشرات الرسمية لشركة Deye 🙏 وأضفنا 110 موديلات Deye جديدة ⚡",
+ {ver:"1.061", apk:"2", date:"2026-12-19",
+  ar:{title:"شكراً من القلب لمكتب «آن» الذي تواصل معنا وزوّدنا بالنشرات الرسمية لشركة Deye 🙏 وأضفنا 110 موديلات Deye جديدة ⚡ والحاسبة صارت تختار عدد البطاريات وتحسب المولّدة 🔋",
    items:[
     "🙏 شكر خاص لمكتب <b>«آن»</b> الذي تواصل معنا وأرسل لنا النشرات الرسمية الكاملة لشركة <b>Deye</b> — تابعوا <a href=\"https://www.facebook.com/share/14xuYcUyv87/\" target=_blank rel=noopener>صفحتهم على فيسبوك</a>.",
     "⚡ أضفنا <b>110 موديلات Deye جديدة</b> إلى مكتبة المنتجات، فصار مجموع Deye في الموقع 126 منتجاً بمواصفات رسمية.",
     "🔌 انفرترات: ربط شبكة أحادي وثلاثي الطور من 1 إلى 110 كيلوواط، وأوف قريد OG02، وهجين 48 فولت أحادي وثلاثي الطور حتى 20 كيلوواط، وهجين جهد عالٍ حتى 80 كيلوواط.",
     "🔋 بطاريات: عائلة SE-F (F5 وF12 وF16 بنسخها Plus وPro وMax وLite)، وSE-G5.1 Pro-B للرفوف، وRW-F10.2، وأبراج AI-W5.1 حتى 30.7 كيلوواط ساعة، وبطاريات الجهد العالي GB-L.",
     "🧩 جهاز RW-F5.3 الذي يجمع انفرتر 5 كيلوواط وبطارية 5.3 كيلوواط ساعة في قطعة جدارية واحدة.",
-    "📄 كل موديل مرتبط بالنشرة الرسمية من Deye ويمكن مقارنته مع باقي الماركات من صفحة المقارنة."
+    "📄 كل موديل مرتبط بالنشرة الرسمية من Deye ويمكن مقارنته مع باقي الماركات من صفحة المقارنة.",
+    "🔋 <b>الحاسبة: اختر عدد البطاريات</b> (من 1 إلى 16) وسعة الواحدة، فيتغيّر رسم نسبة الشحن والجدول مباشرة. وتحت المنظومة المقترحة زر «شاهد هذا العدد في الرسم».",
+    "📋 جدول المقارنة صار يقارن عددك مع بطارية أقل وبطارية أكثر، وتيار الشحن من الكهرباء صار حتى 600 أمبير للمشاريع الكبيرة.",
+    "🛢️ قسم جديد للمولّدة: الحجم المناسب (kVA) لتشغيل البيت وشحن البطاريات أو للشحن فقط، والمدة حتى تمتلئ البطاريات، وطريقة الربط الصحيحة.",
+    "💡 وجواب سؤال «هل البطاريات تخفّف فاتورة الوطنية؟»: كم تنتج ألواحك شهرياً وكم تغطي من استهلاكك، وكيف تضبط الانفرتر على وضع SBU."
    ]},
-  en:{title:"Heartfelt thanks to the Ann office (آن) that contacted us with Deye's official brochures 🙏 and 110 new Deye models added ⚡",
+  en:{title:"Heartfelt thanks to the Ann office (آن) that contacted us with Deye's official brochures 🙏 and 110 new Deye models added ⚡ and the calculator now picks the number of batteries and sizes a generator 🔋",
    items:[
     "🙏 Special thanks to the <b>Ann office (آن)</b> that contacted us and sent Deye's full official brochures — follow <a href=\"https://www.facebook.com/share/14xuYcUyv87/\" target=_blank rel=noopener>their Facebook page</a>.",
     "⚡ <b>110 new Deye models</b> were added to the product library, bringing Deye to 126 products with official specs.",
     "🔌 Inverters: single- and three-phase on-grid from 1 to 110 kW, OG02 off-grid, 48 V single- and three-phase hybrids up to 20 kW, and high-voltage hybrids up to 80 kW.",
     "🔋 Batteries: the SE-F family (F5, F12, F16 in Plus, Pro, Max and Lite versions), SE-G5.1 Pro-B rack modules, RW-F10.2, AI-W5.1 stacks up to 30.7 kWh, and GB-L high-voltage batteries.",
     "🧩 The RW-F5.3 all-in-one: a 5 kW inverter and 5.3 kWh battery in one wall unit.",
-    "📄 Every model links to Deye's official brochure and can be compared with other brands on the compare page."
+    "📄 Every model links to Deye's official brochure and can be compared with other brands on the compare page.",
+    "🔋 <b>Calculator: choose the number of batteries</b> (1 to 16) and the size of each, and the charge chart and table update right away. Under the suggested system, a «See this count on the chart» button.",
+    "📋 The comparison table now compares your count with one fewer and one more battery, and grid charging current goes up to 600 A for large projects.",
+    "🛢️ A new generator section: the right size (kVA) to run the house and charge the batteries or to charge only, the time to refill the batteries, and how to wire it safely.",
+    "💡 And an answer to «Do batteries lower the grid bill?»: how much your panels make per month, what share of your use they cover, and how to set the inverter to SBU mode."
    ]}},
  {ver:"1.051", apk:"2", date:"2026-12-18",
   ar:{title:"قسم جديد لفنيي التركيب مع ترتيب حسب النقاط 🔧 وشكراً من القلب إلى دولة مصر 🇪🇬 لتعاون مكتب Teba United بإرساله الكتالوج الكامل لشركة SRNE ⚡ والموقع صار أسرع ويفتح حتى بدون إنترنت",
