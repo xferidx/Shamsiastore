@@ -1568,8 +1568,8 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
- {ver:"1.062", apk:"2", date:"2026-12-19",
-  ar:{title:"شكراً من القلب لمكتب «آن» الذي تواصل معنا وزوّدنا بالنشرات الرسمية لشركة Deye 🙏 وأضفنا 110 موديلات Deye جديدة ⚡ والحاسبة صارت تختار عدد البطاريات والانفرترات وتحسب فاتورة الوطنية بالدينار 🔋",
+ {ver:"1.063", apk:"2", date:"2026-12-20",
+  ar:{title:"شكراً من القلب لمكتب «آن» الذي تواصل معنا وزوّدنا بالنشرات الرسمية لشركة Deye 🙏 وأضفنا 110 موديلات Deye جديدة ⚡ والحاسبة صارت تختار عدد البطاريات والانفرترات وتحسب فاتورة الوطنية بالدينار 🔋 وسلة مشتريات جديدة تجمع منتجاتك وترسلها للتجار عبر واتساب 🛒",
    items:[
     "🙏 شكر خاص لمكتب <b>«آن»</b> الذي تواصل معنا وأرسل لنا النشرات الرسمية الكاملة لشركة <b>Deye</b> — تابعوا <a href=\"https://www.facebook.com/share/14xuYcUyv87/\" target=_blank rel=noopener>صفحتهم على فيسبوك</a>.",
     "⚡ أضفنا <b>110 موديلات Deye جديدة</b> إلى مكتبة المنتجات، فصار مجموع Deye في الموقع 126 منتجاً بمواصفات رسمية.",
@@ -1583,9 +1583,12 @@ CONFIG.whatsNew = [
     "🔗 <b>عدد الانفرترات على التوازي</b>: تيار الشحن صار لكل انفرتر، وانفرتران يجمعان تيار الشحن (مثلاً 2 × 350 = 700 أمبير) حتى تمتلئ البطاريات في ساعات الكهرباء.",
     "🌡️ هل تيار الشحن آمن؟ الحاسبة تقارنه بسعة بطارياتك (0.3C و0.5C) وتنصح بضبط الانفرتر على 80–90% من أقصى تياره في الصيف.",
     "🧾 <b>فاتورة الوطنية بالدينار</b> حسب الشرائح المنزلية أو التجارية: قبل المنظومة، ومع البطاريات فقط، ومع الألواح. وشرح أن 350 أمبير على 48 فولت تساوي حوالي 86 أمبير فقط على 220 فولت.",
-    "🛢️ والمولّدة الخاصة لشحن البطاريات لا تستحق غالباً (ديزل وصيانة غالية): الأفضل بطارية إضافية أو انفرتر ثانٍ أو ألواح أكثر."
+    "🛢️ والمولّدة الخاصة لشحن البطاريات لا تستحق غالباً (ديزل وصيانة غالية): الأفضل بطارية إضافية أو انفرتر ثانٍ أو ألواح أكثر.",
+    "🛒 <b>سلة المشتريات</b>: أضف المنتجات بزر 🛒 من صفحة المنتجات أو صفحة المنتج أو من نتيجة الحاسبة (بالعدد المقترح)، وغيّر الكمية وشاهد المجموع الكلي بالدينار.",
+    "💬 السلة مقسّمة حسب التاجر، ولكل تاجر زر واتساب يرسل له منتجاته مع الأسعار والروابط، وزر لمشاركة السلة كاملة مع أي شخص.",
+    "🔧 ملاحظة واضحة: الأسعار للمنتجات فقط، وسعر التركيب متغيّر حسب الفني والمحافظة والسطح والمسافة. السلة محفوظة على جهازك."
    ]},
-  en:{title:"Heartfelt thanks to the Ann office (آن) that contacted us with Deye's official brochures 🙏 and 110 new Deye models added ⚡ and the calculator now picks the number of batteries and inverters and works out the grid bill in dinars 🔋",
+  en:{title:"Heartfelt thanks to the Ann office (آن) that contacted us with Deye's official brochures 🙏 and 110 new Deye models added ⚡ and the calculator now picks the number of batteries and inverters and works out the grid bill in dinars 🔋 and a new basket that totals your products and sends them to dealers on WhatsApp 🛒",
    items:[
     "🙏 Special thanks to the <b>Ann office (آن)</b> that contacted us and sent Deye's full official brochures — follow <a href=\"https://www.facebook.com/share/14xuYcUyv87/\" target=_blank rel=noopener>their Facebook page</a>.",
     "⚡ <b>110 new Deye models</b> were added to the product library, bringing Deye to 126 products with official specs.",
@@ -1599,7 +1602,10 @@ CONFIG.whatsNew = [
     "🔗 <b>Number of inverters in parallel</b>: charge current is now per inverter, and two inverters add their charging (e.g. 2 × 350 = 700 A) so the batteries refill during grid hours.",
     "🌡️ Is the charge current safe? The calculator compares it with your battery capacity (0.3C and 0.5C) and advises setting the inverter to 80–90% of its maximum in summer.",
     "🧾 <b>The grid bill in dinars</b> by home or commercial bands: before the system, with batteries only, and with panels. Plus why 350 A at 48 V is only about 86 A at 220 V.",
-    "🛢️ And a private generator to charge batteries is rarely worth it (diesel and maintenance are expensive): one more battery, a second inverter or more panels is better."
+    "🛢️ And a private generator to charge batteries is rarely worth it (diesel and maintenance are expensive): one more battery, a second inverter or more panels is better.",
+    "🛒 <b>Basket</b>: add products with the 🛒 button on the products page, a product page or the calculator result (with the suggested count), change quantities and see the grand total in dinars.",
+    "💬 The basket is split by dealer, each with a WhatsApp button that sends them their products with prices and links, plus a button to share the whole basket with anyone.",
+    "🔧 A clear note: prices are for the products only, and installation price varies with the installer, province, roof and distance. The basket is saved on your device."
    ]}},
  {ver:"1.051", apk:"2", date:"2026-12-18",
   ar:{title:"قسم جديد لفنيي التركيب مع ترتيب حسب النقاط 🔧 وشكراً من القلب إلى دولة مصر 🇪🇬 لتعاون مكتب Teba United بإرساله الكتالوج الكامل لشركة SRNE ⚡ والموقع صار أسرع ويفتح حتى بدون إنترنت",
