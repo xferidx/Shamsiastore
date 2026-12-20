@@ -4,7 +4,7 @@
 <title>سوق الطاقة الشمسية في العراق | Iraq Solar Market</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b4f" id="tcm"><script>setTcm()</script>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=173">
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=174">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سوق الطاقة الشمسية">
 <style>
@@ -329,7 +329,7 @@ small.warn{color:#9a6700;opacity:1}
 .pcc{font-size:13px;font-weight:700;color:#1e7a57}
 .pcp{font-size:18px;font-weight:900;color:#b7791f;margin-top:2px}.pcp small{font-size:12px}
 .pco{font-size:11.5px;color:var(--mut,#5b6b64);line-height:1.35}
-.pcf{display:flex;gap:5px;width:100%;margin-top:auto;padding-top:6px;align-items:center}.pcf .wa{flex:1;padding:7px 4px;font-size:14px;text-align:center}
+.pcf{display:flex;gap:5px;width:100%;margin-top:auto;padding-top:6px;align-items:center}.pcf{flex-wrap:wrap;justify-content:center}.pcf .wa{flex:1 1 100%;padding:8px 4px;font-size:14px;text-align:center;white-space:nowrap}
 .pcx{padding:6px 10px;border-radius:10px}.pck.on{background:#0b6b4f;color:#fff}
 #cfab{position:fixed;z-index:24;inset-inline-start:14px;bottom:calc(92px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:99px;border:0;background:#0b6b4f;color:#fff;font:inherit;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}#cfab small{font-weight:600;opacity:.9;direction:ltr}#cfab[hidden]{display:none}
 .cart h2 small{font-size:.6em;opacity:.7}.ctg{border:1px solid var(--bd);border-radius:16px;padding:10px;margin:10px 0}.cth{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:6px}.cth>span:last-child{font-weight:800;direction:ltr}
@@ -1019,7 +1019,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=173"></script>
+<script src="config.js?v=174"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}try{db.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(_){}}catch(e){fbErr=e.message}
