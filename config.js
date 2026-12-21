@@ -982,6 +982,12 @@ CONFIG.library.push(...[["SR-SF05B-Pro",100,5.12,70,100,120,6000,46],["SR-SF10B-
  CONFIG.library.push(...L);
 })();
 
+// Zetara Power (Shenzhen Zetara Power System) — official spec sheet ZTLB16KA2 V1.0 and TÜV Rheinland CB certificates, sent by Zetara in 2026-12 (hosted in docs/zetara/).
+CONFIG.library.push({ cat:"battery", brand:"Zetara", model:"ZTLB16KA2", alias:"ZTLB16KA2 51.2V 314Ah", src:"catalog",
+  ds:"https://xferidx.github.io/Shamsiastore/docs/zetara/ZTLB16KA2-Battery-Spec-V1.0.pdf",
+  note:{ ar:"ليثيوم LFP بخلايا 314 أمبير-ساعة من صنع Zetara نفسها (LFP71173207-314Ah) · 16 كيلوواط ساعة 51.2 فولت · شحن وتفريغ مستمر حتى 200 أمبير (الشحن الموصى 100 أمبير) · أكثر من 10000 دورة عند 0.5C و80% DoD · عمر تصميمي أكثر من 15 سنة · شحن 0…50°م وتفريغ −20…55°م · BMS من صنع الشركة مع شاشة LCD ‏4.3 إنش واتصال CAN وRS485 (WiFi/بلوتوث اختياري) · أرضية بعجلات · 116 كغم · خلايا الشركة حاصلة على IEC 62619 من TÜV Rheinland (شهادة CB رقم JPTUV-171309)، وأنظمة البطاريات عالية الجهد 314Ah على IEC 62619 (JPTUV-174471)",
+        en:"LFP with 314 Ah cells made by Zetara itself (LFP71173207-314Ah) · 16 kWh at 51.2 V · up to 200 A continuous charge and discharge (100 A recommended charge) · over 10,000 cycles at 0.5C and 80% DoD · design life over 15 years · charge 0…50 °C, discharge −20…55 °C · in-house BMS with a 4.3-inch LCD and CAN and RS485 (WiFi/Bluetooth optional) · floor-standing on wheels · 116 kg · Zetara's cells hold IEC 62619 from TÜV Rheinland (CB certificate JPTUV-171309), and its 314Ah high-voltage battery systems hold IEC 62619 (JPTUV-174471)" },
+  specs:{ chem:"LFP", cellMaker:["other"], cellModel:"Zetara LFP71173207-314Ah", volt:51.2, ah:314, kwh:16.08, contChg:200, contDis:200, maxA:200, cycles:10000, testDoD:80, testC:0.5, kg:116, tmin:-20, tmax:55, comm:["CAN","RS485"], cooling:"natural" } });
 // AlpSolarr (Ligoo) — official product catalogue 2026-08 (Chinese); no per-model datasheet link, src:"catalog"
 CONFIG.library.push(
  ...[["PULSE S2 8kW",8,120,160,2,"IP21",15.5,2,"10s@120%, 5s@200%"],["PULSE S2 11kW",11,150,220,2,"IP21",15.5,2,"10s@120%, 5s@200%"],
@@ -1562,12 +1568,29 @@ service cloud.firestore {
 /* Official brand logos (folder blogo/). The home page "brands in our database" section counts CONFIG.library live,
    so new models and brands show up there by themselves. A brand with no logo here shows its name instead.
    Add a logo: put the file in blogo/ and add "Brand":"file" below. Brands in brandLogoDark have white logos and get a dark tile. */
-CONFIG.brandLogos = {"AIKO":"aiko.svg", "AlpSolarr":"alpsolarr.webp", "BasenGreen":"basengreen.webp", "Better Energy":"better-energy.webp", "Chisage":"chisage.webp", "Deye":"deye.svg", "Dyness":"dyness.svg", "EVE":"eve.webp", "Felicity":"felicity.webp", "GoodWe":"goodwe.svg", "Growatt":"growatt.webp", "Hithium":"hithium.svg", "Horizon":"horizon.svg", "Jinko":"jinko.webp", "LVTOPSUN":"lvtopsun.webp", "Livoltek":"livoltek.webp", "Longi":"longi.svg", "Must":"must.webp", "Philadelphia Solar":"philadelphia-solar.webp", "Pylontech":"pylontech.svg", "SRNE":"srne.webp", "Sako":"sako.webp", "Sofar":"sofar.svg", "Solax":"solax.webp", "Solis":"solis.webp", "Sungrow":"sungrow.svg", "iTel":"itel.svg"};
+CONFIG.brandLogos = {"AIKO":"aiko.svg", "AlpSolarr":"alpsolarr.webp", "BasenGreen":"basengreen.webp", "Better Energy":"better-energy.webp", "Chisage":"chisage.webp", "Deye":"deye.svg", "Zetara":"zetara.webp", "Dyness":"dyness.svg", "EVE":"eve.webp", "Felicity":"felicity.webp", "GoodWe":"goodwe.svg", "Growatt":"growatt.webp", "Hithium":"hithium.svg", "Horizon":"horizon.svg", "Jinko":"jinko.webp", "LVTOPSUN":"lvtopsun.webp", "Livoltek":"livoltek.webp", "Longi":"longi.svg", "Must":"must.webp", "Philadelphia Solar":"philadelphia-solar.webp", "Pylontech":"pylontech.svg", "SRNE":"srne.webp", "Sako":"sako.webp", "Sofar":"sofar.svg", "Solax":"solax.webp", "Solis":"solis.webp", "Sungrow":"sungrow.svg", "iTel":"itel.svg"};
 CONFIG.brandLogoDark = ["Philadelphia Solar"];
 /* ===== WHAT'S NEW — one entry per update, newest FIRST =====
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
+ {ver:"1.07", apk:"2", date:"2026-12-21",
+  ar:{title:"شكراً من القلب لشركة Zetara Power 🔋 على تزويدنا بكتالوجاتها وشهاداتها الرسمية — مصنّع بطاريات ليثيوم بمخزون في بغداد وأربيل وفريق هندسي صيني في العراق 🇮🇶",
+   items:[
+    "🙏 شكر خاص لشركة <b>Zetara Power</b> على تواصلها معنا وتزويدنا بالمواصفات الرسمية وشهادات الفحص لمنتجاتها — تابعوا <a href=\"https://www.facebook.com/share/1986L5tXba/\" target=_blank rel=noopener>صفحة Zetara Power على فيسبوك</a>.",
+    "🏭 Zetara مصنّع لبطاريات الليثيوم لتخزين الطاقة: لديها خطوط إنتاج خاصة بخلايا البطاريات، وتطوّر وتصنّع نظام BMS بنفسها.",
+    "🇮🇶 لديها <b>مخزون محلي في بغداد وأربيل</b>، و<b>فريق هندسي صيني مقيم في العراق</b> للدعم الفني وخدمات ما بعد البيع.",
+    "🔋 أضفنا بطارية <b>Zetara ZTLB16KA2</b>: ‏16 كيلوواط ساعة 51.2 فولت بخلايا 314 أمبير-ساعة من صنع الشركة، شحن وتفريغ حتى 200 أمبير، وأكثر من 10000 دورة عند 0.5C و80% DoD، مع شاشة LCD واتصال CAN وRS485.",
+    "📜 خلايا Zetara حاصلة على <b>IEC 62619</b> من TÜV Rheinland (شهادة CB)، والمواصفات والشهادات متاحة في صفحة المنتج."
+   ]},
+  en:{title:"Heartfelt thanks to Zetara Power 🔋 for its official catalogues and certificates — a lithium battery maker with stock in Baghdad and Erbil and a Chinese engineering team in Iraq 🇮🇶",
+   items:[
+    "🙏 Special thanks to <b>Zetara Power</b> for reaching out and sending the official specs and test certificates of its products — follow <a href=\"https://www.facebook.com/share/1986L5tXba/\" target=_blank rel=noopener>Zetara Power on Facebook</a>.",
+    "🏭 Zetara makes lithium batteries for energy storage: it runs its own battery-cell production lines and designs and builds its own BMS.",
+    "🇮🇶 It has <b>local stock in Baghdad and Erbil</b> and a <b>Chinese engineering team based in Iraq</b> for technical support and after-sales service.",
+    "🔋 Added the <b>Zetara ZTLB16KA2</b>: 16 kWh at 51.2 V with the company's own 314 Ah cells, up to 200 A charge and discharge, over 10,000 cycles at 0.5C and 80% DoD, with an LCD screen and CAN and RS485.",
+    "📜 Zetara's cells hold <b>IEC 62619</b> from TÜV Rheinland (CB certificate); the specs and certificates are on the product page."
+   ]}},
  {ver:"1.063", apk:"2", date:"2026-12-20",
   ar:{title:"شكراً من القلب لمكتب «آن» الذي تواصل معنا وزوّدنا بالنشرات الرسمية لشركة Deye 🙏 وأضفنا 110 موديلات Deye جديدة ⚡ والحاسبة صارت تختار عدد البطاريات والانفرترات وتحسب فاتورة الوطنية بالدينار 🔋 وسلة مشتريات جديدة تجمع منتجاتك وترسلها للتجار عبر واتساب 🛒",
    items:[
