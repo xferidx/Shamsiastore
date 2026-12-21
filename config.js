@@ -1577,22 +1577,24 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
- {ver:"1.07", apk:"2", date:"2026-12-21",
-  ar:{title:"شكراً من القلب لشركة Zetara Power 🔋 على تزويدنا بكتالوجاتها وشهاداتها الرسمية — مصنّع بطاريات ليثيوم بمخزون في بغداد وأربيل وفريق هندسي صيني في العراق 🇮🇶",
+ {ver:"1.071", apk:"2", date:"2026-12-21",
+  ar:{title:"شكراً من القلب لشركة Zetara Power 🔋 على تزويدنا بكتالوجاتها وشهاداتها الرسمية — مصنّع بطاريات ليثيوم بمخزون في بغداد وأربيل وفريق هندسي صيني في العراق 🇮🇶 + بطاريتها تفوز 🏆 بجائزة منشأ الخلايا والمركز الثالث في العمر ضمن جوائز 2026",
    items:[
     "🙏 شكر خاص لشركة <b>Zetara Power</b> على تواصلها معنا وتزويدنا بالمواصفات الرسمية وشهادات الفحص لمنتجاتها — تابعوا <a href=\"https://www.facebook.com/share/1986L5tXba/\" target=_blank rel=noopener>صفحة Zetara Power على فيسبوك</a>.",
     "🏭 Zetara مصنّع لبطاريات الليثيوم لتخزين الطاقة: لديها خطوط إنتاج خاصة بخلايا البطاريات، وتطوّر وتصنّع نظام BMS بنفسها.",
     "🇮🇶 لديها <b>مخزون محلي في بغداد وأربيل</b>، و<b>فريق هندسي صيني مقيم في العراق</b> للدعم الفني وخدمات ما بعد البيع.",
     "🔋 أضفنا بطارية <b>Zetara ZTLB16KA2</b>: ‏16 كيلوواط ساعة 51.2 فولت بخلايا 314 أمبير-ساعة من صنع الشركة، شحن وتفريغ حتى 200 أمبير، وأكثر من 10000 دورة عند 0.5C و80% DoD، مع شاشة LCD واتصال CAN وRS485.",
-    "📜 خلايا Zetara حاصلة على <b>IEC 62619</b> من TÜV Rheinland (شهادة CB)، والمواصفات والشهادات متاحة في صفحة المنتج."
+    "📜 خلايا Zetara حاصلة على <b>IEC 62619</b> من TÜV Rheinland (شهادة CB)، والمواصفات والشهادات متاحة في صفحة المنتج.",
+    "🏆 دخلت <b>Zetara ZTLB16KA2</b> <a href=\"#awards\">جوائز البطاريات 2026</a>: <b>فائزة بجائزة منشأ الخلايا</b> (خلايا من صنع الشركة نفسها) و<b>المركز الثالث في عمر البطارية</b> بعد Hithium وAlpSolarr، مع شهادة IEC 62619 في جدول الشهادات."
    ]},
-  en:{title:"Heartfelt thanks to Zetara Power 🔋 for its official catalogues and certificates — a lithium battery maker with stock in Baghdad and Erbil and a Chinese engineering team in Iraq 🇮🇶",
+  en:{title:"Heartfelt thanks to Zetara Power 🔋 for its official catalogues and certificates — a lithium battery maker with stock in Baghdad and Erbil and a Chinese engineering team in Iraq 🇮🇶 + its battery wins 🏆 for cell origin and 3rd in battery life in the 2026 awards",
    items:[
     "🙏 Special thanks to <b>Zetara Power</b> for reaching out and sending the official specs and test certificates of its products — follow <a href=\"https://www.facebook.com/share/1986L5tXba/\" target=_blank rel=noopener>Zetara Power on Facebook</a>.",
     "🏭 Zetara makes lithium batteries for energy storage: it runs its own battery-cell production lines and designs and builds its own BMS.",
     "🇮🇶 It has <b>local stock in Baghdad and Erbil</b> and a <b>Chinese engineering team based in Iraq</b> for technical support and after-sales service.",
     "🔋 Added the <b>Zetara ZTLB16KA2</b>: 16 kWh at 51.2 V with the company's own 314 Ah cells, up to 200 A charge and discharge, over 10,000 cycles at 0.5C and 80% DoD, with an LCD screen and CAN and RS485.",
-    "📜 Zetara's cells hold <b>IEC 62619</b> from TÜV Rheinland (CB certificate); the specs and certificates are on the product page."
+    "📜 Zetara's cells hold <b>IEC 62619</b> from TÜV Rheinland (CB certificate); the specs and certificates are on the product page.",
+    "🏆 The <b>Zetara ZTLB16KA2</b> joined the <a href=\"#awards\">2026 battery awards</a>: <b>winner for cell origin</b> (cells made by the company itself) and <b>3rd in battery life</b> after Hithium and AlpSolarr, with IEC 62619 in the certificates table."
    ]}},
  {ver:"1.063", apk:"2", date:"2026-12-20",
   ar:{title:"شكراً من القلب لمكتب «آن» الذي تواصل معنا وزوّدنا بالنشرات الرسمية لشركة Deye 🙏 وأضفنا 110 موديلات Deye جديدة ⚡ والحاسبة صارت تختار عدد البطاريات والانفرترات وتحسب فاتورة الوطنية بالدينار 🔋 وسلة مشتريات جديدة تجمع منتجاتك وترسلها للتجار عبر واتساب 🛒",
