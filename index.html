@@ -4,7 +4,7 @@
 <title>سوق الطاقة الشمسية في العراق | Iraq Solar Market</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b4f" id="tcm"><script>setTcm()</script>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=177">
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=178">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سوق الطاقة الشمسية">
 <style>
@@ -961,6 +961,26 @@ details.nimp>summary{cursor:pointer;font-weight:700}details.nimp[open]>summary{m
 .wnapk{margin-top:12px;padding:12px;border-radius:14px;border:1px dashed #1fa273;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.wnapk.ok{border-style:solid;font-weight:700}.wnapk small{opacity:.8}
 .apkb{background:linear-gradient(135deg,#0f3d2e,#1fa273)!important;color:#fff!important;border-color:#7ef0c1!important}
 .mapk{color:var(--g)!important;font-weight:800}
+.mcs,.fol{margin:22px 0 10px;padding:16px 12px;border-radius:18px;background:var(--sf);box-shadow:var(--sh)}
+.mcs h2,.fol h2{margin:0 0 4px;text-align:center;font-size:20px}
+.mcs>p,.fol>p{margin:0 0 12px;text-align:center;color:var(--mut);font-size:13px}
+.mcg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 8px 10px;border-radius:16px;background:var(--sf2);border:1px solid var(--bd,#dfe6e3);text-align:center;min-width:0;cursor:pointer;transition:transform .15s}
+.mcd:active{transform:scale(.97)}
+.mci{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:12px;background:#fff;overflow:hidden;margin-bottom:4px}
+.mci img{width:100%;height:100%;object-fit:contain;display:block}
+.mcsl{position:absolute;top:6px;inset-inline-start:6px;background:#e0313b;color:#fff;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px}
+.mck{font-size:11.5px;color:var(--mut);font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcm{font-size:13.5px;line-height:1.35;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.mcp{font-size:12px;color:var(--mut)}
+.mcpr{font-size:13px;font-weight:800;color:var(--g);white-space:nowrap}
+:root[data-theme=dark] .mcpr{color:#7ef0c1}
+.mcpr .oldp{font-size:11px}
+.mco{font-size:11px;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.osoc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.osb{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:14px;color:#fff!important;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.osb.fb{background:#1877f2}
+.osb.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
 .apkd{background:none!important;border:0!important;box-shadow:none!important;padding:2px 6px!important;margin:2px auto 0;font-size:12px!important;font-weight:600;color:var(--mut,#888)!important;text-decoration:underline;display:block;min-height:0!important;width:auto!important;animation:none!important}
 .apkw{display:inline-flex;flex-direction:column;align-items:center}.mapk .tag{background:linear-gradient(135deg,#3fe29d,#1fa273);color:#04251b}
 :root[data-theme=dark] .mapk{color:#7ef0c1!important}
@@ -1021,7 +1041,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=177"></script>
+<script src="config.js?v=178"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}try{db.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(_){}}catch(e){fbErr=e.message}
@@ -1976,6 +1996,21 @@ const iAvail=u=>u.avail==null||!u.availAt||Date.now()/1000-(u.availAt.seconds||0
 const iAvImg=(u,c='')=>u.avatar?`<img class="iavt ${c}" src="${esc(u.avatar)}" alt="" loading=lazy>`:`<span class="iavt ${c} none">${esc((u.name||'?').trim().slice(0,1))}</span>`;
 const iDealers=u=>(u.dealers||[]).map(id=>S.users.find(x=>x.id==id&&x.approved&&(x.insts||[]).includes(u.id))).filter(Boolean);
 const iCardS=x=>{const u=x.u;return `<a class=ics href="#i-${u.id}"><span class=irk>#${x.rank}</span>${iAvImg(u)}<b>${esc(u.name||'')}${u.iVer?' <i class=iok>✔</i>':''}</b><small>📍 ${esc(cityLbl(u))}</small><span class=ipt>${x.s.total} ${L2('نقطة','pts')}</span></a>`};
+/* ===== home: daily mixed product cards per category (v1.08) ===== */
+const OURSOC=[['fb','https://www.facebook.com/share/1EYHdMXYiv/','<svg viewBox="0 0 24 24" width=20 height=20 aria-hidden=true><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg>',['فيسبوك','Facebook']],['ig','https://www.instagram.com/shamsiastore/','<svg viewBox="0 0 24 24" width=20 height=20 aria-hidden=true fill=none stroke="currentColor" stroke-width=2><rect x=3 y=3 width=18 height=18 rx=5 /><circle cx=12 cy=12 r=4 /><circle cx=17.4 cy=6.6 r=1 fill="currentColor" stroke=none /></svg>',['انستغرام','Instagram']]];
+const socBtns=()=>`<div class=osoc>${OURSOC.map(([k,u,i,l])=>`<a class="osb ${k}" href="${u}" target=_blank rel=noopener>${i}<span>${L2(...l)}</span></a>`).join('')}</div>`;
+const follow=()=>`<section class="fol rv"><h2>📣 ${L2('تابعنا على صفحاتنا','Follow our pages')}</h2><p>${L2('آخر العروض والمنتجات والتحديثات والجوائز أولاً بأول','The latest offers, products, updates and awards as they happen')}</p>${socBtns()}</section>`;
+const dayKey=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+const seedRnd=str=>{let h=2166136261;for(const ch of str)h=Math.imul(h^ch.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const shufR=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* same mix all day, new mix every day; round-robin over dealers so no single merchant fills a section */
+const dailyPick=(cat,n)=>{const r=seedRnd(dayKey()+'|'+cat);let L=S.prods.filter(p=>p.cat==cat);const wi=L.filter(p=>p.thumb);if(wi.length>=n)L=wi;
+ const g={};L.forEach(p=>(g[p.ownerId||'-']=g[p.ownerId||'-']||[]).push(p));const G=shufR(Object.values(g),r).map(x=>shufR(x,r)),o=[];
+ while(o.length<n&&G.some(x=>x.length))for(const x of G){if(o.length>=n)break;if(x.length)o.push(x.shift())}return o};
+const mcard=p=>{const o=own(p)||{},sp=specOf(p);return `<div class=mcd data-a=open data-id=${p.id} role=button tabindex=0><span class=mci><img src="${esc(p.thumb||'')}" alt="" loading=lazy decoding=async>${p.onSale?`<i class=mcsl>🏷️ -${salePct(p)}%</i>`:''}</span><small class=mck><bdi>${esc(p.brand||'')}</bdi></small><b class=mcm><bdi>${esc(p.model||'')}</bdi></b>${sp?`<span class=mcp dir=ltr>${sp}</span>`:''}<span class=mcpr>${money(p)}</span><small class=mco>🏪 ${esc(o.name||'')}</small><small class=mco>📍 ${cityLbl(o)}</small></div>`};
+const HCATS=[['inverter','⚡','العواكس (الانفرترات)','Inverters'],['battery','🔋','البطاريات','Batteries'],['panel','☀️','الألواح الشمسية','Solar panels'],['kit','📦','المنظومات المتكاملة','Complete solar kits']];
+const catSecs=()=>HCATS.map(([k,ic,ar,en])=>{const all=S.prods.filter(p=>p.cat==k).length;if(!all)return'';
+ return `<section class="mcs rv"><h2>${ic} ${L2(ar,en)}</h2><p>${L2('تشكيلة اليوم من تجار مختلفين — تتغيّر كل يوم','Today’s mix from different dealers — changes every day')}</p><div class=mcg>${dailyPick(k,6).map(mcard).join('')}</div><button class="pri ihm" data-a=tag data-c=${k}>${L2(`عرض الكل (${all})`,`Show all (${all})`)} ${S.lang=='ar'?'←':'→'}</button></section>`}).join('');
 const homeInst=()=>{const L=instAll();if(!L.length)return'';return `<section class="ihs rv"><h2>🔧 ${L2('فنيو التركيب الأعلى نقاطاً','Top-ranked installers')}</h2><p>${L2('ترتيب حسب نقاط الملف: الصورة والخبرة وصور الأعمال والتوثيق وتقييمات الزبائن.','Ranked by profile points: photo, experience, work photos, verification and customer ratings.')}</p><div class=ihg>${L.slice(0,4).map(iCardS).join('')}</div><button class="pri ihm" data-a=view data-v=installers>${L2(`عرض المزيد — كل الفنيين (${L.length})`,`Show more — all installers (${L.length})`)} ${S.lang=='ar'?'←':'→'}</button></section>`};
 const iCard=x=>{const u=x.u,r=x.s.r,sk=(u.skills||[]).map(k=>SKILLS.find(s=>s[0]==k)).filter(Boolean);
  return `<div class="card icd"><div class=ich><span class=irk>#${x.rank}</span>${iAvImg(u)}<div><a href="#i-${u.id}"><b>${esc(u.name||'')}</b></a>${u.iVer?` <span class="tag au">✔ ${L2('موثّق','Verified')}</span>`:''}${u.iCert?` <span class=tag>🎓 ${L2('شهادة تدريب','Trained')}</span>`:''}<small>📍 ${esc(cityLbl(u))}</small>${u.exp?`<small>📅 ${L2('خبرة','Experience')}: ${expLbl(u.exp)}</small>`:''}${r?`<small>${starsTxt(r.avg,'stars sm')} ${r.avg.toFixed(1)} (${r.n})</small>`:''}${iAvail(u)}</div><span class=ipb><b>${x.s.total}</b><small>${L2('نقطة','pts')}</small></span></div>
@@ -2083,7 +2118,7 @@ const vHome=mode=>{const c=S.calc,inp=(k,d)=>`<div class=fld><label>${t(k)}</lab
  <div class=res><small>${t('rB')} (kWh)</small><b id=oB>0</b><i id=oB2></i><div class=bar style="justify-content:center;margin:8px 0 0"><button type=button class=pri id=oBuse data-a=useBat hidden>📊 ${L2('شاهد هذا العدد في الرسم','See this count on the chart')}</button><button type=button data-a=find data-c=battery>${t('findB')}</button></div></div></div>
  <div id=oM></div><div class=bar style="justify-content:center;margin:10px 0 0"><a id=oSend class="btn wa" target=_blank rel=noopener href="#">💬 ${t('sendWa')}</a></div><p class=note id=oE></p><p class=note>${t('rNote')}</p></form>`;
  if(mode=='calc')return calcHead()+meter()+calcF;
- return hero+marq()+slider()+(S.prods.length?`<div class=bar style="justify-content:center;margin:0 0 6px"><button class=pri data-a=view data-v=products>${t('allProds')}</button></div>`:'')+homeRev()+welcome()+homeInst()+newsTeaser()+guideBanner()+howTo()+pitch()+sponsor()+brandsDb()};
+ return hero+marq()+slider()+(S.prods.length?`<div class=bar style="justify-content:center;margin:0 0 6px"><button class=pri data-a=view data-v=products>${t('allProds')}</button></div>`:'')+welcome()+catSecs()+homeInst()+newsTeaser()+guideBanner()+howTo()+pitch()+homeRev()+brandsDb()+follow()+sponsor()};
 const instForm=i=>{i=i||{};return `<div class="fld inst"><label class=cb><input type=checkbox name=inst data-inst ${i.on?'checked':''}> 💳 <b>${t('instOn')}</b></label><div class=instBox ${i.on?'':'hidden'}><small class=hint>${t('instHint')}</small>
  <label>${t('instDur')}</label><div class=row2><input name=instDur type=number min=1 step=1 inputmode=numeric value="${i.dur||''}"><select name=instUnit><option value=m ${i.unit=='y'?'':'selected'}>${t('iMo')}</option><option value=y ${i.unit=='y'?'selected':''}>${t('iYr')}</option></select></div>
  <label>${t('instBanks')}</label><input name=instBanks value="${esc(i.banks||'')}">
@@ -2196,7 +2231,7 @@ function render(){salesTick();document.documentElement.lang=S.lang;document.docu
  if(S.view=='detail'){const dp=S.prods.find(x=>x.id==S.pid);if(dp)trk('views',dp.id,dp.ownerId)}
  if(['profile','mine'].includes(S.view)){loadStats();fillPS()}
  if(S.view=='admin'){loadAdminCerts();loadVisits()}
- stagger(app);initSlider();reveal();typer();howStart();twGo();{const h=$('#hd');if(h)document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px')}fabObs();showInstall();if(!S.menu)renderMenu();$('#ft').innerHTML=`<img class=flogo src="logo-full.webp" alt="${t('ftT')}" width=180 height=204 loading=lazy><div><b>${t('ftT')}</b></div><div>${t('ftS')}</div><div><button data-a=view data-v=guide>📘 ${t('guide')}</button> <button data-a=view data-v=awards>🏆 ${t('awBtn')}</button> ${SPONS().map(x=>`<a href="${x.url}" target=_blank rel="noopener sponsored" style="color:inherit">${x.ico} ${x.t}</a>`).join(' ')}</div><div class=fpv><a href="privacy.html">🔒 ${L2('سياسة الخصوصية','Privacy policy')}</a></div>${apkOk()?`<div><button class="fapk shn" onclick="apkStore()">📱 ${L2('حمّل تطبيق Shamsia Store لأندرويد من APKPure','Get the Shamsia Store Android app on APKPure')}</button><br>${apkDir()}</div>`:''}`;if(S.view=='calculator')calcRun()}
+ stagger(app);initSlider();reveal();typer();howStart();twGo();{const h=$('#hd');if(h)document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px')}fabObs();showInstall();if(!S.menu)renderMenu();$('#ft').innerHTML=`<img class=flogo src="logo-full.webp" alt="${t('ftT')}" width=180 height=204 loading=lazy><div><b>${t('ftT')}</b></div><div>${t('ftS')}</div>${socBtns()}<div><button data-a=view data-v=guide>📘 ${t('guide')}</button> <button data-a=view data-v=awards>🏆 ${t('awBtn')}</button> ${SPONS().map(x=>`<a href="${x.url}" target=_blank rel="noopener sponsored" style="color:inherit">${x.ico} ${x.t}</a>`).join(' ')}</div><div class=fpv><a href="privacy.html">🔒 ${L2('سياسة الخصوصية','Privacy policy')}</a></div>${apkOk()?`<div><button class="fapk shn" onclick="apkStore()">📱 ${L2('حمّل تطبيق Shamsia Store لأندرويد من APKPure','Get the Shamsia Store Android app on APKPure')}</button><br>${apkDir()}</div>`:''}`;if(S.view=='calculator')calcRun()}
 
 /* ---------- live validation ---------- */
 const collect=form=>{const v={};for(const f of C.fieldsAll(curSet()))v[f.k]=f.type=='certs'?readCerts(form):f.type=='multi'?[...form.querySelectorAll(`[name=${f.k}]:checked`)].map(x=>x.value):form.elements[f.k].value.trim();v.tags=[...form.querySelectorAll('[name=tags]:checked')].map(x=>x.value);return v};
