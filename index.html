@@ -996,6 +996,16 @@ h2{padding-inline-start:0!important}
 .ihs,.bdb{background:none!important;box-shadow:none!important;padding:0!important;margin:30px 0 8px!important}
 .ihs h2,.bdb h2{text-align:start!important;font-size:20px}
 .ihs>p,.bdb>p{text-align:start!important}
+/* desktop/tablet: compact product + installer grids (v1.082) */
+.mcd{transition:transform .18s ease-out,border-color .18s,box-shadow .18s}
+.mcd:focus-visible{outline:2px solid #f2b84b;outline-offset:2px}
+@media(hover:hover){.mcd:hover{transform:translateY(-3px);border-color:rgba(242,184,75,.55);box-shadow:0 8px 22px rgba(0,0,0,.22)}.mcd:hover .mci img{transform:scale(1.04)}}
+.mci img{transition:transform .3s ease-out}
+@media(min-width:640px){.mcg{grid-template-columns:repeat(3,1fr);gap:12px}.ihg{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:621px){.wcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.mcg{grid-template-columns:repeat(6,1fr);gap:12px}.ihg{grid-template-columns:repeat(4,1fr);gap:12px}
+ .mcmore,.ihs .ihm{width:auto!important;min-width:280px;margin:16px auto 0!important;display:block}
+ .mcs{margin-top:40px!important}.mcs .mch h2{font-size:22px}}
 .osb.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
 .apkd{background:none!important;border:0!important;box-shadow:none!important;padding:2px 6px!important;margin:2px auto 0;font-size:12px!important;font-weight:600;color:var(--mut,#888)!important;text-decoration:underline;display:block;min-height:0!important;width:auto!important;animation:none!important}
 .apkw{display:inline-flex;flex-direction:column;align-items:center}.mapk .tag{background:linear-gradient(135deg,#3fe29d,#1fa273);color:#04251b}
@@ -2460,6 +2470,7 @@ document.addEventListener('change',e=>{const el=e.target;
  if(el.name=='certsel'){const r=el.closest('form')&&el.closest('form').querySelector(`.cr[data-k="${el.value}"]`);if(r)r.hidden=!el.checked}
  });
 document.addEventListener('click',e=>{if(!e.target.closest('#tip,.ti'))$('#tip').hidden=true});
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches&&e.target.matches('[role=button][data-a]')){e.preventDefault();e.target.click()}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-trk]');if(a)trk(a.dataset.trk,a.dataset.pid,a.dataset.oid)});
 if(!db)S.ready=true;gaInit();vStart();route();
 </script></body></html>
