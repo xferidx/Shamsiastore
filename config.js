@@ -1577,22 +1577,26 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
- {ver:"1.08", apk:"2", date:"2026-12-25",
-  ar:{title:"صفحة رئيسية جديدة 🏠 تعرض منتجات أكثر: انفرترات وبطاريات وألواح ومنظومات متكاملة من تجار مختلفين وتتغيّر كل يوم 🔄 + تابعونا على فيسبوك وانستغرام 📣",
+ {ver:"1.081", apk:"2", date:"2026-12-26",
+  ar:{title:"صفحة رئيسية جديدة 🏠 تعرض منتجات أكثر: انفرترات وبطاريات وألواح ومنظومات متكاملة من تجار مختلفين وتتغيّر كل يوم 🔄 + تابعونا على فيسبوك وانستغرام 📣 + تصميم أنظف وأوضح للرئيسية ✨",
    items:[
     "🗂️ أقسام جديدة في الرئيسية بالترتيب: <b>الانفرترات</b> ثم <b>البطاريات</b> ثم <b>الألواح الشمسية</b> ثم <b>المنظومات المتكاملة</b> — 6 بطاقات مختصرة لكل قسم (بطاقتان في كل سطر) مع زر «عرض الكل».",
     "🔄 المنتجات تُختار عشوائياً من <b>تجار مختلفين</b> حتى لا يملأ تاجر واحد القسم، والتشكيلة <b>تتغيّر كل يوم</b>.",
     "🧭 ترتيب جديد للصفحة: جديد السوق، ثم الشركات الجديدة، ثم أقسام المنتجات، ثم الفنيون، ثم الأخبار، ثم دليل الشهادات، ثم كيف يعمل الموقع، ثم التعليقات، ثم الماركات، والرعاة في الأخير.",
     "📣 تابعونا على صفحاتنا: <a href=\"https://www.facebook.com/share/1EYHdMXYiv/\" target=_blank rel=noopener>فيسبوك</a> و<a href=\"https://www.instagram.com/shamsiastore/\" target=_blank rel=noopener>انستغرام</a> — الأزرار في الرئيسية وأسفل كل صفحة.",
-    "📲 تطبيق أندرويد متوفر الآن على متجر <b>APKPure</b>، مع رابط تحميل مباشر تحته."
+    "📲 تطبيق أندرويد متوفر الآن على متجر <b>APKPure</b>، مع رابط تحميل مباشر تحته.",
+    "✨ تصميم أنظف للرئيسية: عناوين أوضح بدون زخارف، أيقونات موحّدة لأقسام المنتجات، زر «عرض الكل» بجانب كل عنوان، وأقسام المنتجات والفنيين والماركات تأخذ عرض الصفحة كاملاً لتظهر البطاقات أكبر.",
+    "🛠️ إصلاح عنوان قسم الأخبار الذي كان يظهر بترتيب خاطئ."
    ]},
-  en:{title:"A new home page 🏠 with more products: inverters, batteries, panels and complete kits from different dealers, changing every day 🔄 + follow us on Facebook and Instagram 📣",
+  en:{title:"A new home page 🏠 with more products: inverters, batteries, panels and complete kits from different dealers, changing every day 🔄 + follow us on Facebook and Instagram 📣 + a cleaner, clearer home design ✨",
    items:[
     "🗂️ New home sections in this order: <b>inverters</b>, <b>batteries</b>, <b>solar panels</b> and <b>complete kits</b> — 6 compact cards each (two per row) with a “Show all” button.",
     "🔄 Products are picked at random from <b>different dealers</b> so no single merchant fills a section, and the mix <b>changes every day</b>.",
     "🧭 New page order: just in, new companies, the product sections, installers, news, the certificates guide, how the site works, comments, brands, and sponsors last.",
     "📣 Follow our pages on <a href=\"https://www.facebook.com/share/1EYHdMXYiv/\" target=_blank rel=noopener>Facebook</a> and <a href=\"https://www.instagram.com/shamsiastore/\" target=_blank rel=noopener>Instagram</a> — the buttons are on the home page and at the bottom of every page.",
-    "📲 The Android app is now on the <b>APKPure</b> store, with a direct download link under it."
+    "📲 The Android app is now on the <b>APKPure</b> store, with a direct download link under it.",
+    "✨ A cleaner home design: plainer headings without ornaments, matching icons for the product sections, a “See all” link beside each heading, and the product, installer and brand sections now use the full page width so the cards are bigger.",
+    "🛠️ Fixed the news section heading, which showed in the wrong order."
    ]}},
  {ver:"1.071", apk:"2", date:"2026-12-21",
   ar:{title:"شكراً من القلب لشركة Zetara Power 🔋 على تزويدنا بكتالوجاتها وشهاداتها الرسمية — مصنّع بطاريات ليثيوم بمخزون في بغداد وأربيل وفريق هندسي صيني في العراق 🇮🇶 + بطاريتها تفوز 🏆 بجائزة منشأ الخلايا والمركز الثالث في العمر ضمن جوائز 2026",
