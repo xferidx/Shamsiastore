@@ -1577,6 +1577,19 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
+ {ver:"1.09", apk:"2", date:"2026-12-28",
+  ar:{title:"روابط الموقع صارت تظهر بصورة ووصف عند مشاركتها على واتساب وفيسبوك 🔗 + أسماء الماركات موحّدة 🏷️ + «سلة الاستفسار» بدل سلة المشتريات 🛒",
+   items:["عند مشاركة رابط الموقع على واتساب أو فيسبوك أو تيليغرام تظهر الآن صورة شمسية ووصف قصير بدل رابط فارغ.",
+    "أسماء الماركات المكتوبة بطرق مختلفة صارت تظهر باسم واحد (مثل EVE وLVTOPSUN)، فالفلتر وشريط الماركات يجمعان كل منتجاتها معاً.",
+    "المنتج الذي يحمل أكثر من ماركة يظهر تحت كل ماركة منها في الفلتر.",
+    "السلة صار اسمها «سلة الاستفسار»، مع توضيح أنها ليست دفعاً إلكترونياً: ترسل القائمة للتاجر عبر واتساب وتتفق معه مباشرة.",
+    "إصلاح شريط الأعلى بالإنجليزي على الكمبيوتر: اسم الموقع لم يعد يختفي تحت الأزرار."]},
+  en:{title:"Site links now show a picture and description when shared on WhatsApp and Facebook 🔗 + unified brand names 🏷️ + the «inquiry basket» 🛒",
+   items:["When you share the site link on WhatsApp, Facebook or Telegram, it now shows the Shamsia picture and a short description instead of a bare link.",
+    "Brand names written in different ways now show as one name (such as EVE and LVTOPSUN), so the filter and the brand strip group all their products together.",
+    "A product that lists several brands now appears under each of them in the filter.",
+    "The basket is now called the «inquiry basket», with a note that it is not an online payment: you send the list to the dealer on WhatsApp and agree with them directly.",
+    "Fixed the top bar in English on computers: the site name no longer disappears under the buttons."]}},
  {ver:"1.082", apk:"2", date:"2026-12-26",
   ar:{title:"صفحة رئيسية جديدة 🏠 تعرض منتجات أكثر: انفرترات وبطاريات وألواح ومنظومات متكاملة من تجار مختلفين وتتغيّر كل يوم 🔄 + تابعونا على فيسبوك وانستغرام 📣 + تصميم أنظف وأوضح للرئيسية ✨ + تحسين عرض المنتجات على الكمبيوتر والتابلت 🖥️",
    items:[
