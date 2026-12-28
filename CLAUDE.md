@@ -11,3 +11,7 @@
 - `sw.js` caches pages network-first and `config.js?v=NNN` cache-first, so the number bump is what delivers a new config. If you change `sw.js` itself, raise its `V`.
 - If the Android app changed: raise `versionCode` and `versionName` in `android/app/build.gradle`, set `apk` in the new entry,
   and tell users in the entry to update the app.
+
+## Motion videos
+- The motion-design skill lives in `.claude/skills/motion-design-skill` (made by the owner's other session; free fonts + three.js, licences in its NOTICE.md).
+- On this cloud container set `CHROME` to its `scripts/chrome-linux.sh` (absolute path) before rendering, and install `scipy faster-whisper` with pip if missing.
