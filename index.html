@@ -12,7 +12,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Shamsia Store","alternateName":"شمسية","url":"https://xferidx.github.io/Shamsiastore/","logo":"https://xferidx.github.io/Shamsiastore/logo.webp","areaServed":{"@type":"Country","name":"Iraq"},"sameAs":["https://www.facebook.com/share/1EYHdMXYiv/","https://www.instagram.com/shamsiastore/"]},{"@type":"WebSite","name":"سوق الطاقة الشمسية في العراق | Shamsia Store","url":"https://xferidx.github.io/Shamsiastore/","inLanguage":["ar","en"]}]}</script>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b4f" id="tcm"><script>setTcm()</script>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=181">
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=182">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سوق الطاقة الشمسية">
 <style>
@@ -975,8 +975,8 @@ details.nimp>summary{cursor:pointer;font-weight:700}details.nimp[open]>summary{m
 .mcg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mcd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 8px 10px;border-radius:16px;background:var(--sf2);border:1px solid var(--bd,#dfe6e3);text-align:center;min-width:0;cursor:pointer;transition:transform .15s}
 .mcd:active{transform:scale(.97)}
-.mci{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:12px;background:#fff;overflow:hidden;margin-bottom:4px}
-.mci img{width:100%;height:100%;object-fit:contain;display:block}
+.mcim{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:12px;background:#fff;overflow:hidden;margin-bottom:4px}
+.mcim img{width:100%;height:100%;object-fit:contain;display:block}
 .mcsl{position:absolute;top:6px;inset-inline-start:6px;background:#e0313b;color:#fff;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px}
 .mck{font-size:11.5px;color:var(--mut);font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mcm{font-size:13.5px;line-height:1.35;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
@@ -1007,8 +1007,8 @@ h2{padding-inline-start:0!important}
 /* desktop/tablet: compact product + installer grids (v1.082) */
 .mcd{transition:transform .18s ease-out,border-color .18s,box-shadow .18s}
 .mcd:focus-visible{outline:2px solid #f2b84b;outline-offset:2px}
-@media(hover:hover){.mcd:hover{transform:translateY(-3px);border-color:rgba(242,184,75,.55);box-shadow:0 8px 22px rgba(0,0,0,.22)}.mcd:hover .mci img{transform:scale(1.04)}}
-.mci img{transition:transform .3s ease-out}
+@media(hover:hover){.mcd:hover{transform:translateY(-3px);border-color:rgba(242,184,75,.55);box-shadow:0 8px 22px rgba(0,0,0,.22)}.mcd:hover .mcim img{transform:scale(1.04)}}
+.mcim img{transition:transform .3s ease-out}
 @media(min-width:640px){.mcg{grid-template-columns:repeat(3,1fr);gap:12px}.ihg{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:621px){.wcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1000px){.mcg{grid-template-columns:repeat(6,1fr);gap:12px}.ihg{grid-template-columns:repeat(4,1fr);gap:12px}
@@ -1081,7 +1081,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=181"></script>
+<script src="config.js?v=182"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}try{db.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(_){}}catch(e){fbErr=e.message}
@@ -2053,7 +2053,7 @@ const shufR=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 const dailyPick=(cat,n)=>{const r=seedRnd(dayKey()+'|'+cat);let L=S.prods.filter(p=>p.cat==cat);const wi=L.filter(p=>p.thumb);if(wi.length>=n)L=wi;
  const g={};L.forEach(p=>(g[p.ownerId||'-']=g[p.ownerId||'-']||[]).push(p));const G=shufR(Object.values(g),r).map(x=>shufR(x,r)),o=[];
  while(o.length<n&&G.some(x=>x.length))for(const x of G){if(o.length>=n)break;if(x.length)o.push(x.shift())}return o};
-const mcard=p=>{const o=own(p)||{},sp=specOf(p);return `<div class=mcd data-a=open data-id=${p.id} role=button tabindex=0><span class=mci><img src="${esc(p.thumb||'')}" alt="" loading=lazy decoding=async>${p.onSale?`<i class=mcsl>🏷️ -${salePct(p)}%</i>`:''}</span><small class=mck><bdi>${esc(p.brand||'')}</bdi></small><b class=mcm><bdi>${esc(p.model||'')}</bdi></b>${sp?`<span class=mcp dir=ltr>${sp}</span>`:''}<span class=mcpr>${money(p)}</span><small class=mco>🏪 ${esc(o.name||'')}</small><small class=mco>📍 ${cityLbl(o)}</small></div>`};
+const mcard=p=>{const o=own(p)||{},sp=specOf(p);return `<div class=mcd data-a=open data-id=${p.id} role=button tabindex=0><span class=mcim><img src="${esc(p.thumb||'')}" alt="" loading=lazy decoding=async>${p.onSale?`<i class=mcsl>🏷️ -${salePct(p)}%</i>`:''}</span><small class=mck><bdi>${esc(p.brand||'')}</bdi></small><b class=mcm><bdi>${esc(p.model||'')}</bdi></b>${sp?`<span class=mcp dir=ltr>${sp}</span>`:''}<span class=mcpr>${money(p)}</span><small class=mco>🏪 ${esc(o.name||'')}</small><small class=mco>📍 ${cityLbl(o)}</small></div>`};
 const HCATS=[['inverter','bolt','العواكس (الانفرترات)','Inverters'],['battery','bat','البطاريات','Batteries'],['panel','pnl','الألواح الشمسية','Solar panels'],['kit','kit','المنظومات المتكاملة','Complete solar kits']];
 const catSecs=()=>{let first=1;return HCATS.map(([k,ic,ar,en])=>{const all=S.prods.filter(p=>p.cat==k).length;if(!all)return'';const note=first?`<p class=mcn>${L2('تشكيلة اليوم من تجار مختلفين، وتتغيّر كل يوم','Today’s mix from different dealers, new every day')}</p>`:'';first=0;
  return `<section class="mcs rv"><div class=mch><h2>${ico(ic,'mcic')}${L2(ar,en)}</h2><button class=mcall data-a=tag data-c=${k}>${L2('عرض الكل','See all')} <bdi>${all}</bdi></button></div>${note}<div class=mcg>${dailyPick(k,6).map(mcard).join('')}</div>${all>6?`<button class="ghost mcmore" data-a=tag data-c=${k}>${L2(`عرض كل ${ar} (${all})`,`Show all ${en.toLowerCase()} (${all})`)} ${S.lang=='ar'?'←':'→'}</button>`:''}</section>`}).join('')};
