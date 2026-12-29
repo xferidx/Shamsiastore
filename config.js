@@ -70,12 +70,16 @@ const CONFIG = {
     inverter: [
       { k:"itype", type:"sel", ar:"النوع", en:"Type", opts:[["hybrid","هجين","Hybrid"],["ongrid","ربط شبكة","On-grid"],["offgrid","منفصل","Off-grid"],["pump","غطاسات","Pumping"]] },
       { k:"kw", type:"num", ar:"القدرة", en:"Rated power", unit:"kW", better:"hi", max:150 },
+      { k:"peakKva", type:"num", ar:"قدرة الذروة", en:"Peak power", unit:"kVA", better:"hi", max:450 },
       { k:"phase", type:"sel", ar:"الأطوار", en:"Phases", opts:[["1"],["3"]] },
       { k:"mppt", type:"num", ar:"عدد MPPT", en:"MPPT trackers", better:"hi", max:12 },
       { k:"pvVmax", type:"num", ar:"أقصى جهد ألواح", en:"Max PV voltage", unit:"V", max:1500 },
+      { k:"pvKw", type:"num", ar:"أقصى قدرة ألواح", en:"Max PV input", unit:"kW", better:"hi", max:300 },
       { k:"battV", type:"num", ar:"جهد البطارية (إن وُجد)", en:"Battery voltage (if any)", unit:"V", max:800 },
       { k:"batA", type:"num", ar:"أقصى تيار شحن البطارية", en:"Max battery charge current", unit:"A", better:"hi", max:1000 },
       { k:"eff", type:"num", ar:"الكفاءة", en:"Efficiency", unit:"%", max:99.5, better:"hi" },
+      { k:"xfer", type:"num", ar:"زمن التحويل", en:"Transfer time", unit:"ms", better:"lo", max:100 },
+      { k:"parallel", type:"num", ar:"أجهزة على التوازي", en:"Units in parallel", better:"hi", max:40 },
       { k:"comm", type:"multi", ar:"الاتصال", en:"Communication", opts:[["CAN"],["RS485"],["RS232"],["Bluetooth"],["WiFi"]] },
       { k:"ip", type:"sel", ar:"درجة IP", en:"IP rating", opts: IP.map(x=>[x]) },
       { k:"kg", type:"num", ar:"الوزن", en:"Weight", unit:"kg", better:"lo", max:300 }
@@ -1162,8 +1166,8 @@ CONFIG.library.push(...[
 CONFIG.library.push(
  { cat:"inverter", brand:"LVTOPSUN", model:"LVTS-4KW-HYD", ds:"", src:"photo", note:{ ar:"هجين أحادي الطور 4 كيلوواط لبطاريات 24 فولت · موجة جيبية نقية · واي فاي وRS485 وUSB وCAN · IP21 · المواصفات من صورة الموزّع Gulf Link (لا توجد ورقة بيانات)", en:"Single-phase 4 kW hybrid for 24 V batteries · pure sine wave · Wi-Fi, RS485, USB, CAN · IP21 · specs from the Gulf Link distributor photo (no datasheet)" },
    specs:{ itype:"hybrid", phase:"1", kw:4, battV:24, comm:["CAN","RS485","WiFi"], ip:"IP21" } },
- { cat:"inverter", brand:"LVTOPSUN", model:"LVTS-6KW-HYD", ds:"", src:"photo", note:{ ar:"منفصل (أوف-كرد) أحادي الطور 6 كيلوواط لبطاريات 48 فولت · خرج 230 فولت موجة جيبية نقية · ألواح حتى 7800 واط · شحن حتى 120 أمبير (ألواح + شبكة) · حتى 9 على التوازي · واي فاي · IP21 · ضمان سنتين · المواصفات من صورة الموزّع Gulf Link (لا توجد ورقة بيانات)", en:"Single-phase 6 kW off-grid inverter for 48 V batteries · 230 V pure sine wave · up to 7800 W PV · up to 120 A charging (PV + grid) · up to 9 in parallel · Wi-Fi · IP21 · 2-year warranty · specs from the Gulf Link distributor photo (no datasheet)" },
-   specs:{ itype:"offgrid", phase:"1", kw:6, battV:48, comm:["WiFi"], ip:"IP21" } },
+ { cat:"inverter", brand:"LVTOPSUN", model:"LVTS-6KW-HYD", ds:"", src:"photo", note:{ ar:"منفصل (أوف-كرد) أحادي الطور 6 كيلوواط لبطاريات 48 فولت · خرج 230 فولت موجة جيبية نقية · قدرة 6000 واط وذروة 12000 VA · ألواح حتى 7800 واط · زمن التحويل 4 ملي ثانية · شحن حتى 120 أمبير (ألواح + شبكة) · حتى 9 على التوازي · واي فاي · IP21 للاستعمال الداخلي · ضمان سنتين · المواصفات من صورة الموزّع Gulf Link (لا توجد ورقة بيانات)", en:"Single-phase 6 kW off-grid inverter for 48 V batteries · 230 V pure sine wave · 6000 W rated, 12000 VA peak · up to 7800 W PV · 4 ms transfer time · up to 120 A charging (PV + grid) · up to 9 in parallel · Wi-Fi · IP21 for indoor use · 2-year warranty · specs from the Gulf Link distributor photo (no datasheet)" },
+   specs:{ itype:"offgrid", phase:"1", kw:6, peakKva:12, pvKw:7.8, xfer:4, parallel:9, batA:120, battV:48, comm:["WiFi"], ip:"IP21" } },
  { cat:"inverter", brand:"LVTOPSUN", model:"LVTS-12KW-HYD", ds:"", src:"photo", note:{ ar:"هجين أحادي الطور 12 كيلوواط · واي فاي وRS485 وUSB وCAN · IP20 · جهد البطارية غير مذكور · المواصفات من صورة الموزّع Gulf Link (لا توجد ورقة بيانات)", en:"Single-phase 12 kW hybrid · Wi-Fi, RS485, USB, CAN · IP20 · battery voltage not stated · specs from the Gulf Link distributor photo (no datasheet)" },
    specs:{ itype:"hybrid", phase:"1", kw:12, comm:["CAN","RS485","WiFi"], ip:"IP20" } });
 CONFIG.batteryDs = { "Hithium HeroEE 16":"https://img1.wsimg.com/blobby/go/fef60632-03c9-4449-adc0-e1b5aa1ee02b/HeroEE%2016%20kWh%20Datasheet%202026.pdf" };
@@ -1577,6 +1581,19 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
+ {ver:"1.10", apk:"2", date:"2026-12-29",
+  ar:{title:"صفحة المنتج صارت تعرض أهم 6 مواصفات بأرقام كبيرة وأيقونات ⚡🔋",
+   items:["في صفحة كل انفرتر وبطارية ولوح وشاحن سيارات: أهم 6 مواصفات بمربعات كبيرة مع أيقونات، وباقي المواصفات بجدول «مواصفات أخرى» تحتها.",
+    "الانفرتر: القدرة الاسمية، قدرة الذروة، أقصى دخل ألواح، زمن التحويل، عدد الأجهزة على التوازي، ودرجة الحماية IP.",
+    "البطارية: السعة، الأمبير-ساعة والجهد، أقصى تفريغ، عدد الدورات، الضمان، ودرجة IP.",
+    "مواصفات جديدة للانفرترات (قدرة الذروة، أقصى دخل ألواح، زمن التحويل، التوازي) أُخذت من أوراق البيانات لأكثر من 200 موديل، وتظهر أيضاً في المقارنة وعند إضافة منتج.",
+    "المواصفات الناقصة في أي منتج تُكمَّل تلقائياً من ورقة البيانات الرسمية لنفس الموديل."]},
+  en:{title:"Product pages now show the 6 key specs as big numbers with icons ⚡🔋",
+   items:["On every inverter, battery, panel and EV-charger page: the 6 key specs in big tiles with icons, and the rest in an «Other specs» table below.",
+    "Inverters: rated power, peak power, max PV input, transfer time, units in parallel and IP rating.",
+    "Batteries: capacity, amp-hours and voltage, max discharge, cycles, warranty and IP rating.",
+    "New inverter specs (peak power, max PV input, transfer time, parallel) taken from the datasheets of more than 200 models, also shown in Compare and when adding a product.",
+    "Specs missing from a product are now filled in automatically from the official datasheet of the same model."]}},
  {ver:"1.09", apk:"2", date:"2026-12-28",
   ar:{title:"روابط الموقع صارت تظهر بصورة ووصف عند مشاركتها على واتساب وفيسبوك 🔗 + أسماء الماركات موحّدة 🏷️ + «سلة الاستفسار» بدل سلة المشتريات 🛒",
    items:["عند مشاركة رابط الموقع على واتساب أو فيسبوك أو تيليغرام تظهر الآن صورة شمسية ووصف قصير بدل رابط فارغ.",

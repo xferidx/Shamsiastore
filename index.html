@@ -12,7 +12,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Shamsia Store","alternateName":"شمسية","url":"https://xferidx.github.io/Shamsiastore/","logo":"https://xferidx.github.io/Shamsiastore/logo.webp","areaServed":{"@type":"Country","name":"Iraq"},"sameAs":["https://www.facebook.com/share/1EYHdMXYiv/","https://www.instagram.com/shamsiastore/"]},{"@type":"WebSite","name":"سوق الطاقة الشمسية في العراق | Shamsia Store","url":"https://xferidx.github.io/Shamsiastore/","inLanguage":["ar","en"]}]}</script>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b4f" id="tcm"><script>setTcm()</script>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=182">
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=183">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سوق الطاقة الشمسية">
 <style>
@@ -1057,6 +1057,20 @@ a:hover .ncv>img{transform:scale(1.05)}
 @media(min-width:900px) and (max-width:1260px){.hn .tl{padding:8px 9px;gap:5px}html[lang=en] .hn .tl{font-size:13.5px}}
 @media(min-width:900px) and (max-width:1140px){.brand span small{display:none}html[lang=en] .hn .tl .ico{display:none}html[lang=en] .hn .tl{padding:8px 8px}}
 @media(min-width:900px) and (max-width:1000px){.hn .tl .ico{display:none}.hn .tl{padding:7px 7px;font-size:13px}}
+.sph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+@media(min-width:560px){.sph{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.spt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:16px 8px 14px;border-radius:16px;background:linear-gradient(160deg,#f6faf8,#e9f3ee);border:1px solid #d6e6de;box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(13,60,45,.06);min-height:128px;overflow:hidden}
+.spt .spi svg{width:34px;height:34px;fill:none;stroke:#5b6f67;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.spt b{font-size:clamp(21px,5.6vw,27px);line-height:1.1;font-weight:800;color:#0e9a68;letter-spacing:-.3px;direction:ltr;unicode-bidi:isolate;word-break:break-word}
+.spt b.rtl{direction:rtl}.spt b small{font-size:.8em;color:var(--tx);font-weight:800;margin-inline-start:1px}
+.spt em{font-style:normal;font-size:13.5px;color:var(--mut);line-height:1.3}
+:root[data-theme=dark] .spt{background:radial-gradient(120% 90% at 50% 0%,rgba(80,120,110,.22),transparent 60%),linear-gradient(170deg,#18221f,#0f1513);border-color:#33433d;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 22px rgba(0,0,0,.35)}
+:root[data-theme=dark] .spt .spi svg{stroke:#c9d6d1;filter:drop-shadow(0 0 6px rgba(200,230,220,.25))}
+:root[data-theme=dark] .spt b{color:#3ddc84;text-shadow:0 0 14px rgba(61,220,132,.25)}
+:root[data-theme=dark] .spt b small{color:#f1f5f3}
+:root[data-theme=dark] .spt em{color:#d3ddd9}
+.sph3{margin:16px 0 6px;font-size:16px}
+.spx td:first-child{color:var(--mut)}
 </style></head><body>
 <div class=bgb aria-hidden=true><i></i><i></i><i></i></div><header id="hd"></header><main id="app"></main><footer id="ft"></footer><div id="mm" class="mm"></div><div id="tip" hidden></div><div id="lb" hidden data-a="lbx"></div>
 <script>
@@ -1081,7 +1095,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=182"></script>
+<script src="config.js?v=183"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}try{db.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(_){}}catch(e){fbErr=e.message}
@@ -1723,10 +1737,48 @@ const revBox=p=>{const L=(S.rev||{})[p.id]||(S.allRev?revOf(p.id):undefined),ar=
  <textarea id=rvtext rows=3 maxlength=500 placeholder="${p.inst?(ar?'كيف كان عمل هذا الفني معك؟':'How was your experience with this installer?'):ar?'اكتب رأيك أو سؤالك عن هذا المنتج…':'Write your opinion or question about this product…'}"></textarea>
  <button class=pri data-a=rvsend data-id=${p.id}>${ar?'نشر التعليق':'Post'}</button></div>
  <div class=rvl>${L==null?`<p class=note>…</p>`:L.filter(r=>!r.parent).length?L.filter(r=>!r.parent).map(r=>{const R=L.filter(x=>x.parent==r.id).sort((a,b)=>(a.created?.seconds||9e9)-(b.created?.seconds||9e9));return `<div class=rvi><div><b>${esc(r.name||(ar?'زبون':'Customer'))}</b>${rBadge(r,p)}${r.stars?starsTxt(r.stars,'stars sm'):''}<small>${r.created?ago(r.created):''}</small>${canDel(r)?`<button class=dng data-a=rvdel data-id=${r.id} data-p=${p.id}>🗑</button>`:''}</div><p>${esc(r.text)}</p>${R.map(x=>`<div class=rvr><div><b>↩️ ${esc(x.name||(ar?'زبون':'Customer'))}</b>${rBadge(x,p)}<small>${x.created?ago(x.created):''}</small>${canDel(x)?`<button class=dng data-a=rvdel data-id=${x.id} data-p=${p.id}>🗑</button>`:''}</div><p>${esc(x.text)}</p></div>`).join('')}<button class=rvrb data-a=rvrep data-id=${r.id}>↩️ ${ar?'رد':'Reply'}${R.length?` (${R.length})`:''}</button><div class=rvrf id=rf_${r.id} hidden><input maxlength=40 value="${esc(myRName(p))}" placeholder="${ar?'الاسم (اختياري) — يظهر «زبون» إن تركته فارغاً':'Name (optional)'}"><textarea rows=2 maxlength=500 placeholder="${ar?'اكتب ردّك…':'Write your reply…'}"></textarea><button class=pri data-a=rvrsend data-id=${r.id} data-p=${p.id}>${ar?'نشر الرد':'Post reply'}</button></div></div>`}).join(''):`<p class=note>${ar?'كن أول من يكتب رأيه 👇':'Be the first to write a review'}</p>`}</div></section>`};
-const libFill=p0=>{if(!p0||p0.batA!=null)return p0;const le=(C.library||[]).find(e=>e.cat=='inverter'&&e.specs&&e.specs.batA&&nrm(e.brand)==nrm(p0.brand)&&nrm(e.model)==nrm(p0.model));return le?{...p0,batA:le.specs.batA}:p0};
+/* fill a product's empty specs from the official library entry of the same brand and model */
+const libFill=p0=>{if(!p0)return p0;const ps=pset(p0),m=nrm(p0.model),b=nrm(canB1(p0.brand));if(!m)return p0;const le=(C.library||[]).find(e=>e.cat==ps&&nrm(e.brand)==b&&(nrm(e.model)==m||!!e.alias&&nrm(e.alias)==m));if(!le)return p0;
+ const all={...noteSp(le),...le.specs},o={...p0},fromLib=[];for(const k in all){const v=o[k];if(v==null||v===''||Array.isArray(v)&&!v.length){o[k]=all[k];fromLib.push(k)}}Object.defineProperty(o,'_lib',{value:fromLib,enumerable:false});return o};
+/* ===== key-spec tiles on the product page (6 big numbers with icons), the rest in a table ===== */
+const SPI={bolt:'<path d="M13 2 5 13h6l-1 9 8-11h-6l1-9z"/>',peak:'<path d="M12 21V8M7 12l5-5 5 5M5 3h14"/>',pv:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M3 10h18M9 4v12M15 4v12M12 16v4M8 20h8"/>',
+ watch:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4M12 2v3M19 6l1.5-1.5"/>',par:'<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 7v5M5 16v-4h14v4M12 12v4"/>',
+ shield:'<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/>',bat:'<rect x="6" y="4" width="12" height="18" rx="2"/><path d="M10 2h4M9 9h6M9 13h6M9 17h6"/>',
+ up:'<path d="M12 3v14M6 9l6-6 6 6M7 21h10M9 18h6"/>',cyc:'<path d="M20 12a8 8 0 0 1-14 5.3M4 12A8 8 0 0 1 18 6.7"/><path d="M18 2v5h-5M6 22v-5h5"/>',
+ cert:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h5"/><path d="M14 2v6h6M14 2l6 6v4M8 9h3M8 13h5"/><circle cx="17" cy="17" r="3"/><path d="m15.5 19.5-1 2.5 2.5-1 2.5 1-1-2.5"/>',
+ gauge:'<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6M2 18h20"/>',cell:'<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+ volt:'<path d="M3 12h3l3-7 6 14 3-7h3"/>',amp:'<circle cx="12" cy="12" r="9"/><path d="m8 16 4-9 4 9M9.5 13h5"/>',plug:'<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/>',
+ cable:'<path d="M5 3v4a3 3 0 0 0 6 0V3M8 10v4a5 5 0 0 0 10 0v-2"/><circle cx="18" cy="9" r="3"/>',ac:'<path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/>',wt:'<path d="M6 8h12l2 13H4L6 8z"/><circle cx="12" cy="5" r="3"/>',
+ kit:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 13h18"/>',phase:'<path d="M2 12c1.5-5 3-5 4.5 0s3 5 4.5 0 3-5 4.5 0 3 5 4.5 0"/>',temp:'<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',net:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/>'};
+const spIco=k=>`<svg viewBox="0 0 24 24" aria-hidden=true>${SPI[k]||SPI.bolt}</svg>`;
+const ipLbl=ip=>{const n=parseInt(String(ip||'').replace(/\D/g,''));return isNaN(n)?['','']:n<=21?['للاستعمال الداخلي','Indoor use']:n<54?['مقاوم للرذاذ','Splash resistant']:n<65?['مقاوم للغبار والرذاذ','Dust & splash']:n<66?['ضد الغبار ورشّ الماء','Dust & water jet']:['ضد الغبار والماء القوي','Dust & strong water']};
+const nW=(kw,u)=>kw<=30?[String(Math.round(kw*1000)),u]:[String(+kw),'k'+u];
+/* each tile: field, icon, [value, unit], [label ar, en]. Tiles are tried in order and the first 6 with a value are shown */
+const TILES={
+ inverter:[['kw','bolt',p=>nW(p.kw,'W'),['القدرة الاسمية','Rated Power']],['peakKva','peak',p=>nW(p.peakKva,'VA'),['قدرة الذروة','Peak Power']],['pvKw','pv',p=>nW(p.pvKw,'W'),['أقصى دخل ألواح','Max PV Input']],
+  ['xfer','watch',p=>[String(p.xfer),'ms'],['زمن التحويل','Transfer Time']],['parallel','par',p=>[String(p.parallel),L2(' أجهزة',' Units')],['على التوازي','Parallel']],['ip','shield',p=>['IP',String(p.ip).replace(/^IP/i,'')],p=>ipLbl(p.ip)],
+  ['batA','bat',p=>[String(p.batA),'A'],['تيار شحن البطارية','Battery Charge']],['eff','gauge',p=>[String(p.eff),'%'],['الكفاءة','Efficiency']],['battV','volt',p=>[String(p.battV),'V'],['جهد البطارية','Battery Voltage']],['mppt','pv',p=>[String(p.mppt),' MPPT'],['متتبّعات الألواح','PV Trackers']],['kg','wt',p=>[String(p.kg),'kg'],['الوزن','Weight']]],
+ battery:[['kwh','bat',p=>[String(p.kwh),'kWh'],['السعة','Capacity']],['ah','bolt',p=>[String(p.ah),'Ah'],p=>p.volt?[p.volt+' فولت',p.volt+'V']:['السعة بالأمبير','Amp-hours'],['volt']],['contDis','up',p=>[String(p.contDis||p.maxA),'A'],['أقصى تفريغ','Max Discharge'],['maxA']],
+  ['cycles','cyc',p=>[String(p.cycles),''],['دورة شحن','Cycles']],['warranty','cert',p=>[String(p.warranty),L2(' سنوات',' Years')],['الضمان','Warranty']],['ip','shield',p=>['IP',String(p.ip).replace(/^IP/i,'')],p=>ipLbl(p.ip)],
+  ['usable','bat',p=>[String(p.usable),'kWh'],['الطاقة القابلة للاستعمال','Usable Energy']],['dod','gauge',p=>[String(p.dod),'%'],['عمق التفريغ','Depth of Discharge']],['parallel','par',p=>[String(p.parallel),''],['على التوازي','Parallel']],['kg','wt',p=>[String(p.kg),'kg'],['الوزن','Weight']]],
+ panel:[['watt','bolt',p=>[String(p.watt),'W'],['القدرة','Power']],['eff','gauge',p=>[String(p.eff),'%'],['الكفاءة','Efficiency']],['cell','cell',p=>[lab(fOf('panel','cell'),p.cell),''],['نوع الخلية','Cell Type']],
+  ['voc','volt',p=>[String(p.voc),'V'],['جهد الدائرة المفتوحة','Open-Circuit Voltage']],['isc','amp',p=>[String(p.isc),'A'],['تيار القصر','Short-Circuit Current']],['warranty','cert',p=>[String(p.warranty),L2(' سنوات',' Years')],['الضمان','Warranty']],['kg','wt',p=>[String(p.kg),'kg'],['الوزن','Weight']],['ip','shield',p=>['IP',String(p.ip).replace(/^IP/i,'')],p=>ipLbl(p.ip)]],
+ ev:[['evKw','bolt',p=>[String(p.evKw),'kW'],['قدرة الشحن','Charging Power']],['evType','ac',p=>[String(p.evType).toUpperCase(),''],p=>p.phase?[p.phase=='3'?'ثلاثي الطور':'أحادي الطور',p.phase=='3'?'Three-phase':'Single-phase']:['نوع الشاحن','Charger Type'],['phase']],
+  ['plug','plug',p=>[[].concat(p.plug).map(x=>lab(fOf('ev','plug'),x)).join(' + '),''],p=>p.guns>1?[`${p.guns} مسدس`,`${p.guns} guns`]:['نوع المقبس','Connector'],['guns']],['cableM','cable',p=>[String(p.cableM),'m'],['طول الكيبل','Cable Length']],
+  ['ip','shield',p=>['IP',String(p.ip).replace(/^IP/i,'')],p=>ipLbl(p.ip)],['warranty','cert',p=>[String(p.warranty),L2(' سنوات',' Years')],['الضمان','Warranty']],['net','net',p=>[[].concat(p.net).slice(0,2).join(' · '),''],['الاتصال','Connectivity']],['eff','gauge',p=>[String(p.eff),'%'],['الكفاءة','Efficiency']],['kg','wt',p=>[String(p.kg),'kg'],['الوزن','Weight']]],
+ ctrl:[['amps','bolt',p=>[String(p.amps),'A'],['أقصى تيار شحن','Max Charge Current']],['ctype','cell',p=>[String(p.ctype).toUpperCase(),''],['النوع','Type']],['pvVmax','pv',p=>[String(p.pvVmax),'V'],['أقصى جهد ألواح','Max PV Voltage']],['battV','volt',p=>[String(p.battV),'V'],['جهد البطارية','Battery Voltage']],['eff','gauge',p=>[String(p.eff),'%'],['الكفاءة','Efficiency']],['ip','shield',p=>['IP',String(p.ip).replace(/^IP/i,'')],p=>ipLbl(p.ip)],['kg','wt',p=>[String(p.kg),'kg'],['الوزن','Weight']]],
+ kit:[['kitKw','kit',p=>[String(p.kitKw),'kW'],['قدرة المنظومة','System Power']],['invKw','bolt',p=>[String(p.invKw),'kW'],['الانفرتر','Inverter']],['batKwh','bat',p=>[String(p.batKwh),'kWh'],['البطاريات','Batteries']],['panelsN','pv',p=>[String(p.panelsN),p.panelW?' × '+p.panelW+'W':''],['الألواح','Panels'],['panelW']],['kitA','amp',p=>[String(p.kitA),'A'],['الأمبير','Amps']],['warranty','cert',p=>[String(p.warranty),L2(' سنوات',' Years')],['الضمان','Warranty']]]};
+const fOf=(set,k)=>C.fieldsAll(set).find(f=>f.k==k)||{k};
+const hasV=v=>v!=null&&v!==''&&!(Array.isArray(v)&&!v.length)&&!(typeof v=='number'&&isNaN(v));
+const specTiles=p=>{const L=TILES[pset(p)];if(!L)return {html:'',used:[]};const out=[],used=[];
+ for(const [k,ic,val,lb,also] of L){if(out.length>=6)break;if(!hasV(p[k])&&!(k=='contDis'&&hasV(p.maxA)))continue;const [v,u]=val(p),l=typeof lb=='function'?lb(p):lb;if(!v||v=='undefined')continue;
+  used.push(k,...(also||[]));out.push(`<div class=spt><span class=spi>${spIco(ic)}</span><b${/[؀-ۿ]/.test(u)?' class=rtl':''}><bdi>${esc(v)}</bdi><small>${esc(u)}</small></b><em>${esc(S.lang=='ar'?l[0]:l[1])}</em></div>`)}
+ return out.length<3?{html:'',used:[]}:{html:`<div class=sph>${out.join('')}</div>`,used}};
+const specTable=(p,used)=>{const r=C.fieldsAll(pset(p)).filter(f=>!['brand','model','certs','price','stock'].includes(f.k)&&!used.includes(f.k)&&hasV(p[f.k]));
+ return r.length?`<h3 class=sph3>${L2('مواصفات أخرى','Other specs')}</h3><table class=spx>${r.map(f=>`<tr><td>${esc(f[S.lang])}${f.unit?` (${f.unit})`:''}</td><td><bdi>${esc(lab(f,p[f.k]))}</bdi></td></tr>`).join('')}</table>`:''};
 const vD=()=>{const p=libFill(S.prods.find(x=>x.id==S.pid));if(!p)return'';const o=own(p),pr=S.prods.filter(x=>x.cat==p.cat&&key(x)==key(p)).map(x=>x.price);
  return `<button data-a=view data-v=products>←</button><div class=form><h2>${esc(p.brand)} ${esc(p.model)}</h2><div class="gal dgal">${(S.gal[p.id]||(p.thumb?[p.thumb]:[])).map((u,i)=>`<img src="${esc(u)}" alt="" data-a=lbu data-g=${p.id} data-i=${i}>`).join('')}</div><small style="opacity:.7">🔍 ${t('zoomH')}</small><p>${badges(p)}</p>${impNote(p)}<p>${(p.tags||[]).map(k=>`<span class=tag>${esc(tagName(k))}</span>`).join(' ')}</p>${certBlock(p)}<p>${money(p)} ${saleTag(p)}<br><small class="${stale(p.priceAt||p.created)?'warn':''}">${t('priceUpd')}: ${ago(p.priceAt||p.created)}</small><br><small>${t('range')}: ${fmt(Math.min(...pr))} – ${fmt(Math.max(...pr))} IQD (${pr.length})</small></p><p><button class=pri data-a=cadd data-id=${p.id}>🛒 ${L2('أضف لسلة الاستفسار','Add to inquiry basket')}</button>${(S.cart||[]).length?` <button data-a=view data-v=cart>${L2('عرض السلة','View basket')} (${cartN()})</button>`:''}</p>
- <table>${C.fieldsAll(pset(p)).filter(f=>!['brand','model','certs'].includes(f.k)&&p[f.k]!=null&&p[f.k]!==''&&!(Array.isArray(p[f.k])&&!p[f.k].length)).map(f=>`<tr><td>${esc(f[S.lang])}${f.unit?` (${f.unit})`:''}</td><td>${esc(lab(f,p[f.k]))}</td></tr>`).join('')}</table>
+ ${(()=>{const st=specTiles(p);return st.html+specTable(p,st.used)})()}
  ${dsLink(p,x=>`<p>${x}</p>`)}${isAdmin()?`<p><button data-a=edit data-id=${p.id}>✎ ${t('edit')}</button></p>`:''}<p><b>${esc(o.name||'')}</b> ${o.authorized?`<span class="tag au">${t('auth')}</span>`:''} · ${cityLbl(o)}</p>${instLine(o)}${ctas(o,p.id)}</div>${revBox(p)}`};
 const listDir=()=>{const f=S.f,q=(f.q||'').toLowerCase(),l=S.users.filter(u=>u.approved&&u.role!='installer'&&inCity(u,f.city)&&(!f.role||u.role==f.role)&&(!q||(u.name||'').toLowerCase().includes(q)||(u.brands||[]).join(' ').toLowerCase().includes(q)));
  return `<div class=grid>${l.map(u=>`<div class=card><b>${esc(u.name)}</b><div><span class=tag>${t(u.role)}</span> ${u.authorized?`<span class="tag au">${t('auth')}</span>`:''} ${u.wholesale?`<span class="tag ok">${t('whl')}</span>`:''} ${u.inst&&u.inst.on?`<span class="tag ok">💳 ${t('instTag')}</span>`:''} ${coAwTag(u)}</div>
@@ -1764,7 +1816,24 @@ const lev=(a,b)=>{let p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=
 const brandish=(a,b)=>{if(sameish(a,b))return true;a=nrm(a);b=nrm(b);if(a.length<4||b.length<4)return false;const k=Math.max(1,Math.floor(Math.min(a.length,b.length)/5));
  return lev(a,b)<=k||a.length<b.length&&lev(a,b.slice(0,a.length))<=k||b.length<a.length&&lev(b,a.slice(0,b.length))<=k};
 /* models already on the site (with full specs) matching a brand/model, best-verified first */
-const libProds=()=>(C.library||[]).map((e,i)=>({id:'lib'+i,lib:1,cat:e.cat,pset:e.cat,tags:[],brand:e.brand,model:e.model,datasheet:e.ds,libSrc:e.src,alias:e.alias,note:e.note,...e.specs}));
+/* specs written in a datasheet note (peak power, transfer time, parallel units, max PV input, warranty) */
+const noteSpecs=e=>{const s=(e.note&&e.note.en)||'',o={},sp=e.specs||{},kw=sp.kw,n=x=>parseFloat(String(x).replace(/,/g,'')),mx=(k,v)=>{if(v>0&&!(o[k]>=v))o[k]=v};let m;
+ if(e.cat=='inverter'){
+  for(m of s.matchAll(/(\d+(?:\.\d+)?)\s*kVA\s*(?:peak|surge)|(?:peak|surge)\s*(?:of\s*)?(\d+(?:\.\d+)?)\s*kVA/gi))mx('peakKva',n(m[1]||m[2]));
+  for(m of s.matchAll(/(\d{4,6})\s*VA\s*(?:peak|surge)/gi))mx('peakKva',n(m[1])/1000);
+  if(kw){for(m of s.matchAll(/(\d(?:\.\d+)?)\s*[×x]\s*(?:rated\s*)?(?:off-grid\s*)?(?:surge|peak)/gi))mx('peakKva',+(n(m[1])*kw).toFixed(1));
+   for(m of s.matchAll(/(\d{3})\s*%\s*(?:surge\s*|peak\s*|overload\s*)?for\s*\d|overload\s*(?:to\s*|\d+\s*s\s*@\s*)(\d{3})\s*%/gi))mx('peakKva',+(n(m[1]||m[2])/100*kw).toFixed(1))}
+  m=s.match(/(?:[<≤]\s*|under\s*)?(\d+(?:\.\d+)?)\s*ms\s*(?:switch|transfer)/i);if(m)o.xfer=n(m[1]);
+  m=s.match(/up to (\d+)\s*(?:units?\s*)?in parallel/i);if(m)o.parallel=n(m[1]);
+  for(m of s.matchAll(/up to (\d{4,6})\s*W\s*(?:of\s*)?PV|MPPT solar charger up to (\d{4,6})\s*W|PV up to (\d{4,6})\s*W/gi))mx('pvKw',n(m[1]||m[2]||m[3])/1000);
+  for(m of s.matchAll(/PV (\d{3,6})\s*\+\s*(\d{3,6})(?:\s*\+\s*(\d{3,6}))?\s*W/gi))mx('pvKw',(n(m[1])+n(m[2])+(m[3]?n(m[3]):0))/1000);
+  for(m of s.matchAll(/(?:PV|panels?)\s*(?:of\s*)?up to (\d+(?:\.\d+)?)\s*kW|up to (\d+(?:\.\d+)?)\s*kW\s*(?:of\s*)?PV/gi))mx('pvKw',n(m[1]||m[2]));
+  if(!o.pvKw&&kw){m=s.match(/(\d{3})\s*%\s*PV\s*oversizing|PV[^·]*?(\d{3})\s*%\s*oversizing/i);if(m)o.pvKw=+(n(m[1]||m[2])/100*kw).toFixed(1)}
+ }
+ m=s.match(/(?:product\s*warranty|warranty)\s*(?:of\s*)?(\d{1,2})\s*(?:-|\s)?years?|(\d{1,2})[-\s]years?\s*(?:product\s*)?warranty|(\d{1,2})-year product/i);if(m)o.warranty=n(m[1]||m[2]||m[3]);
+ return o};
+const noteSp=e=>e._ns||(Object.defineProperty(e,'_ns',{value:noteSpecs(e),enumerable:false}),e._ns);
+const libProds=()=>(C.library||[]).map((e,i)=>{const {warranty,...x}=noteSp(e);return {id:'lib'+i,lib:1,cat:e.cat,pset:e.cat,tags:[],brand:e.brand,model:e.model,datasheet:e.ds,libSrc:e.src,alias:e.alias,note:e.note,...x,...e.specs}});
 const srcById=id=>String(id).startsWith('lib')?libProds().find(x=>x.id==id):S.prods.find(x=>x.id==id);
 const SUBT={hybrid:'hybrid',offgrid:'offgrid',ongrid:'ongrid',pumpinv:'pump'};
 const tagFit=(p,tags)=>{if(!tags||!tags.length)return true;const ty=tags.filter(k=>SUBT[k]).map(k=>SUBT[k]),ph=tags.filter(k=>k=='ph1'||k=='ph3').map(k=>k.slice(2));
