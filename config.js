@@ -1581,6 +1581,17 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
+ {ver:"1.11", apk:"2", date:"2026-12-30",
+  ar:{title:"دليل منتجات يقرأه Google: صفحة لكل موديل وماركة ومدينة 🔎",
+   items:["أكثر من 700 صفحة جديدة يقرأها Google: صفحة لكل موديل فيها أسعار التجار وأزرار واتساب والمواصفات، وصفحات للماركات والأقسام والمدن والشركات.",
+    "من يبحث في Google عن «سعر انفرتر Deye 6 كيلو» أو «تجار الطاقة الشمسية في البصرة» يمكنه الآن الوصول إلى شمسية مباشرة.",
+    "الصفحات تُحدَّث كل صباح مع لوحة الأسعار اليومية، فالأسعار فيها دائماً حديثة.",
+    "رابط «دليل المنتجات والأسعار» في أسفل الموقع."]},
+  en:{title:"A product guide Google can read: a page for every model, brand and city 🔎",
+   items:["More than 700 new pages Google can read: one per model with dealer prices, WhatsApp buttons and specs, plus pages for brands, categories, cities and companies.",
+    "People searching Google for «Deye 6 kW inverter price» or «solar dealers in Basra» can now land on Shamsia directly.",
+    "The pages are rebuilt every morning with the daily price board, so their prices stay current.",
+    "A «Product & price guide» link at the bottom of the site."]}},
  {ver:"1.10", apk:"2", date:"2026-12-29",
   ar:{title:"صفحة المنتج صارت تعرض أهم 6 مواصفات بأرقام كبيرة وأيقونات ⚡🔋",
    items:["في صفحة كل انفرتر وبطارية ولوح وشاحن سيارات: أهم 6 مواصفات بمربعات كبيرة مع أيقونات، وباقي المواصفات بجدول «مواصفات أخرى» تحتها.",
