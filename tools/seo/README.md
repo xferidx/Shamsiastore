@@ -6,7 +6,7 @@
 |---|---|
 | `p/<brand-model>/` | one model: dealer prices with WhatsApp, the 6 key-spec tiles, other specs, datasheet summary |
 | `brand/<brand>/` | every model of a brand |
-| `c/<category>/`, `c/` | a category sorted by price; `c/` is the catalogue hub |
+| `c/<category>/`, `c/` | a category with size and brand-logo buttons; `c/` is the catalogue hub with the product finder (category, size, brand and search buttons, run by `c/seo.js` from `tools/seo/finder.js`) |
 | `city/<city>/` | dealers and installers in a city |
 | `co/<id>/` | a company with its products and prices |
 | `sitemap.xml` | all of the above, for Google Search Console |
