@@ -12,4 +12,4 @@
 | `sitemap.xml` | all of the above, for Google Search Console |
 
 Only files whose content changed are rewritten, and pages that disappeared are removed (`seo-pages.json` lists the last run).
-It runs every morning with the daily price board. `SITE=http://localhost:8765/` reads a local copy instead of the live site.
+It runs with the scheduled price-board task. `SITE=http://localhost:8765/` reads a local copy instead of the live site.
