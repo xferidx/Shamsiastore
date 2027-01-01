@@ -205,7 +205,7 @@ CONFIG.fieldsAll = set => [...CONFIG.head, ...CONFIG.fields[set], ...CONFIG.tail
    When a company types one of these models in the add-product form, the site offers to fill the specs and the link.
    Add new entries as datasheets arrive. Only put numbers copied from the official datasheet. ===== */
 /* Seasonal theme: Christmas & New Year. Shows automatically between from and to (MM-DD); set on:false to turn it off */
-CONFIG.season = { xmas: { on: true, from: "12-01", to: "01-06" } };
+CONFIG.season = { xmas: { on: false, from: "12-01", to: "01-06" } };
 CONFIG.chisageCat = "https://chisagess.com/wp-content/uploads/2025/04/CHISAGE-ESS-Product-Catalogue-Global-V2.5.3.6_compressed.pdf";
 CONFIG.library = [
   // Chisage Merc-20/25/29.9/30/35/40/50/60G1-HE: three-phase high-voltage hybrid (datasheet from systemenergy.ro)
@@ -1581,23 +1581,25 @@ CONFIG.brandLogoDark = ["Philadelphia Solar"];
    Every time an update goes live: add a new entry at the top (ver = web version, e.g. "1.02"),
    and set apk to the newest Android app version name. The header shows whatsNew[0].ver. */
 CONFIG.whatsNew = [
- {ver:"1.131", apk:"2", date:"2026-12-31",
-  ar:{title:"دليل المنتجات صار أسهل: أزرار للأقسام والأحجام وشعارات الماركات 📚 + زر مقارنة واضح ⚖️",
+ {ver:"1.132", apk:"2", date:"2027-01-01",
+  ar:{title:"دليل المنتجات صار أسهل: أزرار للأقسام والأحجام وشعارات الماركات 📚 + زر مقارنة واضح ⚖️ + انتهت زينة العيد",
    items:["زر «دليل المنتجات والأسعار» في الصفحة الرئيسية يفتح دليل كل الموديلات (أكثر من 700).",
     "أزرار كبيرة للأقسام: الانفرترات، البطاريات، الألواح، المنظومات، شواحن السيارات. اضغط القسم فتظهر أزرار الأحجام (مثل 6–8 kW أو 14–16 kWh).",
     "شعار كل ماركة يظهر على المنتج، واضغط الشعار لترى موديلات تلك الماركة فقط.",
     "الألوان تسهّل البحث: سعة البطارية kWh بالأخضر، قدرة الانفرتر kW بالأصفر، قدرة اللوح W بالأزرق، شواحن السيارات بالبنفسجي.",
     "خانة بحث سريع: اكتب مثلاً «Deye 6» أو «16 kWh».",
     "زر «قارن» ذهبي يظهر أسفل الشاشة عندما تختار منتجات للمقارنة: اضغطه لتفتح المقارنة، أو ✕ لإلغائها.",
-    "الشركات الجديدة تظهر حسب تاريخ التسجيل: الأحدث أولاً، في الصفحة الرئيسية ودليل الشركات."]},
-  en:{title:"An easier product guide: buttons for categories and sizes, plus brand logos 📚 + a clear compare button ⚖️",
+    "الشركات الجديدة تظهر حسب تاريخ التسجيل: الأحدث أولاً، في الصفحة الرئيسية ودليل الشركات.",
+    "أزلنا زينة العيد والثلج، ورجع الموقع لشكله المعتاد."]},
+  en:{title:"An easier product guide: buttons for categories and sizes, plus brand logos 📚 + a clear compare button ⚖️ + holiday decorations off",
    items:["A «Product & price guide» button on the home page opens the guide to every model (700+).",
     "Big category buttons: inverters, batteries, panels, kits, EV chargers. Tap one to get size buttons (like 6–8 kW or 14–16 kWh).",
     "Each brand’s logo shows on its products; tap a logo to see only that brand.",
     "Colours make it quick: battery kWh in green, inverter kW in yellow, panel W in blue, EV chargers in purple.",
     "A quick search box: type «Deye 6» or «16 kWh», for example.",
     "A gold «Compare» button appears at the bottom when you pick products to compare: tap it to open the comparison, or ✕ to clear.",
-    "New companies are listed by sign-up date, newest first, on the home page and in the companies directory."]}},
+    "New companies are listed by sign-up date, newest first, on the home page and in the companies directory.",
+    "The holiday decorations and snow are gone; the site is back to its usual look."]}},
  {ver:"1.12", apk:"2", date:"2026-12-30",
   ar:{title:"المولدة الأهلية أو الطاقة الشمسية؟ احسب متى ترجع فلوسك ⛽☀️",
    items:["قسم جديد في الحاسبة: أدخل أمبير اشتراك المولدة وسعر الأمبير في منطقتك، فنحسب كم تدفع شهرياً وسنوياً، ومتى ترجع فلوس المنظومة، وكم توفر خلال 5 و10 سنوات.",
