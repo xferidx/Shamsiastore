@@ -12,7 +12,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Shamsia Store","alternateName":"شمسية","url":"https://xferidx.github.io/Shamsiastore/","logo":"https://xferidx.github.io/Shamsiastore/logo.webp","areaServed":{"@type":"Country","name":"Iraq"},"sameAs":["https://www.facebook.com/share/1EYHdMXYiv/","https://www.instagram.com/shamsiastore/"]},{"@type":"WebSite","name":"سوق الطاقة الشمسية في العراق | Shamsia Store","url":"https://xferidx.github.io/Shamsiastore/","inLanguage":["ar","en"]}]}</script>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b4f" id="tcm"><script>setTcm()</script>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=191">
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=192">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سوق الطاقة الشمسية">
 <style>
@@ -1108,6 +1108,21 @@ i.pbg{display:inline-block;height:11px;border-radius:99px;background:linear-grad
 .cmpgo{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:0!important;background:linear-gradient(135deg,#f5a623,#ffd34e)!important;color:#3a2600!important;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(245,166,35,.45)}
 .cmpgo svg{width:20px;height:20px}.cmpgo b{background:#3a2600;color:#ffd34e;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px}
 .cmpx{width:44px;height:44px;border-radius:50%;border:0;background:#2a3330;color:#fff;font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+/* my solar house */
+.hso{margin:12px 0 4px;border:1px solid var(--bd);border-radius:18px;overflow:hidden;background:var(--sf,#fff)}.hso[hidden]{display:none}
+.hsv svg{display:block;width:100%;height:auto}.hsc{margin:0;padding:12px 14px 4px;text-align:center;font-weight:700}
+.hsb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px 14px}.hsb>*{min-height:44px;margin:0!important;display:inline-flex;align-items:center;justify-content:center}
+.hsb [aria-pressed=true]{outline:2px solid #12a271;outline-offset:-2px;font-weight:800}
+.hfl{animation:hfl .9s linear infinite}@keyframes hfl{to{stroke-dashoffset:-16}}
+.hsn{transform-origin:644px 66px;animation:hsn 24s linear infinite}@keyframes hsn{to{transform:rotate(360deg)}}
+.hst,.hgl,.hld{animation:hsp 2s ease-in-out infinite alternate}@keyframes hsp{from{opacity:.45}to{opacity:1}}
+.hcl{animation:hcl 14s ease-in-out infinite alternate}@keyframes hcl{to{transform:translateX(60px)}}
+.hpl{transform-origin:58px 248px;animation:hpl 3.5s ease-in-out infinite alternate}@keyframes hpl{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+.hac{animation:hac 1.4s ease-in infinite}@keyframes hac{from{opacity:0;transform:translateY(-5px)}40%{opacity:1}to{opacity:0;transform:translateY(8px)}}
+#hsD{border:0;border-radius:20px;padding:12px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--sf,#fff);color:inherit;text-align:center}#hsD::backdrop{background:rgba(0,0,0,.75)}
+#hsD img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 190px);margin:auto;border-radius:12px}#hsD p{margin:10px 0 0;font-weight:700}#hsD .hsb{padding:12px 0 2px}
+:root[data-theme=dark] .hso,:root[data-theme=dark] #hsD{background:#1a2320;color:#e8efeb}
+@media(prefers-reduced-motion:reduce){.hso svg *{animation:none!important}}
 </style></head><body>
 <noscript><p><a href="c/">دليل منتجات الطاقة الشمسية في العراق: الأسعار والمواصفات</a></p></noscript>
 <div class=bgb aria-hidden=true><i></i><i></i><i></i></div><header id="hd"></header><main id="app"></main><footer id="ft"></footer><div id="mm" class="mm"></div><div id="tip" hidden></div><div id="lb" hidden data-a="lbx"></div>
@@ -1133,7 +1148,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=191"></script>
+<script src="config.js?v=192"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}try{db.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(_){}}catch(e){fbErr=e.message}
@@ -1542,8 +1557,65 @@ function calcRun(){const f=$('#calc');if(!f)return;const E=f.elements,K=['dayA',
  $('#oI2').textContent=`${t('peak')}: ${load.toFixed(1)} kW`;
  $('#oB2').textContent=`${bp.txt} · ${Math.round(bat*1000/bvN)} Ah @ ${bv}V`;
  $('#oE').textContent=`${L2('الحمل وقت القطع','Load during outage')}: ${L2('نهاراً','day')} ${pd.toFixed(1)} kW · ${L2('ليلاً','night')} ${pn.toFixed(1)} kW`;
- S.cr={peak:load,mp:!!mp,dA,nA,dH:off,nH:off,off,on,panels,kwp:panels*pw/1000,inv,bat,mods,bp,bv,pvW,load:need,cap,minN:r.night.min,minD:r.day.min,emptyN:r.night.empty!=null};
- $('#oM').innerHTML=matches(S.cr,S.calc.city||'');pbRun(S.cr,S.calc.city||'');$('#oSend').href=waLink(null,S.cr);meterUpd()}
+ S.cr={peak:load,mp:!!mp,dA,nA,dH:off,nH:off,off,on,panels,kwp:panels*pw/1000,inv,bat,mods,bp,bv,pvW,load:need,cap,ok:!!best,kinds:mp?S.mp.items.map(i=>i.k):null,minN:r.night.min,minD:r.day.min,emptyN:r.night.empty!=null};
+ $('#oM').innerHTML=matches(S.cr,S.calc.city||'');pbRun(S.cr,S.calc.city||'');$('#oSend').href=waLink(null,S.cr);hsRun(S.cr);meterUpd()}
+/* ===== my solar house: a moving drawing of the suggested system + a picture to share ===== */
+const hsSvg=(c,ng)=>{const P=Math.min(12,c.panels),r1=Math.min(6,Math.ceil(P/(P>6?2:1))),r2=P-r1,mk=k=>!c.kinds||c.kinds.includes(k);let h='';
+ const R=(x,y,w,ht,f,r=0,z='')=>`<rect x="${x}" y="${y}" width="${w}" height="${ht}" rx="${r}" fill="${f}" ${z}/>`;
+ const row=(n,y)=>{let o='';const x0=360-n*36;for(let i=0;i<n;i++){const x=x0+i*72;o+=`<path d="M${x+14} ${y}h60l-12 38h-60z" fill="${ng?'#16335c':'#1f5fa8'}" stroke="#dbe7f3" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x+34} ${y}l-12 38M${x+54} ${y}l-12 38M${x+8} ${y+19}h60" stroke="#9fc0e4" stroke-opacity="${ng?.35:.75}" stroke-width="1.3" fill="none"/><path d="M${x+30} ${y+38}v8M${x+54} ${y+38}v8" stroke="#8d9aa3" stroke-width="3"/>`}return o};
+ const sky=ng?['#0a1430','#1d2c58']:['#58b7e8','#d8f1fb'];
+ h+=`<defs><linearGradient id="hsS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>`+R(0,0,720,440,'url(#hsS)');
+ if(ng){[[60,60],[120,120],[190,44],[250,90],[330,36],[470,52],[520,100],[40,170],[690,150],[560,30]].forEach(([x,y],i)=>h+=`<circle class="hst" style="animation-delay:${i*.3}s" cx="${x}" cy="${y}" r="${i%3?1.8:2.8}" fill="#fff"/>`);h+=`<path d="M648 40a34 34 0 1 0 22 56a28 28 0 1 1 -22 -56z" fill="#f6e7b0"/>`}
+ else{h+=`<g class="hsn">${Array.from({length:12},(_,i)=>`<path d="M644 20v-13" stroke="#ffc83d" stroke-width="6" stroke-linecap="round" transform="rotate(${i*30} 644 66)"/>`).join('')}</g><circle cx="644" cy="66" r="35" fill="#ffcf4a"/><g class="hcl" fill="#fff" fill-opacity=".85"><ellipse cx="96" cy="62" rx="44" ry="15"/><ellipse cx="122" cy="52" rx="27" ry="17"/></g>`}
+ h+=R(0,396,720,44,ng?'#2a3a34':'#d8c08c');
+ h+=`<path d="M62 398c6-60 2-110-4-150" stroke="${ng?'#4a3b2c':'#8a6540'}" stroke-width="13" fill="none" stroke-linecap="round"/><g class="hpl" stroke="${ng?'#1f5a40':'#2f9a5c'}" stroke-width="9" stroke-linecap="round" fill="none"><path d="M58 248c-22-24-42-22-54-6M58 248c-12-32-30-40-46-34M58 248c0-34 12-46 30-46M58 248c22-26 44-22 54-4M58 248c20-4 36 8 40 26M58 248c-20-2-34 10-38 28"/></g>`;
+ if(r2)h+=row(r2,58);h+=row(r1,112);
+ h+=R(118,158,484,18,ng?'#8b8271':'#e9dcc0',3)+R(130,176,460,222,ng?'#6f6757':'#d6c4a0');
+ h+=R(146,190,262,196,ng?'#ffe3a1':'#fff3d4',6)+R(424,190,150,196,ng?'#cfdcd8':'#eaf3f0',6)+R(146,378,262,10,'#b88a58')+R(424,378,150,10,'#9fb0aa');
+ h+=`<path d="M276 190v20" stroke="#5b5346" stroke-width="3"/><path d="M258 224l8-14h20l8 14z" fill="#f2a93b"/><circle class="hgl" cx="276" cy="228" r="26" fill="#ffd95a" fill-opacity=".45"/><circle cx="276" cy="227" r="8" fill="#fff3b0"/>`;
+ h+=R(206,336,112,26,'#0f8a63',8)+R(196,322,20,46,'#0b6b4f',8)+R(308,322,20,46,'#0b6b4f',8)+R(214,314,96,30,'#14a274',8)+R(206,368,8,10,'#5a3d22')+R(310,368,8,10,'#5a3d22');
+ if(mk('ac'))h+=R(156,202,74,24,'#fff',5,'stroke="#b9c6cc" stroke-width="2"')+R(162,218,62,4,'#8ea3ad',2)+`<g class="hac" stroke="#5bbbe6" stroke-width="3" stroke-linecap="round" fill="none"><path d="M170 232c-4 8 4 10 0 18M192 232c-4 8 4 10 0 18M214 232c-4 8 4 10 0 18"/></g>`;
+ if(mk('tv'))h+=R(326,238,72,42,'#1d2a30',4)+R(331,243,62,32,'#3aa0d8',2)+`<path d="M334 272l16-16 12 10 10-8 18 14z" fill="#bfe7fb"/>`;
+ if(mk('cool'))h+=R(354,298,44,80,'#eef3f5',5,'stroke="#a9b8bf" stroke-width="2"')+`<path d="M354 326h44M362 308v10M362 334v16" stroke="#8ea3ad" stroke-width="3" stroke-linecap="round"/>`;
+ h+=R(464,206,70,62,'#fff',8,'stroke="#0b6b4f" stroke-width="3"')+R(474,215,50,18,'#0b3b2e',3)+`<path class="hbl2" d="M502 238l-10 13h7l-3 11 11-14h-7z" fill="#f5a524"/>`;
+ const m=Math.max(1,Math.min(4,c.mods)),bw=m>3?28:34,bx=499-(m*bw+(m-1)*5)/2;
+ for(let i=0;i<m;i++){const x=bx+i*(bw+5);h+=R(x,308,bw,70,'#24343b',5,'stroke="#5c727b" stroke-width="2"');for(let k=0;k<4;k++)h+=`<rect class="hld" style="animation-delay:${(ng?k:3-k)*.25}s" x="${x+7}" y="${318+k*14}" width="${bw-14}" height="8" rx="2" fill="#38d68c"/>`}
+ const w=(d,cl,co)=>`<path d="${d}" stroke="#16322a" stroke-width="8" fill="none" stroke-linejoin="round"/><path class="hfl${cl}" d="${d}" stroke="${co}" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round" fill="none" stroke-linejoin="round"/>`;
+ const sun='#ffc83d',gr='#38d68c';
+ h+=ng?'':w('M556 158V237H536','',sun);h+=ng?w('M499 304V272','',gr):w('M499 272V304','',sun);h+=w('M462 237H416V183H276V190','',ng?gr:sun);
+ const T=(x,y,t,f,z)=>{const wd=t.length*z*.6+18;return R(x-wd/2,y-z*.95,wd,z*1.35,f,z*.67)+`<text x="${x}" y="${y+z*.07}" font-size="${z}" font-weight="800" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" direction="ltr">${t}</text>`};
+ h+=T(360,r2?44:98,'× '+c.panels,'#0b4a86',24)+T(499,200,c.inv+' kW','#0b6b4f',19)+T(499,301,(+c.bat.toFixed(1))+' kWh','#24343b',19);
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" aria-hidden="true">${h}</svg>`};
+const hrs=n=>S.lang=='ar'?(n==1?'ساعة واحدة':n==2?'ساعتين':`${n} ساعات`):`${n} ${n==1?'hour':'hours'}`;
+const hsTxt=(c,ng)=>ng?(c.ok?L2(`🌙 بالليل: البطارية تشغّل بيتك ${hrs(c.off)} وقت القطع`,`🌙 Night: the battery runs your home for a ${hrs(c.off).replace(/s$/,'')} outage`):L2('🌙 بالليل: حملك كبير، والبطاريات المعروضة قد لا تكفي القطع كله','🌙 Night: your load is high, and the batteries shown may not last the whole outage')):L2('☀️ بالنهار: الشمس تشغّل بيتك وتشحن البطارية','☀️ Day: the sun runs your home and charges the battery');
+function hsRun(c){const o=$('#hsO');if(!o)return;const on=c.panels>0&&c.inv>0;o.hidden=!on;if(!on)return;
+ const k=JSON.stringify([S.lang,c.panels,c.inv,c.bat,c.mods,c.off,c.ok,c.kinds,S.hsN]);if(o.dataset.k==k)return;o.dataset.k=k;
+ o.innerHTML=`<div class=hsv>${hsSvg(c,S.hsN)}</div><p class=hsc aria-live=polite>${hsTxt(c,S.hsN)}</p><div class=hsb><button type=button data-a=hsT data-n=0 aria-pressed=${!S.hsN}>☀️ ${L2('نهار','Day')}</button><button type=button data-a=hsT data-n=1 aria-pressed=${!!S.hsN}>🌙 ${L2('ليل','Night')}</button><button type=button class=pri data-a=hsS>📤 ${L2('شارك صورة بيتي','Share my house')}</button></div>`}
+const hsImg=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+async function hsPic(c,ng){const ar=S.lang=='ar',cv=document.createElement('canvas'),x=cv.getContext('2d'),W=1080,H=1350,F='"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif';cv.width=W;cv.height=H;
+ const [sc,lg]=await Promise.all([hsImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(hsSvg(c,ng).replace('width="720" height="440"','width="1440" height="880"'))),hsImg('icon-192.png').catch(()=>null)]);
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b5a43');g.addColorStop(1,'#06271f');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const tx=(t,px,py,z,f,w=800,mx=980)=>{x.direction=ar?'rtl':'ltr';x.textAlign='center';x.fillStyle=f;do{x.font=`${w} ${z}px ${F}`;z-=2}while(x.measureText(t).width>mx&&z>18);x.fillText(t,px,py)};
+ const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+ tx(ar?'منظومة بيتي الشمسية':'My home solar system',W/2,112,68,'#fff');
+ tx(ar?`الحمل: ${c.dA} أمبير نهاراً، ${c.nA} أمبير ليلاً`:`Load: ${c.dA} A by day, ${c.nA} A at night`,W/2,176,36,'#bfe6d6',600);
+ x.save();rr(40,216,1000,611,36);x.clip();x.drawImage(sc,40,216,1000,611);x.restore();
+ tx(hsTxt(c,ng),W/2,892,38,'#ffd873',700,1000);
+ [[c.panels,ar?'لوح شمسي':'solar panels',`${c.kwp.toFixed(1)} kWp`],[c.inv+' kW',ar?'انفرتر':'inverter',ar?'الانفرتر المقترح':'suggested size'],[(+c.bat.toFixed(1))+' kWh',ar?'بطاريات':'batteries',c.bp.txt]].forEach((q,i)=>{const w=320,a=ar?W-40-w-i*340:40+i*340,m=a+w/2;rr(a,930,w,206,28);x.fillStyle='rgba(255,255,255,.1)';x.fill();
+  const d=ar;tx(q[1],m,984,34,'#bfe6d6',700,290);x.font=`800 60px ${F}`;x.direction='ltr';x.fillStyle='#fff';x.textAlign='center';x.fillText(String(q[0]),m,1056);let z=28;do{x.font=`600 ${z}px ${F}`;z-=2}while(x.measureText(q[2]).width>290&&z>18);if(/[\u0600-\u06ff]/.test(q[2]))x.direction='rtl';x.fillText(q[2],m,1108)});
+ if(lg){x.save();rr(ar?W-180:60,1176,120,120,60);x.clip();x.drawImage(lg,ar?W-180:60,1176,120,120);x.restore()}
+ x.textAlign=ar?'right':'left';x.direction=ar?'rtl':'ltr';const fx=ar?W-204:204;x.fillStyle='#fff';x.font=`800 40px ${F}`;x.fillText(ar?'احسب منظومة بيتك مجاناً':'Work out your home for free',fx,1228);
+ x.direction='ltr';x.fillStyle='#ffd873';x.font=`700 34px ${F}`;x.fillText('xferidx.github.io/Shamsiastore',fx,1280);
+ return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(Error('blob')),'image/jpeg',.9))}
+async function hsShare(){const c=S.cr;if(!c)return;let b;try{b=await hsPic(c,S.hsN)}catch(e){return toast(L2('تعذّر تجهيز الصورة، حاول مرة ثانية','Could not make the picture, please try again'))}
+ const u=URL.createObjectURL(b),app=!!window.ShamsiaApp,f=new File([b],'shamsia-my-house.jpg',{type:'image/jpeg'});let can=false;try{can=!app&&!!navigator.canShare&&navigator.canShare({files:[f]})}catch(e){}
+ const d=document.createElement('dialog');d.id='hsD';d.setAttribute('aria-label',L2('صورة منظومة بيتي','Picture of my system'));
+ d.innerHTML=`<img src="${u}" width=1080 height=1350 alt="${L2('صورة منظومة بيتي الشمسية','My home solar system')}">${app?`<p>${L2('📸 التقط صورة للشاشة وأرسلها لأهلك وأصدقائك','📸 Take a screenshot and send it to family and friends')}</p>`:''}<div class=hsb>${can?`<button type=button class=pri data-h=s>📤 ${L2('شارك الصورة','Share picture')}</button>`:''}${app?`<button type=button class=pri data-h=t>💬 ${L2('شارك كنص','Share as text')}</button>`:`<a class=btn href="${u}" download="shamsia-my-house.jpg">⬇ ${L2('احفظ الصورة','Save picture')}</a>`}<button type=button data-h=x>${L2('إغلاق','Close')}</button></div>`;
+ document.body.appendChild(d);d.onclose=()=>{d.remove();setTimeout(()=>URL.revokeObjectURL(u),9000)};
+ d.onclick=e=>{if(e.target==d)return d.close();const h=e.target.closest('[data-h]');if(!h)return;if(h.dataset.h=='x')d.close();
+  else if(h.dataset.h=='s')navigator.share({files:[f]}).catch(er=>{if(er.name!='AbortError')toast(L2('ما قدرنا نفتح المشاركة، احفظ الصورة وأرسلها','Sharing did not open. Save the picture and send it'))});
+  else shareIt(L2('منظومة بيتي الشمسية','My home solar system'),L2(`منظومة بيتي الشمسية ☀️\n${c.panels} لوح · انفرتر ${c.inv} kW · بطاريات ${+c.bat.toFixed(1)} kWh`,`My home solar system ☀️\n${c.panels} panels · ${c.inv} kW inverter · ${+c.bat.toFixed(1)} kWh batteries`),SITE+'#calculator')};
+ d.showModal()}
 /* ===== generator subscription vs solar: payback from real dealer prices ===== */
 function sysPrice(c,city){if(!(c.panels>0||c.bat>0))return null;
  const ps=S.prods.filter(p=>!['out','soon'].includes(p.stock)&&p.price>0&&(!city||inCity(own(p),city)));
@@ -2298,6 +2370,7 @@ const vHome=mode=>{const c=S.calc,inp=(k,d)=>`<div class=fld><label>${t(k)}</lab
  <h3 class=cst>📊 ${L2('النتيجة: نسبة شحن البطارية','Result: battery charge level')}</h3>
  <div id=socOut></div><div id=s16></div><div id=gen></div>
  <h3 class=cst>🧰 ${L2('المنظومة المقترحة','Suggested system')}</h3>
+ <div id=hsO class=hso hidden></div>
  <div class=out><div class=res><small>${t('rP')}</small><b id=oP>0</b><i id=oP2></i><div class=bar style="justify-content:center;margin:8px 0 0"><button type=button data-a=find data-c=panel>${t('findP')}</button></div></div>
  <div class=res><small>${t('rI')} (kW)</small><b id=oI>0</b><i id=oI2></i><div class=bar style="justify-content:center;margin:8px 0 0"><button type=button data-a=find data-c=inverter>${t('findI')}</button></div></div>
  <div class=res><small>${t('rB')} (kWh)</small><b id=oB>0</b><i id=oB2></i><div class=bar style="justify-content:center;margin:8px 0 0"><button type=button class=pri id=oBuse data-a=useBat hidden>📊 ${L2('شاهد هذا العدد في الرسم','See this count on the chart')}</button><button type=button data-a=find data-c=battery>${t('findB')}</button></div></div></div>
@@ -2556,6 +2629,7 @@ const A={
  cq:d=>{const c=S.cart.find(x=>x.id==d.id);if(!c)return;c.q=Math.min(99,c.q+(+d.d||0));if(c.q<1)S.cart=S.cart.filter(x=>x!==c);cartSave();render()},
  crm:d=>{S.cart=S.cart.filter(x=>x.id!=d.id);cartSave();render()},
  cclr:()=>{if(!confirm(L2('إفراغ السلة؟','Empty the basket?')))return;S.cart=[];cartSave();render()},
+ hsT:d=>{S.hsN=+d.n;if(S.cr)hsRun(S.cr);$(`#hsO [data-n="${d.n}"]`)?.focus({preventScroll:true})},hsS:(d,el)=>{if(el){el.disabled=true}hsShare().finally(()=>{if(el)el.disabled=false})},
  cshare:()=>shareIt(L2('سلة استفساري','My inquiry list'),cartMsg(cartItems()),SITE),
  menu:()=>{S.menu=!S.menu;renderMenu();renderNav()},
  calcNav:()=>{S.menu=false;renderMenu();go('calculator')},
