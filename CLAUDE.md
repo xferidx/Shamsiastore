@@ -15,3 +15,7 @@
 ## Motion videos
 - The motion-design skill lives in `.claude/skills/motion-design-skill` (made by the owner's other session; free fonts + three.js, licences in its NOTICE.md).
 - On this cloud container set `CHROME` to its `scripts/chrome-linux.sh` (absolute path) before rendering, and install `scipy faster-whisper` with pip if missing.
+
+## Videos and sounds live in xferidx/reels-studio
+- Reels (MP4 + source), the CC0 sound pack (`sounds/`) and the Openverse tool (`tools/openverse.py`) are in the separate private repo **xferidx/reels-studio**, not here. Put new reels there too (`shamsia/<name>/`); keep this repo for the website.
+- Only `posts/bourse/` stays here: the weekly scheduled task writes the price boards there and Metricool posts them from their GitHub Pages URLs.
