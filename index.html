@@ -12,7 +12,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Shamsia Store","alternateName":"شمسية","url":"https://xferidx.github.io/Shamsiastore/","logo":"https://xferidx.github.io/Shamsiastore/logo.webp","areaServed":{"@type":"Country","name":"Iraq"},"sameAs":["https://www.facebook.com/share/1EYHdMXYiv/","https://www.instagram.com/shamsiastore/"]},{"@type":"WebSite","name":"سوق الطاقة الشمسية في العراق | Shamsia Store","url":"https://xferidx.github.io/Shamsiastore/","inLanguage":["ar","en"]}]}</script>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b4f" id="tcm"><script>setTcm()</script>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=190">
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=191">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سوق الطاقة الشمسية">
 <style>
@@ -289,7 +289,7 @@ small.warn{color:#9a6700;opacity:1}
 .irk{position:absolute;top:7px;inset-inline-start:8px;font-weight:900;font-size:13px;color:#8a5a00;background:#fff4dc;border-radius:99px;padding:1px 8px}:root[data-theme=dark] .irk{background:#3c3117;color:#ebd5ad}
 .iavt{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--g2);flex:none;background:var(--sf)}.iavt.none{display:inline-flex;align-items:center;justify-content:center;font:800 22px/1 inherit;color:var(--g2)}
 .iavt.mid{width:72px;height:72px}.iavt.big{width:96px;height:96px}.iavt.xl{width:150px;height:150px;font-size:54px;border-width:4px;box-shadow:0 6px 22px #0003;cursor:zoom-in}.iok{font-style:normal;color:var(--g2)}
-.ipt{margin-top:3px;font-size:12px;font-weight:800;color:#fff;background:var(--g2);border-radius:99px;padding:2px 10px}
+.ipt{margin-top:3px;font-size:12px;font-weight:800;color:#fff;background:#0b6b4f;border-radius:99px;padding:2px 10px}
 .ihead{text-align:center;margin:4px 0 10px}.ihead h2{margin:0 0 4px}.ihead p{margin:0 0 8px;color:var(--mut);font-size:13.5px}
 .ifl{flex-wrap:wrap}.ifl .cb{display:inline-flex;align-items:center;gap:4px;font-size:13px}
 .igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
@@ -1017,6 +1017,8 @@ h2{padding-inline-start:0!important}
 .osb.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
 .apkd{background:none!important;border:0!important;box-shadow:none!important;padding:2px 6px!important;margin:2px auto 0;font-size:12px!important;font-weight:600;color:var(--mut,#888)!important;text-decoration:underline;display:block;min-height:44px!important;width:auto!important;animation:none!important}
 #ft a:not(.osb):not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+@media(max-width:379px){header#hd .brand span b{font-size:16px}}
+@media(max-width:350px){header#hd .brand{gap:6px}header#hd .brand img{width:36px;height:36px}header#hd .brand span b{white-space:normal;line-height:1.05}}
 .apkw{display:inline-flex;flex-direction:column;align-items:center}.mapk .tag{background:linear-gradient(135deg,#3fe29d,#1fa273);color:#04251b}
 :root[data-theme=dark] .mapk{color:#7ef0c1!important}
 .fapk{margin-top:8px;padding:10px 18px!important;border-radius:14px!important;font-weight:800;border:0!important;background:linear-gradient(135deg,#0b6b4f,#1fa273)!important;color:#fff!important}
@@ -1131,7 +1133,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=190"></script>
+<script src="config.js?v=191"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}try{db.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(_){}}catch(e){fbErr=e.message}
