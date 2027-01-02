@@ -12,7 +12,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Shamsia Store","alternateName":"شمسية","url":"https://xferidx.github.io/Shamsiastore/","logo":"https://xferidx.github.io/Shamsiastore/logo.webp","areaServed":{"@type":"Country","name":"Iraq"},"sameAs":["https://www.facebook.com/share/1EYHdMXYiv/","https://www.instagram.com/shamsiastore/"]},{"@type":"WebSite","name":"سوق الطاقة الشمسية في العراق | Shamsia Store","url":"https://xferidx.github.io/Shamsiastore/","inLanguage":["ar","en"]}]}</script>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b6b4f" id="tcm"><script>setTcm()</script>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=193">
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"><link rel="preload" as="script" href="config.js?v=194">
 <link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سوق الطاقة الشمسية">
 <style>
@@ -1123,6 +1123,9 @@ i.pbg{display:inline-block;height:11px;border-radius:99px;background:linear-grad
 #hsD img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 190px);margin:auto;border-radius:12px}#hsD p{margin:10px 0 0;font-weight:700}#hsD .hsb{padding:12px 0 2px}
 :root[data-theme=dark] .hso,:root[data-theme=dark] #hsD{background:#1a2320;color:#e8efeb}
 @media(prefers-reduced-motion:reduce){.hso svg *{animation:none!important}}
+/* desktop menu steps set by hdFit(): wider bar, tighter tabs, no icons, own row */
+@media(min-width:900px){.ab.hfWide{max-width:1560px}html .ab.hfTight .hn .tl{padding:8px 8px;gap:4px;font-size:13.5px}html .ab.hfTight .hn{gap:4px}html .ab.hfNoIco .hn .tl .ico{display:none}
+ .ab.hfRow{flex-wrap:wrap;row-gap:4px}.ab.hfRow .brand{margin-inline-end:auto}.ab.hfRow .hn{order:3;flex:0 0 100%}}
 </style></head><body>
 <noscript><p><a href="c/">دليل منتجات الطاقة الشمسية في العراق: الأسعار والمواصفات</a></p></noscript>
 <div class=bgb aria-hidden=true><i></i><i></i><i></i></div><header id="hd"></header><main id="app"></main><footer id="ft"></footer><div id="mm" class="mm"></div><div id="tip" hidden></div><div id="lb" hidden data-a="lbx"></div>
@@ -1148,7 +1151,7 @@ addEventListener('unhandledrejection',function(e){showErr(e.reason&&e.reason.mes
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
-<script src="config.js?v=193"></script>
+<script src="config.js?v=194"></script>
 <script>
 const C=CONFIG,$=s=>document.querySelector(s);
 let auth,db,fbErr='';try{firebase.initializeApp(C.firebase);auth=firebase.auth();db=firebase.firestore();try{db.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(_){}try{db.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(_){}}catch(e){fbErr=e.message}
@@ -1279,6 +1282,12 @@ const IC={spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8.5 13.2
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
  moon:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',reg:'<path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/>'};
 const ico=(k,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
+/* Desktop menu: dealers and admins have more tabs than visitors, so measure it and step down until nothing overlaps */
+function hdFit(){const a=$('#hd .ab'),n=a&&a.querySelector('.hn');if(!n)return;const L=['hfWide','hfTight','hfNoIco','hfRow'];a.classList.remove(...L);
+ if(getComputedStyle(n).display!='none'){const over=()=>{const k=[...n.children];return k.reduce((t,c)=>t+c.getBoundingClientRect().width,0)+4*(k.length-1)>n.clientWidth+.5};
+  for(const c of L){if(!over())break;if(c=='hfRow')a.classList.remove('hfNoIco');a.classList.add(c)}if(a.classList.contains('hfRow')&&over())a.classList.add('hfNoIco')}
+ document.documentElement.style.setProperty('--hdh',$('#hd').offsetHeight+'px')}
+addEventListener('resize',()=>requestAnimationFrame(hdFit));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hdFit);
 const appBar=()=>{const tab=(v,k,ic)=>`<button class="tl ${S.view==v?'act':''}" data-a=view data-v=${v}>${ico(ic||v)}<span>${t(k||v)}${v=='compare'&&S.cmp.length?` (${S.cmp.length})`:''}</span></button>`;
  return `<div class=ab><button class="ib abm" data-a=menu aria-label="${t('menu')}">${ico('more')}</button>
  <button class=brand data-a=view data-v=home><img src="${LOGO}" alt=""><span><b dir=ltr>Shamsia Store</b><small><bdi class=ver dir=ltr>Ver ${WN[0]?.ver||""}</bdi> · ${t('ftT')}</small></span></button>
@@ -2501,7 +2510,7 @@ function docMeta(){const ar=S.lang=='ar',B=ar?'سوق الطاقة الشمسي�
 const V={cart:vCart,installers:vInst,inst1:vI1,whatsnew:vWN,calculator:()=>vHome('calc'),invawards:vInv,awards:vAwards,guide:vGuide,mine:vMine,home:vHome,profile:vProf,products:vP,detail:vD,directory:vDir,compare:vC,add:vAdd,login:vLogin,register:vReg,admin:vAdm,news:vNews};
 
 function render(){salesTick();document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
- $('#hd').innerHTML=appBar();renderNav();cartFab();
+ $('#hd').innerHTML=appBar();hdFit();renderNav();cartFab();
  const app=$('#app');app.innerHTML=(fbErr?`<p style="padding:10px;background:#fff3cd;border-radius:10px;margin:0 0 10px">⚠ ${S.lang=='ar'?'لم يتم ربط Firebase بعد — عدّل إعدادات firebase في config.js':'Firebase is not connected — fill in the firebase settings in config.js'}<br><small dir=ltr>${esc(fbErr)}</small></p>`:'')+(S.ready||!['home','products','detail'].includes(S.view)?V[S.view]():skel());
  if(S.anim){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');S.anim=0}
  if(S.fill&&S.view=='add'){const fm=$('#pform');fillForm(fm,S.fill);S.fill=null;paint2(fm,validate(curSet(),collect(fm),peers(collect(fm))))}
